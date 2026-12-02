@@ -167,6 +167,30 @@ main:not(:has(#show-locations:checked)) :is(.table-location:target, blockquote:t
   display: inline-block;
 }
 </style>
+<style>
+.mobile-field { display: none; }
+@media screen and (max-width: 680px) {
+  body { padding: 0; font-size: 1.0625rem; overflow-wrap: anywhere; }
+  main { width: 100%; min-width: 0; padding: 1rem; border: 0; border-radius: 0; }
+  h1, h2, h3, blockquote, .references { min-width: 0; max-width: 100%; }
+  .chapter-toc ol { grid-template-columns: minmax(0, 1fr); }
+  .table-scroll { width: 100%; min-width: 0; overflow: visible; }
+  .table-scroll table { display: block; width: 100%; min-width: 0; max-width: 100%; font-size: 1rem; position: relative; }
+  .table-scroll thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .table-scroll tbody { display: grid; gap: .75rem; background: transparent; }
+  body:has(#chapter-five-reading) .table-scroll tbody tr {
+    display: block; min-width: 0; border: 1px solid #7f9bad; border-radius: .4rem; background: #fff;
+  }
+  body:has(#chapter-five-reading) .table-scroll tbody td {
+    display: grid; grid-template-columns: minmax(0, 1fr); gap: .2rem; width: auto;
+    min-width: 0; padding: .6rem .75rem; border: 0; overflow-wrap: anywhere;
+  }
+  body:has(#chapter-five-reading) .table-scroll tbody td + td { border-top: 1px solid #d6e2ec; }
+  .table-scroll tbody td:first-child { background: #eaf4ff; }
+  .mobile-field { display: block; color: #153b5b; font-weight: 700; font-size: .88rem; }
+  .cell-value { min-width: 0; }
+}
+</style>
 </head>
 <body>
 <main>
@@ -188,29 +212,29 @@ main:not(:has(#show-locations:checked)) :is(.table-location:target, blockquote:t
 <p id="ch05-s01-p01" class="numbered-paragraph"><a class="location paragraph-location" href="#ch05-s01-p01" aria-label="連結至 5.1 ¶1">5.1 ¶1</a>先問誰會受到影響。即使只有一名工人拍到裂縫，所有可能進入那棟建物工作的人，都可能承受照常開工的風險。若暫停作業，還要考慮工人的工資、廠方的營運與品牌的交期。</p>
 <span  id="section-2"></span><h3 id="ch05-s01-sub01"><a class="location " href="#ch05-s01-sub01" aria-label="連結至 5.1.1">5.1.1</a>一、從一項決策找出受影響的人</h3>
 <p id="ch05-s01-p02" class="numbered-paragraph"><a class="location paragraph-location" href="#ch05-s01-p02" aria-label="連結至 5.1 ¶2">5.1 ¶2</a>Freeman (1984) 將利害關係人界定為能影響組織目標達成，或會受其影響的個人或群體。辨認受影響的人之後，再找掌握資訊的人與能改變決定的人。下表用暫停作業的例子說明這三種角色。</p>
-<div class="table-location" id="ch05-table-01"><a class="location " href="#ch05-table-01" aria-label="連結至 表 5-1">表 5-1</a></div><div class="table-scroll" role="region" tabindex="0" aria-label="表格，可橫向捲動" style="--table-width:32rem"><table>
-<thead>
-<tr>
-<th>問題</th>
-<th>章首情境中的例子</th>
-<th>接下來要查什麼？</th>
+<div class="table-location" id="ch05-table-01"><a class="location " href="#ch05-table-01" aria-label="連結至 表 5-1">表 5-1</a></div><div class="table-scroll" role="region" tabindex="0" aria-label="教材表格" style="--table-width:32rem"><table role="table">
+<thead role="rowgroup">
+<tr role="row">
+<th scope="col" role="columnheader">問題</th>
+<th scope="col" role="columnheader">章首情境中的例子</th>
+<th scope="col" role="columnheader">接下來要查什麼？</th>
 </tr>
 </thead>
-<tbody>
-<tr>
-<td>誰承受後果？</td>
-<td>工人承受建物風險，也可能因停工失去收入。品牌承擔延遲交貨的成本。</td>
-<td>分別列出維持生產和暫停生產的後果，以及各由誰承擔。</td>
+<tbody role="rowgroup">
+<tr role="row">
+<td role="cell"><span class="mobile-field" aria-hidden="true">問題</span><div class="cell-value">誰承受後果？</div></td>
+<td role="cell"><span class="mobile-field" aria-hidden="true">章首情境中的例子</span><div class="cell-value">工人承受建物風險，也可能因停工失去收入。品牌承擔延遲交貨的成本。</div></td>
+<td role="cell"><span class="mobile-field" aria-hidden="true">接下來要查什麼？</span><div class="cell-value">分別列出維持生產和暫停生產的後果，以及各由誰承擔。</div></td>
 </tr>
-<tr>
-<td>誰掌握現場資訊？</td>
-<td>工人能指出裂縫出現的時間與位置。採購部握有稽核範圍與日期。</td>
-<td>問工人看到了什麼，再核對稽核有沒有檢查建物結構。</td>
+<tr role="row">
+<td role="cell"><span class="mobile-field" aria-hidden="true">問題</span><div class="cell-value">誰掌握現場資訊？</div></td>
+<td role="cell"><span class="mobile-field" aria-hidden="true">章首情境中的例子</span><div class="cell-value">工人能指出裂縫出現的時間與位置。採購部握有稽核範圍與日期。</div></td>
+<td role="cell"><span class="mobile-field" aria-hidden="true">接下來要查什麼？</span><div class="cell-value">問工人看到了什麼，再核對稽核有沒有檢查建物結構。</div></td>
 </tr>
-<tr>
-<td>誰能改變決策？</td>
-<td>廠方可以安排現場作業。品牌可以調整交期。主管機關是否能命令停工，要看所在地法規。</td>
-<td>分辨誰有權採取措施、誰能協調，以及誰必須接到通知。</td>
+<tr role="row">
+<td role="cell"><span class="mobile-field" aria-hidden="true">問題</span><div class="cell-value">誰能改變決策？</div></td>
+<td role="cell"><span class="mobile-field" aria-hidden="true">章首情境中的例子</span><div class="cell-value">廠方可以安排現場作業。品牌可以調整交期。主管機關是否能命令停工，要看所在地法規。</div></td>
+<td role="cell"><span class="mobile-field" aria-hidden="true">接下來要查什麼？</span><div class="cell-value">分辨誰有權採取措施、誰能協調，以及誰必須接到通知。</div></td>
 </tr>
 </tbody>
 </table></div>
@@ -224,41 +248,41 @@ main:not(:has(#show-locations:checked)) :is(.table-location:target, blockquote:t
 <li>急迫性：這項訴求對當事人有多重要，又能等多久？</li>
 </ol>
 <p id="ch05-s01-p06" class="numbered-paragraph"><a class="location paragraph-location" href="#ch05-s01-p06" aria-label="連結至 5.1 ¶6">5.1 ¶6</a>工人要求安全工作，訴求有正當性。下一班即將上工，警訊也具急迫性。假如工人無法促使廠方處理，也沒有管道讓品牌介入，他的影響力就有限。模型把這種組合稱為「依賴型」，意思是工人需要仰賴其他有影響力的人協助推動。如果工人代表能聯繫其他買方，促成聯合查驗，管理者對工人影響力的判斷也可能改變。</p>
-<div class="table-location" id="ch05-table-02"><a class="location " href="#ch05-table-02" aria-label="連結至 表 5-2">表 5-2</a></div><div class="table-scroll" role="region" tabindex="0" aria-label="表格，可橫向捲動" style="--table-width:0"><table>
-<thead>
-<tr>
-<th>管理者察覺到的屬性</th>
-<th>模型中的類型名稱</th>
+<div class="table-location" id="ch05-table-02"><a class="location " href="#ch05-table-02" aria-label="連結至 表 5-2">表 5-2</a></div><div class="table-scroll" role="region" tabindex="0" aria-label="教材表格" style="--table-width:0"><table role="table">
+<thead role="rowgroup">
+<tr role="row">
+<th scope="col" role="columnheader">管理者察覺到的屬性</th>
+<th scope="col" role="columnheader">模型中的類型名稱</th>
 </tr>
 </thead>
-<tbody>
-<tr>
-<td>權力</td>
-<td>休眠型</td>
+<tbody role="rowgroup">
+<tr role="row">
+<td role="cell"><span class="mobile-field" aria-hidden="true">管理者察覺到的屬性</span><div class="cell-value">權力</div></td>
+<td role="cell"><span class="mobile-field" aria-hidden="true">模型中的類型名稱</span><div class="cell-value">休眠型</div></td>
 </tr>
-<tr>
-<td>正當性</td>
-<td>裁量型</td>
+<tr role="row">
+<td role="cell"><span class="mobile-field" aria-hidden="true">管理者察覺到的屬性</span><div class="cell-value">正當性</div></td>
+<td role="cell"><span class="mobile-field" aria-hidden="true">模型中的類型名稱</span><div class="cell-value">裁量型</div></td>
 </tr>
-<tr>
-<td>急迫性</td>
-<td>要求型</td>
+<tr role="row">
+<td role="cell"><span class="mobile-field" aria-hidden="true">管理者察覺到的屬性</span><div class="cell-value">急迫性</div></td>
+<td role="cell"><span class="mobile-field" aria-hidden="true">模型中的類型名稱</span><div class="cell-value">要求型</div></td>
 </tr>
-<tr>
-<td>權力、正當性</td>
-<td>主導型</td>
+<tr role="row">
+<td role="cell"><span class="mobile-field" aria-hidden="true">管理者察覺到的屬性</span><div class="cell-value">權力、正當性</div></td>
+<td role="cell"><span class="mobile-field" aria-hidden="true">模型中的類型名稱</span><div class="cell-value">主導型</div></td>
 </tr>
-<tr>
-<td>正當性、急迫性</td>
-<td>依賴型</td>
+<tr role="row">
+<td role="cell"><span class="mobile-field" aria-hidden="true">管理者察覺到的屬性</span><div class="cell-value">正當性、急迫性</div></td>
+<td role="cell"><span class="mobile-field" aria-hidden="true">模型中的類型名稱</span><div class="cell-value">依賴型</div></td>
 </tr>
-<tr>
-<td>權力、急迫性</td>
-<td>危險型</td>
+<tr role="row">
+<td role="cell"><span class="mobile-field" aria-hidden="true">管理者察覺到的屬性</span><div class="cell-value">權力、急迫性</div></td>
+<td role="cell"><span class="mobile-field" aria-hidden="true">模型中的類型名稱</span><div class="cell-value">危險型</div></td>
 </tr>
-<tr>
-<td>權力、正當性、急迫性</td>
-<td>決定型</td>
+<tr role="row">
+<td role="cell"><span class="mobile-field" aria-hidden="true">管理者察覺到的屬性</span><div class="cell-value">權力、正當性、急迫性</div></td>
+<td role="cell"><span class="mobile-field" aria-hidden="true">模型中的類型名稱</span><div class="cell-value">決定型</div></td>
 </tr>
 </tbody>
 </table></div>
@@ -275,29 +299,29 @@ main:not(:has(#show-locations:checked)) :is(.table-location:target, blockquote:t
 </blockquote>
 <span id="section-5" class="legacy-anchor"></span><h2 id="ch05-s02"><a class="location " href="#ch05-s02" aria-label="連結至 5.2">5.2</a>第二節　工人的聲音如何進入決策？德國與臺灣的比較</h2>
 <p id="ch05-s02-p01" class="numbered-paragraph"><a class="location paragraph-location" href="#ch05-s02-p01" aria-label="連結至 5.2 ¶1">5.2 ¶1</a>如果工人昨天就看見裂縫，他能把消息告訴誰？有人可以受理申訴，有人可以要求把問題列入會議，也有人能在公司治理機關表決。這些權限會影響警訊能走多遠。下表先比較兩地如何讓勞方代表進入公司治理機關，再回到現場通報的問題。</p>
-<div class="table-location" id="ch05-table-03"><a class="location " href="#ch05-table-03" aria-label="連結至 表 5-3">表 5-3</a></div><div class="table-scroll" role="region" tabindex="0" aria-label="表格，可橫向捲動" style="--table-width:32rem"><table>
-<thead>
-<tr>
-<th>比較面向</th>
-<th>德國：勞方監事</th>
-<th>臺灣：國營事業勞工董事或理事</th>
+<div class="table-location" id="ch05-table-03"><a class="location " href="#ch05-table-03" aria-label="連結至 表 5-3">表 5-3</a></div><div class="table-scroll" role="region" tabindex="0" aria-label="教材表格" style="--table-width:32rem"><table role="table">
+<thead role="rowgroup">
+<tr role="row">
+<th scope="col" role="columnheader">比較面向</th>
+<th scope="col" role="columnheader">德國：勞方監事</th>
+<th scope="col" role="columnheader">臺灣：國營事業勞工董事或理事</th>
 </tr>
 </thead>
-<tbody>
-<tr>
-<td>哪些企業有法定席次？</td>
-<td>符合相關法律的企業通常僱用逾 500 人時，監事會勞方席次通常為三分之一。通常僱用逾 2,000 人且適用《共同決定法》者，勞資席次各半。特定產業另有制度（Drittelbeteiligungsgesetz, 2004, §§ 1, 4; Mitbestimmungsgesetz, 1976, §§ 1, 7）。</td>
-<td>《國營事業管理法》第 35 條規定，代表政府股份的董事或理事席次至少五分之一由主管機關聘請工會推派的代表擔任。一般民營公司沒有相同的普遍法定席次要求。</td>
+<tbody role="rowgroup">
+<tr role="row">
+<td role="cell"><span class="mobile-field" aria-hidden="true">比較面向</span><div class="cell-value">哪些企業有法定席次？</div></td>
+<td role="cell"><span class="mobile-field" aria-hidden="true">德國：勞方監事</span><div class="cell-value">符合相關法律的企業通常僱用逾 500 人時，監事會勞方席次通常為三分之一。通常僱用逾 2,000 人且適用《共同決定法》者，勞資席次各半。特定產業另有制度（Drittelbeteiligungsgesetz, 2004, §§ 1, 4; Mitbestimmungsgesetz, 1976, §§ 1, 7）。</div></td>
+<td role="cell"><span class="mobile-field" aria-hidden="true">臺灣：國營事業勞工董事或理事</span><div class="cell-value">《國營事業管理法》第 35 條規定，代表政府股份的董事或理事席次至少五分之一由主管機關聘請工會推派的代表擔任。一般民營公司沒有相同的普遍法定席次要求。</div></td>
 </tr>
-<tr>
-<td>代表進入哪個機關？</td>
-<td>勞方代表進入監事會。</td>
-<td>工會推派的代表進入董事會或理事會。</td>
+<tr role="row">
+<td role="cell"><span class="mobile-field" aria-hidden="true">比較面向</span><div class="cell-value">代表進入哪個機關？</div></td>
+<td role="cell"><span class="mobile-field" aria-hidden="true">德國：勞方監事</span><div class="cell-value">勞方代表進入監事會。</div></td>
+<td role="cell"><span class="mobile-field" aria-hidden="true">臺灣：國營事業勞工董事或理事</span><div class="cell-value">工會推派的代表進入董事會或理事會。</div></td>
 </tr>
-<tr>
-<td>代表如何參與決策？</td>
-<td>勞方監事可參與監督及表決。依《共同決定法》，特定平票情形下，監事會主席有第二票（Mitbestimmungsgesetz, 1976, § 29）。</td>
-<td>勞工董事或理事依其職務參與所屬機關的議事及表決。</td>
+<tr role="row">
+<td role="cell"><span class="mobile-field" aria-hidden="true">比較面向</span><div class="cell-value">代表如何參與決策？</div></td>
+<td role="cell"><span class="mobile-field" aria-hidden="true">德國：勞方監事</span><div class="cell-value">勞方監事可參與監督及表決。依《共同決定法》，特定平票情形下，監事會主席有第二票（Mitbestimmungsgesetz, 1976, § 29）。</div></td>
+<td role="cell"><span class="mobile-field" aria-hidden="true">臺灣：國營事業勞工董事或理事</span><div class="cell-value">勞工董事或理事依其職務參與所屬機關的議事及表決。</div></td>
 </tr>
 </tbody>
 </table></div>
@@ -331,33 +355,33 @@ main:not(:has(#show-locations:checked)) :is(.table-location:target, blockquote:t
 <p id="ch05-s04-p03" class="numbered-paragraph"><a class="location paragraph-location" href="#ch05-s04-p03" aria-label="連結至 5.4 ¶3">5.4 ¶3</a>《聯合國工商企業與人權指導原則》（United Nations Guiding Principles on Business and Human Rights, UNGPs）包含國家保護人權、企業尊重人權及取得救濟三支柱（United Nations, 2011）。</p>
 <p id="ch05-s04-p04" class="numbered-paragraph"><a class="location paragraph-location" href="#ch05-s04-p04" aria-label="連結至 5.4 ¶4">5.4 ¶4</a>企業可用人權盡職調查（Human Rights Due Diligence, HRDD）把警訊變成一連串可驗證的工作。以裂縫案為例，先訪談工人並委託獨立檢查來評估影響，再讓採購與管理部門採取行動，例如協商交期、指定改善負責人。接著追蹤缺失是否修補、獨立複驗是否通過，並用工人能理解的方式說明處理進度（United Nations, 2011, Principles 17–21）。</p>
 <p id="ch05-s04-p05" class="numbered-paragraph"><a class="location paragraph-location" href="#ch05-s04-p05" aria-label="連結至 5.4 ¶5">5.4 ¶5</a>企業若造成或促成傷害，應提供補救或合作補救（United Nations, 2011, Principle 22）。如果傷害透過商業關係與企業的營運、產品或服務直接關聯，企業應設法防止或減輕影響，例如運用採購關係促使供應商改善（United Nations, 2011, Principle 13）。</p>
-<div class="table-location" id="ch05-table-04"><a class="location " href="#ch05-table-04" aria-label="連結至 表 5-4">表 5-4</a></div><div class="table-scroll" role="region" tabindex="0" aria-label="表格，可橫向捲動" style="--table-width:42rem"><table>
-<thead>
-<tr>
-<th>受影響的人與訴求</th>
-<th>風險證據</th>
-<th>誰能採取行動</th>
-<th>如何驗證改善</th>
+<div class="table-location" id="ch05-table-04"><a class="location " href="#ch05-table-04" aria-label="連結至 表 5-4">表 5-4</a></div><div class="table-scroll" role="region" tabindex="0" aria-label="教材表格" style="--table-width:42rem"><table role="table">
+<thead role="rowgroup">
+<tr role="row">
+<th scope="col" role="columnheader">受影響的人與訴求</th>
+<th scope="col" role="columnheader">風險證據</th>
+<th scope="col" role="columnheader">誰能採取行動</th>
+<th scope="col" role="columnheader">如何驗證改善</th>
 </tr>
 </thead>
-<tbody>
-<tr>
-<td>工人要求安全工作</td>
-<td>裂縫照片、工人訪談、獨立結構檢查</td>
-<td>廠方處理現場，主管機關依法介入，品牌調整交期並要求改善</td>
-<td>查核危險區域停用、改善項目及獨立復驗，向工人確認措施已落實</td>
+<tbody role="rowgroup">
+<tr role="row">
+<td role="cell"><span class="mobile-field" aria-hidden="true">受影響的人與訴求</span><div class="cell-value">工人要求安全工作</div></td>
+<td role="cell"><span class="mobile-field" aria-hidden="true">風險證據</span><div class="cell-value">裂縫照片、工人訪談、獨立結構檢查</div></td>
+<td role="cell"><span class="mobile-field" aria-hidden="true">誰能採取行動</span><div class="cell-value">廠方處理現場，主管機關依法介入，品牌調整交期並要求改善</div></td>
+<td role="cell"><span class="mobile-field" aria-hidden="true">如何驗證改善</span><div class="cell-value">查核危險區域停用、改善項目及獨立復驗，向工人確認措施已落實</div></td>
 </tr>
-<tr>
-<td>工人希望通報後免受報復</td>
-<td>申訴紀錄、班表與工資資料、匿名訪談</td>
-<td>廠方及品牌建立保密通報與不報復措施，讓工人代表參與追蹤</td>
-<td>檢查是否有扣薪、調職等不利處分，並查核案件處理與申訴人回饋</td>
+<tr role="row">
+<td role="cell"><span class="mobile-field" aria-hidden="true">受影響的人與訴求</span><div class="cell-value">工人希望通報後免受報復</div></td>
+<td role="cell"><span class="mobile-field" aria-hidden="true">風險證據</span><div class="cell-value">申訴紀錄、班表與工資資料、匿名訪談</div></td>
+<td role="cell"><span class="mobile-field" aria-hidden="true">誰能採取行動</span><div class="cell-value">廠方及品牌建立保密通報與不報復措施，讓工人代表參與追蹤</div></td>
+<td role="cell"><span class="mobile-field" aria-hidden="true">如何驗證改善</span><div class="cell-value">檢查是否有扣薪、調職等不利處分，並查核案件處理與申訴人回饋</div></td>
 </tr>
-<tr>
-<td>受傷工人與家屬需要救濟</td>
-<td>傷亡與薪資紀錄、家屬需求、補償申請資料</td>
-<td>依各方造成或促成傷害的情形，由廠方、品牌及相關機構處理或合作補救</td>
-<td>公布適當的彙總資料，追蹤補償是否送達，以及申訴能否獲得處理</td>
+<tr role="row">
+<td role="cell"><span class="mobile-field" aria-hidden="true">受影響的人與訴求</span><div class="cell-value">受傷工人與家屬需要救濟</div></td>
+<td role="cell"><span class="mobile-field" aria-hidden="true">風險證據</span><div class="cell-value">傷亡與薪資紀錄、家屬需求、補償申請資料</div></td>
+<td role="cell"><span class="mobile-field" aria-hidden="true">誰能採取行動</span><div class="cell-value">依各方造成或促成傷害的情形，由廠方、品牌及相關機構處理或合作補救</div></td>
+<td role="cell"><span class="mobile-field" aria-hidden="true">如何驗證改善</span><div class="cell-value">公布適當的彙總資料，追蹤補償是否送達，以及申訴能否獲得處理</div></td>
 </tr>
 </tbody>
 </table></div>
