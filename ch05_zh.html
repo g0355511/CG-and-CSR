@@ -153,17 +153,17 @@ h1,h2,h3 { overflow-wrap: anywhere; }
   height: 1rem;
   accent-color: #08665e;
 }
-main:not(:has(#show-locations:checked)) .location { display: none; }
-main:not(:has(#show-locations:checked)) .numbered-paragraph { padding-inline-start: 0; }
-main:not(:has(#show-locations:checked)) :is(.block-location, .table-location) { display: none; }
-main:not(:has(#show-locations:checked)) :is(h2, h3, p, li):target > .location {
+body:not(:has(#show-locations:checked)) main .location { display: none; }
+body:not(:has(#show-locations:checked)) main .numbered-paragraph { padding-inline-start: 0; }
+body:not(:has(#show-locations:checked)) main :is(.block-location, .table-location) { display: none; }
+body:not(:has(#show-locations:checked)) main :is(h2, h3, p, li):target > .location {
   display: inline-block;
   position: static;
 }
-main:not(:has(#show-locations:checked)) :is(.table-location:target, blockquote:target > .block-location) {
+body:not(:has(#show-locations:checked)) main :is(.table-location:target, blockquote:target > .block-location) {
   display: block;
 }
-main:not(:has(#show-locations:checked)) :is(.table-location:target, blockquote:target > .block-location) > .location {
+body:not(:has(#show-locations:checked)) main :is(.table-location:target, blockquote:target > .block-location) > .location {
   display: inline-block;
 }
 </style>
@@ -192,19 +192,20 @@ main:not(:has(#show-locations:checked)) :is(.table-location:target, blockquote:t
 }
 </style>
 <style>
-.font-controls { position: fixed; z-index: 5; right: max(.65rem, env(safe-area-inset-right)); bottom: max(.65rem, env(safe-area-inset-bottom)); display: flex; align-items: center; gap: 4px; padding: 4px; border: 1px solid #9fb5c3; border-radius: 12px; background: #fff; color: #153b5b; box-shadow: 0 3px 14px #153b5b25; font-size: 15px; }
+.font-controls { position: fixed; z-index: 5; right: max(.65rem, env(safe-area-inset-right)); bottom: max(.65rem, env(safe-area-inset-bottom)); display: grid; grid-template-columns: auto auto auto; align-items: center; max-width: calc(100% - 1.3rem); gap: 4px; padding: 4px; border: 1px solid #9fb5c3; border-radius: 12px; background: #fff; color: #153b5b; box-shadow: 0 3px 14px #153b5b25; font-size: 15px; }
 .font-controls[hidden] { display: none; }
+.font-controls .location-option { grid-column: 1 / -1; justify-content: center; min-height: 44px; padding-inline: 6px; font-size: inherit; }
 .font-controls button { min-width: 44px; min-height: 44px; border: 0; border-radius: 8px; background: #eaf4ff; color: #153b5b; font: 700 16px system-ui, sans-serif; cursor: pointer; }
 .font-controls button:disabled { opacity: .45; cursor: default; }
 .font-controls output { min-width: 4ch; text-align: center; font-variant-numeric: tabular-nums; }
-body:has(.font-controls:not([hidden])) main { padding-bottom: calc(5rem + env(safe-area-inset-bottom)); }
+body:has(.font-controls:not([hidden])) main { padding-bottom: calc(104px + env(safe-area-inset-bottom)); }
 @media print { .font-controls { display: none; } }
 </style>
 </head>
 <body>
 <main>
 <span id="chapter-five-reading" hidden></span>
-<h1 id="section">第5章 利害關係人理論與管理</h1><nav class="chapter-toc" aria-label="本章目錄"><p><strong>本章目錄</strong></p><ol><li><a href="#ch05-intro">章首個案</a></li><li><a href="#ch05-s01">5.1 誰是利害關係人？誰的訴求優先？</a></li><li><a href="#ch05-s02">5.2 工人的聲音如何進入決策？德國與臺灣的比較</a></li><li><a href="#ch05-s03">5.3 股東與其他利害關係人的訴求衝突時，怎麼決定？</a></li><li><a href="#ch05-s04">5.4 供應商通過稽核，品牌還要做什麼？</a></li><li><a href="#ch05-s05">5.5 工廠之外，誰承受企業決策的後果？</a></li><li><a href="#ch05-summary">本章小結</a></li><li><a href="#ch05-case">章尾個案</a></li><li><a href="#ch05-exercises">習題</a></li><li><a href="#ch05-refs">參考文獻</a></li></ol><p><label class="location-option"><input id="show-locations" type="checkbox"> 顯示課堂位置標記</label></p></nav>
+<h1 id="section">第5章 利害關係人理論與管理</h1><nav class="chapter-toc" aria-label="本章目錄"><p><strong>本章目錄</strong></p><ol><li><a href="#ch05-intro">章首個案</a></li><li><a href="#ch05-s01">5.1 誰是利害關係人？誰的訴求優先？</a></li><li><a href="#ch05-s02">5.2 工人的聲音如何進入決策？德國與臺灣的比較</a></li><li><a href="#ch05-s03">5.3 股東與其他利害關係人的訴求衝突時，怎麼決定？</a></li><li><a href="#ch05-s04">5.4 供應商通過稽核，品牌還要做什麼？</a></li><li><a href="#ch05-s05">5.5 工廠之外，誰承受企業決策的後果？</a></li><li><a href="#ch05-summary">本章小結</a></li><li><a href="#ch05-case">章尾個案</a></li><li><a href="#ch05-exercises">習題</a></li><li><a href="#ch05-refs">參考文獻</a></li></ol><p></p></nav>
 <span id="rana-plaza" class="legacy-anchor"></span><h2 id="ch05-intro">章首個案　Rana Plaza 倒塌前，誰能讓工廠停工？</h2>
 <p id="ch05-intro-p01" class="numbered-paragraph"><a class="location paragraph-location" href="#ch05-intro-p01" aria-label="連結至 章首個案 ¶1">章首個案 ¶1</a>2013 年 4 月 24 日，孟加拉達卡附近的 Rana Plaza 大樓倒塌。大樓內有五家成衣工廠。依國際勞工組織（International Labour Organization, ILO）公布的統計，事故造成至少 1,132 人死亡、逾 2,500 人受傷（ILO, 2024）。當工人察覺工作場所可能有危險，他們能向誰通報，又能否安全離開？對遠在海外的品牌商而言，工廠是否安全，也取決於現場資訊能不能傳到有權要求改善的人手中。</p>
 <blockquote id="ch05-intro-b01"><p class="block-location"><a class="location " href="#ch05-intro-b01" aria-label="連結至 章首個案 提示 1">章首個案 提示 1</a></p>
@@ -503,10 +504,11 @@ body:has(.font-controls:not([hidden])) main { padding-bottom: calc(5rem + env(sa
 <a href="https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=J0120001">https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=J0120001</a></p>
 </div>
 </main>
-<div class="font-controls" role="group" aria-label="調整教材字級" hidden>
+<div class="font-controls" role="group" aria-label="教材閱讀工具" hidden>
   <button type="button" id="font-smaller" aria-label="縮小字級">A−</button>
   <output id="font-level" aria-live="polite" aria-label="目前字級比例">100%</output>
   <button type="button" id="font-larger" aria-label="放大字級">A＋</button>
+  <label class="location-option"><input id="show-locations" type="checkbox"> 位置標記</label>
 </div>
 <script>
 (() => {
