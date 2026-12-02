@@ -191,6 +191,15 @@ main:not(:has(#show-locations:checked)) :is(.table-location:target, blockquote:t
   .cell-value { min-width: 0; }
 }
 </style>
+<style>
+.font-controls { position: fixed; z-index: 5; right: max(.65rem, env(safe-area-inset-right)); bottom: max(.65rem, env(safe-area-inset-bottom)); display: flex; align-items: center; gap: 4px; padding: 4px; border: 1px solid #9fb5c3; border-radius: 12px; background: #fff; color: #153b5b; box-shadow: 0 3px 14px #153b5b25; font-size: 15px; }
+.font-controls[hidden] { display: none; }
+.font-controls button { min-width: 44px; min-height: 44px; border: 0; border-radius: 8px; background: #eaf4ff; color: #153b5b; font: 700 16px system-ui, sans-serif; cursor: pointer; }
+.font-controls button:disabled { opacity: .45; cursor: default; }
+.font-controls output { min-width: 4ch; text-align: center; font-variant-numeric: tabular-nums; }
+body:has(.font-controls:not([hidden])) main { padding-bottom: calc(5rem + env(safe-area-inset-bottom)); }
+@media print { .font-controls { display: none; } }
+</style>
 </head>
 <body>
 <main>
@@ -287,6 +296,29 @@ main:not(:has(#show-locations:checked)) :is(.table-location:target, blockquote:t
 </tbody>
 </table></div>
 <p id="ch05-s01-p07" class="numbered-paragraph"><a class="location paragraph-location" href="#ch05-s01-p07" aria-label="連結至 5.1 ¶7">5.1 ¶7</a>表註：每一列是一種屬性組合，對應一個類型。原文再把只有一項屬性的三種類型合稱為「潛在類」，具兩項屬性的三種類型合稱為「期待類」，三項齊備的決定型歸入「決定類」（Mitchell et al., 1997）。這些名稱描述管理者如何看待當下的關係與訴求。</p>
+<p>這個模型說的是<strong>管理者實際會把注意力放在哪裡</strong>。當管理者看見的屬性從一項增加到兩項，通常會更重視該訴求。三項齊備時，模型預期管理者會給予最高優先。只有一項或兩項的各種類型之間，模型沒有規定固定的先後順序（Mitchell et al., 1997, pp. 874–878）。</p>
+<details id="ch05-salience-types">
+<summary><strong>七種類型怎麼理解？看工廠與品牌的例子</strong></summary>
+<p>以下都是假設情境。分類要先說清楚「哪一位管理者、面對哪一項訴求、在什麼時間點」。</p>
+<dl>
+<dt><strong>休眠型（Dormant）｜只有權力</strong></dt>
+<dd>有能力影響企業，但這股力量尚未用在一項正當或急迫的訴求上。例如，一個能左右輿論的團體目前和品牌沒有公認的關係，也沒有向品牌提出急需回應的要求。管理者可能先觀察，等它提出有正當依據或急迫的訴求時，才提高關注。</dd>
+<dt><strong>裁量型（Discretionary）｜只有正當性</strong></dt>
+<dd>訴求有合理依據，但提出者缺乏施加壓力的能力，事情也不趕。例如，社區職訓機構邀請品牌參與明年的技能培訓。品牌何時投入，多半取決於管理者的意願與規劃，所以稱為「裁量」。</dd>
+<dt><strong>要求型（Demanding）｜只有急迫性</strong></dt>
+<dd>當事人要求很快得到答覆，管理者卻還看不出合理依據，也看不出對方能影響決定。例如，陌生帳號要求品牌今天交出某份內部文件，但未說明理由。期限很急可能引起注意，通常仍要等到釐清訴求依據或實際影響，才會提高優先順序。</dd>
+<dt><strong>主導型（Dominant）｜權力＋正當性</strong></dt>
+<dd>對方有影響力，訴求也有正當依據，因此通常已有穩定的發言管道。例如，主要買方依契約要求工廠提交例行安全報告。管理者通常會安排例行處理。若又發現立即危害，訴求就可能升到最高優先。</dd>
+<dt><strong>依賴型（Dependent）｜正當性＋急迫性</strong></dt>
+<dd>事情合理而且不能等，當事人卻缺乏影響決策的力量。例如，工人通報裂縫，但無法自行促使品牌要求查驗。他們可能需要工會、買方或主管機關代為推動。當警訊透過這些管道進入決策，管理者就比較可能優先處理。</dd>
+<dt><strong>危險型（Dangerous）｜權力＋急迫性</strong></dt>
+<dd>對方能立即施壓，但管理者認為其訴求或施壓方式缺乏正當性。例如，有人威脅立即干擾出貨，藉此要求利益。管理者可能優先處理眼前的營運風險。「危險」指此種情境可能涉及強迫性壓力，不能用來標籤某一群人。</dd>
+<dt><strong>決定型（Definitive）｜權力＋正當性＋急迫性</strong></dt>
+<dd>對方有能力促成行動，訴求具有正當依據，也必須及時處理。例如，主管機關發現立即的結構風險，依法要求工廠停用危險區域。對廠方管理者而言，三項屬性同時具備，模型預期此事會取得最高優先。</dd>
+</dl>
+<p><strong>回到裂縫情境。</strong> 工人聯繫工會，或主管機關介入，都可能改變警訊受到重視的程度。但即使工人原本沒有影響力，可信的生命安全警訊也應及時查證與處置。下一小節會用這個差異說明企業應如何排定優先順序。</p>
+</details>
+
 <span  id="section-4"></span><h3 id="ch05-s01-sub03"><a class="location " href="#ch05-s01-sub03" aria-label="連結至 5.1.3">5.1.3</a>三、企業應優先回應誰？</h3>
 <p id="ch05-s01-p08" class="numbered-paragraph"><a class="location paragraph-location" href="#ch05-s01-p08" aria-label="連結至 5.1 ¶8">5.1 ¶8</a>先用顯著性模型理解哪些警訊容易進入會議，再依法定義務、可能傷害的嚴重程度和延誤的後果判斷處理優先順序。採購部有固定的報告管道，工人的警訊可能只是一則訊息。即使兩者的影響力不同，可信的生命安全警訊仍需優先處理（United Nations, 2011, Principle 24）。</p>
 <blockquote id="ch05-s01-b01"><p class="block-location"><a class="location " href="#ch05-s01-b01" aria-label="連結至 5.1 提示 1">5.1 提示 1</a></p>
@@ -471,5 +503,48 @@ main:not(:has(#show-locations:checked)) :is(.table-location:target, blockquote:t
 <a href="https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=J0120001">https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=J0120001</a></p>
 </div>
 </main>
+<div class="font-controls" role="group" aria-label="調整教材字級" hidden>
+  <button type="button" id="font-smaller" aria-label="縮小字級">A−</button>
+  <output id="font-level" aria-live="polite" aria-label="目前字級比例">100%</output>
+  <button type="button" id="font-larger" aria-label="放大字級">A＋</button>
+</div>
+<script>
+(() => {
+  const controls = document.querySelector('.font-controls');
+  const smaller = document.getElementById('font-smaller');
+  const larger = document.getElementById('font-larger');
+  const level = document.getElementById('font-level');
+  const key = 'ch05-zh-font-percent';
+  const minimum = 80;
+  const maximum = 160;
+  const step = 10;
+  let percent = 100;
+
+  try {
+    const saved = Number(localStorage.getItem(key));
+    if (saved >= minimum && saved <= maximum && saved % step === 0) percent = saved;
+  } catch {
+    // Some file viewers do not allow local storage.
+  }
+
+  function applySize() {
+    document.documentElement.style.fontSize = percent + '%';
+    level.textContent = percent + '%';
+    smaller.disabled = percent <= minimum;
+    larger.disabled = percent >= maximum;
+  }
+
+  function adjust(change) {
+    percent = Math.min(maximum, Math.max(minimum, percent + change));
+    applySize();
+    try { localStorage.setItem(key, String(percent)); } catch {}
+  }
+
+  smaller.addEventListener('click', () => adjust(-step));
+  larger.addEventListener('click', () => adjust(step));
+  applySize();
+  controls.hidden = false;
+})();
+</script>
 </body>
 </html>
