@@ -1,0 +1,802 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 6. What Responsibilities Do We Owe Society? CSR: Definitions and Theories</title>
+<style>
+:root {
+  color-scheme: light;
+  color: #203246;
+  background: #eaf1f6;
+  font-family: system-ui, "Microsoft JhengHei", sans-serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; padding: clamp(.5rem, 3vw, 2rem); line-height: 1.75; overflow-wrap: normal; word-break: normal; }
+main {
+  max-width: 66rem;
+  margin-inline: auto;
+  padding: clamp(1rem, 4vw, 3rem);
+  background: #fff;
+  border: 1px solid #d6e2ec;
+  border-radius: .8rem;
+}
+h1, h2, h3 { line-height: 1.35; }
+h1 { font-size: clamp(1.65rem, 4vw, 2.65rem); color: #142c41; margin-top: 0; }
+h2 { font-size: clamp(1.28rem, 3vw, 1.8rem); color: #124d68; margin-top: 1.9em; }
+h3 { font-size: clamp(1.08rem, 2vw, 1.3rem); margin-top: 1.6em; color: #1b4b60; }
+p, ul, ol { margin-block: .85em; }
+ul, ol { padding-inline-start: 1.5rem; }
+li + li { margin-top: .4rem; }
+a { color: #075985; text-underline-offset: .17em; overflow-wrap: anywhere; }
+blockquote {
+  margin: 1.2rem 0;
+  padding: .8rem clamp(.75rem, 3vw, 1.25rem);
+  border-inline-start: .26rem solid #247b87;
+  background: #edf7f8;
+  border-radius: .3rem;
+}
+blockquote > :first-child { margin-top: 0; }
+blockquote > :last-child { margin-bottom: 0; }
+hr { border: 0; border-top: 1px solid #d6e2ec; margin-block: 2rem; }
+.table-scroll { margin-block: 1.15rem; max-width: 100%; overflow-x: auto; }
+:focus-visible { outline: 2px solid #075985; outline-offset: 2px; }
+table { border-collapse: collapse; width: 100%; min-width: var(--table-width, 0); table-layout: fixed; font-size: .95rem; }
+th, td { padding: .6rem .75rem; text-align: start; vertical-align: top; border: 1px solid #9eafbe; overflow-wrap: break-word; }
+table :is(th, td):first-child { width: 22%; }
+th { background: #e5f0f6; }
+tbody tr:nth-child(even) { background: #f5f8fa; }
+.references p { margin-block: 1rem; }
+@media (max-width: 480px) {
+  body { padding: 0; }
+  main { border: 0; border-radius: 0; }
+  th, td { padding: .45rem .6rem; }
+}
+@media print {
+  body, main { padding: 0; background: #fff; border: 0; }
+  .table-scroll { overflow: visible; }
+  table { min-width: 0; }
+}
+
+body:has(#chapter-six-reading) {
+  --ch6-navy: #153b5b;
+  --ch6-teal: #08665e;
+  --ch6-line: #7f9bad;
+  --ch6-link: #075985;
+  --ch6-stripe: #eff5f9;
+  --ch6-note: #fff6df;
+  --ch6-note-accent: #98701d;
+  --ch6-case: #eaf4ff;
+  --ch6-case-accent: #306ca5;
+  --ch6-extension: #e8f6ee;
+  --ch6-extension-accent: #287257;
+}
+body:has(#chapter-six-reading) h1 { color: var(--ch6-navy); border-bottom: 3px solid var(--ch6-teal); padding-bottom: .35em; }
+body:has(#chapter-six-reading) h2 { color: var(--ch6-teal); }
+body:has(#chapter-six-reading) h3 { color: var(--ch6-navy); }
+body:has(#chapter-six-reading) hr { border: 0; border-top: 1px solid var(--ch6-line); }
+body:has(#chapter-six-reading) blockquote {
+  background: var(--ch6-note);
+  color: #203246;
+  border-inline-start: .28rem solid var(--ch6-note-accent);
+  border-radius: .35rem;
+  padding: .7rem 1rem;
+  margin-inline: 0;
+}
+body:has(#chapter-six-reading) blockquote:first-of-type {
+  background: var(--ch6-case);
+  border-inline-start-color: var(--ch6-case-accent);
+}
+body:has(#chapter-six-reading) blockquote:last-of-type {
+  background: var(--ch6-extension);
+  border-inline-start-color: var(--ch6-extension-accent);
+}
+body:has(#chapter-six-reading) blockquote > :first-child { margin-top: 0; }
+body:has(#chapter-six-reading) blockquote > :last-child { margin-bottom: 0; }
+body:has(#chapter-six-reading) table { border-collapse: collapse; }
+body:has(#chapter-six-reading) table :is(th, td) { border: 1px solid var(--ch6-line); }
+body:has(#chapter-six-reading) table th { background: var(--ch6-navy); color: #fff; }
+body:has(#chapter-six-reading) table tbody tr:nth-child(even) { background: var(--ch6-stripe); }
+body:has(#chapter-six-reading) a { color: var(--ch6-link); overflow-wrap: anywhere; text-underline-offset: .16em; }
+body:has(#chapter-six-reading) table:not(.table-scroll > table) { display: block; max-width: 100%; overflow-x: auto; }
+body.vscode-dark:has(#chapter-six-reading),
+body.vscode-high-contrast:has(#chapter-six-reading) {
+  --ch6-navy: #9fcaff;
+  --ch6-teal: #85ddd1;
+  --ch6-line: #7892a5;
+  --ch6-link: #8dcfff;
+  --ch6-stripe: #273848;
+}
+body:is(.vscode-dark, .vscode-high-contrast):has(#chapter-six-reading) table th { color: #142c41; }
+body:is(.vscode-dark, .vscode-high-contrast):has(#chapter-six-reading) blockquote a { color: #075985; }
+</style>
+<style>
+html { font-size: 100%; }
+body { font-size: 1.05rem; }
+h1 { font-size: 1.85rem; }
+h2 { font-size: 1.45rem; }
+h3 { font-size: 1.15rem; }
+h1,h2,h3 { overflow-wrap: anywhere; }
+[id] { scroll-margin-top: 1rem; }
+.chapter-toc { background: #f0f6fa; padding: .65rem 1rem; border: 1px solid #c5d9e7; border-radius: .5rem; }
+.chapter-toc p { margin: .45rem 0; }
+.chapter-toc ol { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .3rem 1.5rem; list-style: none; padding: 0; }
+.chapter-toc li { margin: 0; }
+.location { display: inline-block; font-size: .83rem; font-weight: 650; line-height: 1.4; color: #075c57; background: #e7f5f2; padding: .15em .45em; border-radius: .24rem; margin-inline-end: .45em; vertical-align: middle; white-space: nowrap; }
+.numbered-paragraph { position: relative; }
+.table-location { margin-top: 1rem; }
+.table-location + .table-scroll { margin-top: .35rem; }
+.legacy-anchor { display: block; height: 0; }
+:target:not(.legacy-anchor) { outline: 2px solid #168477; outline-offset: .18rem; }
+@media (min-width: 900px) {
+  .numbered-paragraph { padding-inline-start: 7rem; }
+  .paragraph-location { position: absolute; inset-inline-start: 0; top: .18em; }
+}
+@media (max-width: 620px) {
+  .chapter-toc ol { grid-template-columns: 1fr; }
+  .paragraph-location { display: table; margin-bottom: .25rem; }
+}
+</style>
+
+<style>
+.location-option {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  min-height: 2.75rem;
+  cursor: pointer;
+  font-size: .9rem;
+}
+.location-option input {
+  flex: none;
+  width: 1rem;
+  height: 1rem;
+  accent-color: #08665e;
+}
+body:not(:has(#show-locations:checked)) main .location { display: none; }
+body:not(:has(#show-locations:checked)) main .numbered-paragraph { padding-inline-start: 0; }
+body:not(:has(#show-locations:checked)) main :is(.block-location, .table-location) { display: none; }
+body:not(:has(#show-locations:checked)) main :is(h2, h3, p, li):target > .location {
+  display: inline-block;
+  position: static;
+}
+body:not(:has(#show-locations:checked)) main :is(.table-location:target, blockquote:target > .block-location) {
+  display: block;
+}
+body:not(:has(#show-locations:checked)) main :is(.table-location:target, blockquote:target > .block-location) > .location {
+  display: inline-block;
+}
+</style>
+<style>
+.mobile-field { display: none; }
+@media screen and (max-width: 680px) {
+  body { padding: 0; font-size: 1.25rem; line-height: 1.7; overflow-wrap: anywhere; }
+  main { width: 100%; min-width: 0; padding: 1rem; border: 0; border-radius: 0; }
+  h1, h2, h3, blockquote, .references { min-width: 0; max-width: 100%; }
+  .chapter-toc ol { grid-template-columns: minmax(0, 1fr); }
+  .table-scroll { width: 100%; min-width: 0; overflow: visible; }
+  .table-scroll table { display: block; width: 100%; min-width: 0; max-width: 100%; font-size: 1.125rem; position: relative; }
+  .table-scroll thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .table-scroll tbody { display: grid; gap: .75rem; background: transparent; }
+  body:has(#chapter-six-reading) .table-scroll tbody tr {
+    display: block; min-width: 0; border: 1px solid #7f9bad; border-radius: .4rem; background: #fff;
+  }
+  body:has(#chapter-six-reading) .table-scroll tbody td {
+    display: grid; grid-template-columns: minmax(0, 1fr); gap: .2rem; width: auto;
+    min-width: 0; padding: .6rem .75rem; border: 0; overflow-wrap: anywhere;
+  }
+  body:has(#chapter-six-reading) .table-scroll tbody td + td { border-top: 1px solid #d6e2ec; }
+  .table-scroll tbody td:first-child { background: #eaf4ff; }
+  .mobile-field { display: block; color: #153b5b; font-weight: 700; font-size: 1rem; }
+  .cell-value { min-width: 0; }
+}
+</style>
+<style>
+.font-controls { position: fixed; z-index: 5; right: max(.65rem, env(safe-area-inset-right)); bottom: max(.65rem, env(safe-area-inset-bottom)); display: grid; grid-template-columns: auto auto auto; align-items: center; max-width: calc(100% - 1.3rem); gap: 4px; padding: 4px; border: 1px solid #9fb5c3; border-radius: 12px; background: #fff; color: #153b5b; box-shadow: 0 3px 14px #153b5b25; font-size: 15px; }
+.font-controls[hidden] { display: none; }
+.font-controls .location-option { grid-column: 1 / -1; justify-content: center; min-height: 44px; padding-inline: 6px; font-size: inherit; }
+.font-controls button { min-width: 44px; min-height: 44px; border: 0; border-radius: 8px; background: #eaf4ff; color: #153b5b; font: 700 16px system-ui, sans-serif; cursor: pointer; }
+.font-controls button:disabled { opacity: .45; cursor: default; }
+.font-controls output { min-width: 4ch; text-align: center; font-variant-numeric: tabular-nums; }
+body:has(.font-controls:not([hidden])) main { padding-bottom: calc(104px + env(safe-area-inset-bottom)); }
+@media print { .font-controls { display: none; } }
+</style>
+<style>
+
+/* Chapter 6 reading palette */
+:root{--ink:#24324b;--teal:#08645c;--blue:#245391;--violet:#663b87;--amber:#80500d;--berry:#923654;background:#f1f5fa}
+body:has(#chapter-six-reading){background:linear-gradient(145deg,#e9f7f4 0%,#f2f0fc 53%,#fff4e5 100%);color:var(--ink)}
+#chapter-six-reading{background:#fff;color:var(--ink);border-color:#c9d9e6}
+body:has(#chapter-six-reading) #chapter-six-reading h1{color:#21345a;border-color:var(--teal);background:linear-gradient(110deg,#ddf4ee,#ece8fa 72%,#fff2dc);padding:.65em .7em;border-radius:.5rem}
+#chapter-six-reading .chapter-toc{background:#eef7fc;border-color:#c8deec}
+#chapter-six-reading .chapter-toc a{color:#245391}
+body:has(#chapter-six-reading) #chapter-six-reading h2{border-inline-start:.28em solid currentColor;padding-inline-start:.55em;color:var(--section-color,var(--teal))}
+#volkswagen-csr,#volkswagen-2{--section-color:var(--berry)}
+#section{--section-color:var(--blue)}
+#carroll{--section-color:var(--violet)}
+#csr-2{--section-color:var(--teal)}
+#section-3{--section-color:var(--amber)}
+#chapter-six-reading .focus-question{color:var(--berry)}
+#chapter-six-reading .focus-concept{color:var(--teal)}
+#chapter-six-reading .focus-boundary{color:var(--violet)}
+#chapter-six-reading .focus-evidence{color:var(--blue)}
+#chapter-six-reading .focus-reflect{color:var(--amber)}
+#chapter-six-reading .focus-lead{background:#fcf0f4;border-inline-start:.25rem solid var(--berry);border-radius:.35rem;padding-block:.65em}
+#chapter-six-reading .reading-map{margin:1.2rem 0;padding:1rem;border:1px solid #cedbe8;border-radius:.65rem;background:#f6f9fc}
+.reading-map figcaption{font-weight:750;color:#21345a}
+.reading-map ol{display:grid;grid-template-columns:repeat(var(--columns,4),minmax(0,1fr));list-style:none;gap:.6rem;padding:0;margin:.65rem 0 0;counter-reset:reading-step}
+.reading-map li{margin:0;min-width:0;padding:.55em .65em;border:1px solid #d3dce7;border-top:.25rem solid var(--node-color);border-radius:.42rem;background:#fff;counter-increment:reading-step;overflow-wrap:anywhere}
+.reading-map li:nth-child(1){--node-color:var(--blue)}
+.reading-map li:nth-child(2){--node-color:var(--violet)}
+.reading-map li:nth-child(3){--node-color:var(--teal)}
+.reading-map li:nth-child(4){--node-color:var(--amber)}
+.reading-map li::before{content:counter(reading-step) ". ";font-weight:750;color:var(--node-color)}
+.reading-map li strong{color:var(--node-color)}
+.reading-map li small{display:block;margin-top:.25em;font-size:.88em}
+.reading-map.three{--columns:3}
+@media(max-width:820px){.reading-map ol{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.reading-map ol{grid-template-columns:minmax(0,1fr)}}
+@media print{body:has(#chapter-six-reading),#chapter-six-reading h1,#chapter-six-reading .reading-map{background:#fff!important}.reading-map{break-inside:avoid}}
+
+</style>
+</head>
+<body>
+<main id="chapter-six-reading">
+<h1 id="chapter-6.what-responsibilities-do-we-owe-society-csr-definitions-and-theories">Chapter 6. What Responsibilities Do We Owe Society? CSR: Definitions and Theories</h1>
+<nav class="chapter-toc" aria-label="Chapter contents"><p><strong>Contents</strong></p><ol><li><a href="#opening-case-volkswagens-emissions-scandal-and-the-failure-of-corporate-responsibility">Opening Case: Volkswagen’s Emissions Scandal and the Failure of Corporate Responsibility</a></li><li><a href="#section-1.is-making-a-profit-a-companys-only-responsibility-why-does-society-expect-more">Section 1. Is Making a Profit a Company’s Only Responsibility? Why Does Society Expect More?</a></li><li><a href="#section-2.carrolls-pyramid-how-should-companies-balance-economic-legal-ethical-and-philanthropic-responsibilities">Section 2. Carroll’s Pyramid: How Should Companies Balance Economic, Legal, Ethical, and Philanthropic Responsibilities?</a></li><li><a href="#section-3.how-does-creating-shared-value-differ-from-csr">Section 3. How Does Creating Shared Value Differ from CSR?</a></li><li><a href="#section-4.how-can-companies-identify-and-avoid-greenwashing">Section 4. How Can Companies Identify and Avoid Greenwashing?</a></li><li><a href="#chapter-summary">Chapter Summary</a></li><li><a href="#references">References</a></li><li><a href="#exercises">Exercises</a></li><li><a href="#closing-case-volkswagens-emissions-scandalhow-should-the-supervisory-board-decide">Closing Case: Volkswagen’s Emissions Scandal—How Should the Supervisory Board Decide?</a></li></ol></nav>
+<h2 id="opening-case-volkswagens-emissions-scandal-and-the-failure-of-corporate-responsibility" style="--section-color:var(--berry)"><a class="location" href="#opening-case-volkswagens-emissions-scandal-and-the-failure-of-corporate-responsibility" aria-label="Jump to Opening case">Opening case</a> Opening Case: Volkswagen’s Emissions Scandal and the Failure of Corporate Responsibility</h2>
+<p id="ch06-en-part-1-p1" class="numbered-paragraph"><a class="location paragraph-location" href="#ch06-en-part-1-p1" aria-label="Jump to Opening case ¶1">Opening case ¶1</a>Some Volkswagen diesel vehicles used more effective emissions controls during laboratory testing than in normal driving. On September 18, 2015, the U.S. Environmental Protection Agency (EPA) issued a notice of violation to Volkswagen and other companies. The EPA said certain 2.0-liter diesel vehicles sold in the United States used software that could detect laboratory testing. Depending on driving conditions, nitrogen oxide (NOₓ) emissions could reach 10 to 40 times the applicable standard. Later that month, Volkswagen disclosed emissions discrepancies involving about 11 million vehicles worldwide equipped with EA 189 engines. The emissions ratio applies to certain U.S. models, while the worldwide figure is the number of vehicles Volkswagen identified as affected (U.S. Environmental Protection Agency [EPA], 2015; Volkswagen Group, 2015).</p>
+<p id="ch06-en-part-1-p2" class="numbered-paragraph"><a class="location paragraph-location" href="#ch06-en-part-1-p2" aria-label="Jump to Opening case ¶2">Opening case ¶2</a>In 2016, the U.S. Federal Trade Commission (FTC) alleged that Volkswagen’s “Clean Diesel” advertising misled consumers. In 2017, the U.S. Department of Justice announced that Volkswagen had agreed to plead guilty and pay USD 4.3 billion, comprising a USD 2.8 billion criminal penalty and USD 1.5 billion in separate civil settlements. Volkswagen pleaded guilty on March 10. The court accepted the plea agreement and imposed the sentence on April 21 (Federal Trade Commission [FTC], 2016; U.S. Department of Justice [DOJ], 2017a, 2017b).</p>
+<p id="ch06-en-part-1-p3" class="numbered-paragraph"><a class="location paragraph-location" href="#ch06-en-part-1-p3" aria-label="Jump to Opening case ¶3">Opening case ¶3</a><strong class="focus-question">Central Question</strong></p>
+<p id="ch06-en-part-1-p4" class="numbered-paragraph focus-lead"><a class="location paragraph-location" href="#ch06-en-part-1-p4" aria-label="Jump to Opening case ¶4">Opening case ¶4</a>Imagine you are a member of Volkswagen’s supervisory board. A credible road test shows that emissions in normal driving are higher than those measured in the laboratory. Proceeding with the launch could expose consumers and the public to harm. Delaying it could increase development costs and postpone deliveries. <strong>When should a company change course if it knows a decision may harm others? If reducing the harm lowers profits, how much should the company be willing to spend, and how can it show that its response worked?</strong></p>
+<p id="ch06-en-part-1-p5" class="numbered-paragraph"><a class="location paragraph-location" href="#ch06-en-part-1-p5" aria-label="Jump to Opening case ¶5">Opening case ¶5</a><strong class="focus-concept">How This Chapter Builds on Chapter 5</strong></p>
+<p id="ch06-en-part-1-p6" class="numbered-paragraph"><a class="location paragraph-location" href="#ch06-en-part-1-p6" aria-label="Jump to Opening case ¶6">Opening case ¶6</a>The Rana Plaza case in Chapter 5 asked whose warnings a company should hear and how those warnings reach decision-makers. This chapter starts once a warning has been received. To justify a decision in the Volkswagen case, the supervisory board first needs to explain why the company should respond and which conditions every viable option must meet. It can then compare ways of reducing harm and their costs, and use evidence to assess the results and the company’s public claims.</p>
+<figure class="reading-map "><figcaption>From Receiving a Warning to Verifying Improvement</figcaption><ol>
+<li><strong>Identify responsibilities.</strong><small>Who bears the costs outside the company?</small></li>
+<li><strong>Establish minimum requirements.</strong><small>Which options should be ruled out?</small></li>
+<li><strong>Compare options.</strong><small>How should the company weigh harm reduction and cost?</small></li>
+<li><strong>Verify improvement.</strong><small>How can the company confirm that its response is working, track progress on remedy, and communicate accurately?</small></li>
+</ol></figure>
+<p id="ch06-en-part-1-p7" class="numbered-paragraph"><a class="location paragraph-location" href="#ch06-en-part-1-p7" aria-label="Jump to Opening case ¶7">Opening case ¶7</a><strong class="focus-concept">Learning Objectives</strong></p>
+<p id="ch06-en-part-1-p8" class="numbered-paragraph"><a class="location paragraph-location" href="#ch06-en-part-1-p8" aria-label="Jump to Opening case ¶8">Opening case ¶8</a>By the end of this chapter, you should be able to use the Volkswagen case to do four things.</p>
+<ol>
+<li><strong>Explain why the company should respond.</strong> Define corporate social responsibility (CSR) and compare how Friedman’s and Freeman’s perspectives inform the response to emissions warnings (Section 1).</li>
+<li><strong>Establish minimum responsibilities.</strong> Apply Carroll’s four responsibilities to identify actions that should come first and options that should be ruled out (Section 2).</li>
+<li><strong>Compare feasible options and their costs.</strong> Use creating shared value (CSV) to assess whether a proposal can reduce harm and improve business performance. Explain how a company can compare options and allocate costs when both benefits cannot be achieved together (Section 3).</li>
+<li><strong>Assess evidence of improvement.</strong> Judge whether road tests support environmental claims and propose verification, remedy, and follow-up requirements for the supervisory board (Section 4 and the closing case).</li>
+</ol>
+<hr />
+<h2 id="section-1.is-making-a-profit-a-companys-only-responsibility-why-does-society-expect-more" style="--section-color:var(--blue)"><a class="location" href="#section-1.is-making-a-profit-a-companys-only-responsibility-why-does-society-expect-more" aria-label="Jump to Section 1">Section 1</a> Section 1. Is Making a Profit a Company’s Only Responsibility? Why Does Society Expect More?</h2>
+<p id="ch06-en-part-2-p1" class="numbered-paragraph"><a class="location paragraph-location" href="#ch06-en-part-2-p1" aria-label="Jump to Section 1 ¶1">Section 1 ¶1</a><strong class="focus-concept">Corporate social responsibility (CSR)</strong> is a company’s responsibility for the impacts of its activities on society. The European Commission (2011) treats compliance with applicable legislation and collective agreements as a prerequisite. It calls on companies to work with stakeholders to integrate social, environmental, ethical, human rights, and consumer concerns into operations and core strategy, and to identify, prevent, and mitigate potential adverse impacts.</p>
+<h3 id="friedmans-shareholder-primacy-view">1. Friedman’s Shareholder Primacy View</h3>
+<p id="ch06-en-part-2-p2" class="numbered-paragraph"><a class="location paragraph-location" href="#ch06-en-part-2-p2" aria-label="Jump to Section 1 ¶2">Section 1 ¶2</a>Friedman (1970) begins with the manager’s role as an agent. Managers should use company resources to pursue the owners’ objectives, typically to increase profits. In doing so, they must comply with the law and basic ethical customs and avoid deception and fraud. If the owners authorize a different objective, managers should follow that mandate. On this view, Volkswagen’s emissions deception already violated the conditions for pursuing profit. The harder question is how managers can justify accepting lower profits when the options are lawful and the information provided is truthful.</p>
+<h3 id="freemans-stakeholder-theory">2. Freeman’s Stakeholder Theory</h3>
+<p id="ch06-en-part-2-p3" class="numbered-paragraph"><a class="location paragraph-location" href="#ch06-en-part-2-p3" aria-label="Jump to Section 1 ¶3">Section 1 ¶3</a>Freeman’s (1984) stakeholder perspective includes individuals and groups that can affect the achievement of a company’s objectives or are affected by it. As Chapter 5 explained, identifying stakeholders is the first step. Managers then need to assess how the company creates impacts, what responses are feasible, and who would bear the costs under each option.</p>
+<h3 id="why-does-society-expect-more">3. Why Does Society Expect More?</h3>
+<p id="ch06-en-part-2-p4" class="numbered-paragraph"><a class="location paragraph-location" href="#ch06-en-part-2-p4" aria-label="Jump to Section 1 ¶4">Section 1 ¶4</a>Friedman helps identify the conditions under which companies may pursue profits. Freeman asks who bears the consequences of company decisions. The following three ideas explain why those consequences matter to decision-makers and how responding to them can affect the business.</p>
+<p id="ch06-en-part-2-p5" class="numbered-paragraph"><a class="location paragraph-location" href="#ch06-en-part-2-p5" aria-label="Jump to Section 1 ¶5">Section 1 ¶5</a><strong>1. Externalities</strong></p>
+<p id="ch06-en-part-2-p6" class="numbered-paragraph"><a class="location paragraph-location" href="#ch06-en-part-2-p6" aria-label="Jump to Section 1 ¶6">Section 1 ¶6</a>An externality is an effect on a third party that is absent from the market price. For example:</p>
+<ul>
+<li>Factory wastewater can pollute a river and expose downstream residents to health risks.</li>
+<li>Greenhouse gas emissions from a factory contribute to climate change.</li>
+</ul>
+<p id="ch06-en-part-2-p7" class="numbered-paragraph"><a class="location paragraph-location" href="#ch06-en-part-2-p7" aria-label="Jump to Section 1 ¶7">Section 1 ¶7</a>The price of a factory’s products may omit the health risks borne by downstream residents. A board that counts only the company’s expenses will miss those costs. In evaluating operating options, the board should therefore consider who is affected and what costs they bear. Section 2 examines what the company should do and how far its responsibility extends.</p>
+<p id="ch06-en-part-2-p8" class="numbered-paragraph"><a class="location paragraph-location" href="#ch06-en-part-2-p8" aria-label="Jump to Section 1 ¶8">Section 1 ¶8</a><strong>2. The Social Contract</strong></p>
+<p id="ch06-en-part-2-p9" class="numbered-paragraph"><a class="location paragraph-location" href="#ch06-en-part-2-p9" aria-label="Jump to Section 1 ¶9">Section 1 ¶9</a>Companies depend on social support and acceptance. Society grants companies room to operate because they create value. A company that ignores its social responsibilities in pursuit of profit can lose that acceptance, often called social legitimacy.</p>
+<p id="ch06-en-part-2-p10" class="numbered-paragraph"><a class="location paragraph-location" href="#ch06-en-part-2-p10" aria-label="Jump to Section 1 ¶10">Section 1 ¶10</a><strong>3. Long-Term Business Interests</strong></p>
+<p id="ch06-en-part-2-p11" class="numbered-paragraph"><a class="location paragraph-location" href="#ch06-en-part-2-p11" aria-label="Jump to Section 1 ¶11">Section 1 ¶11</a>Friede et al. (2015) synthesized empirical research on ESG and financial performance. Most studies found a nonnegative association, but the studies covered different settings and used different measures. The association alone cannot show that a particular CSR action will raise profits. A company still needs to explain why it should incur the costs of reducing or remedying harm when it expects no financial return.</p>
+<p id="ch06-en-part-2-p12" class="numbered-paragraph"><a class="location paragraph-location" href="#ch06-en-part-2-p12" aria-label="Jump to Section 1 ¶12">Section 1 ¶12</a>Each idea explains something different. <strong>Externalities</strong> show how a focus on company profits can miss costs borne by the public. <strong>The social contract</strong> explains why the company owes affected people an account of its decisions. Together they justify considering harm in the decision. <strong>Long-term business interests</strong> offer an additional reason: reducing harm can sometimes preserve trust or reduce future costs. Even when those benefits are hard to demonstrate, the harm still warrants a response.</p>
+<p id="ch06-en-part-2-p13" class="numbered-paragraph"><a class="location paragraph-location" href="#ch06-en-part-2-p13" aria-label="Jump to Section 1 ¶13">Section 1 ¶13</a>In the Volkswagen case, legal compliance and honest competition are conditions for pursuing profit under Friedman’s view. Freeman’s perspective also brings the people exposed to emissions into the decision. Taken together, these arguments give the company reason to investigate credible warnings, protect affected people, and compare feasible responses. Even when no profit increase can be demonstrated, the board must decide how much action is required at a minimum. Section 2 examines those requirements and the trade-offs that follow.</p>
+<blockquote>
+<p id="ch06-en-part-2-p14" class="numbered-paragraph"><a class="location paragraph-location" href="#ch06-en-part-2-p14" aria-label="Jump to Section 1 ¶14">Section 1 ¶14</a><strong class="focus-reflect">Think it through.</strong> A proposed improvement is lawful, voluntary, and expected to reduce profits. What would Friedman and Freeman each ask managers to explain?</p>
+</blockquote>
+<hr />
+<h2 id="section-2.carrolls-pyramid-how-should-companies-balance-economic-legal-ethical-and-philanthropic-responsibilities" style="--section-color:var(--violet)"><a class="location" href="#section-2.carrolls-pyramid-how-should-companies-balance-economic-legal-ethical-and-philanthropic-responsibilities" aria-label="Jump to Section 2">Section 2</a> Section 2. Carroll’s Pyramid: How Should Companies Balance Economic, Legal, Ethical, and Philanthropic Responsibilities?</h2>
+<p id="ch06-en-part-3-p1" class="numbered-paragraph"><a class="location paragraph-location" href="#ch06-en-part-3-p1" aria-label="Jump to Section 2 ¶1">Section 2 ¶1</a>Section 1 explains why companies should address their impacts. A single decision can involve complying with the law, preventing harm, and keeping the business viable. This section uses Carroll’s framework to identify those responsibilities and turn them into steps for setting minimum requirements, comparing costs, and monitoring remedy.</p>
+<h3 id="carrolls-csr-pyramid">1. Carroll’s CSR Pyramid</h3>
+<p id="ch06-en-part-3-p2" class="numbered-paragraph"><a class="location paragraph-location" href="#ch06-en-part-3-p2" aria-label="Jump to Section 2 ¶2">Section 2 ¶2</a>Carroll (1991, 2016) places economic responsibility at the base of the pyramid and also identifies legal, ethical, and philanthropic responsibilities. Companies should consider all four in a single decision. Financial viability lets a company continue operating, and ethical considerations inform how it earns profits, complies with the law, and contributes to society.</p>
+<div id="ch06-en-table-1" class="table-location"><a class="location" href="#ch06-en-table-1" aria-label="Jump to Table 1">Table 1</a></div>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Responsibility</th>
+<th>What society expects</th>
+<th>Application to the same product decision</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="mobile-field" aria-hidden="true">Responsibility</span>Economic</td>
+<td><span class="mobile-field" aria-hidden="true">What society expects</span>Remain financially viable</td>
+<td><span class="mobile-field" aria-hidden="true">Application to the same product decision</span>Estimate the cost of redesigning a product and delaying its launch</td>
+</tr>
+<tr>
+<td><span class="mobile-field" aria-hidden="true">Responsibility</span>Legal</td>
+<td><span class="mobile-field" aria-hidden="true">What society expects</span>Comply with applicable requirements</td>
+<td><span class="mobile-field" aria-hidden="true">Application to the same product decision</span>Conduct legally required tests and submit accurate information</td>
+</tr>
+<tr>
+<td><span class="mobile-field" aria-hidden="true">Responsibility</span>Ethical</td>
+<td><span class="mobile-field" aria-hidden="true">What society expects</span>Treat affected people fairly and address foreseeable harm</td>
+<td><span class="mobile-field" aria-hidden="true">Application to the same product decision</span>Investigate serious discrepancies, inform affected people, and reduce risks</td>
+</tr>
+<tr>
+<td><span class="mobile-field" aria-hidden="true">Responsibility</span>Philanthropic</td>
+<td><span class="mobile-field" aria-hidden="true">What society expects</span>Voluntarily support activities that benefit society</td>
+<td><span class="mobile-field" aria-hidden="true">Application to the same product decision</span>Support public health education while separately fulfilling compliance and remedy obligations</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="questions-raised-by-the-pyramid">2. Questions Raised by the Pyramid</h3>
+<p id="ch06-en-part-3-p3" class="numbered-paragraph"><a class="location paragraph-location" href="#ch06-en-part-3-p3" aria-label="Jump to Section 2 ¶3">Section 2 ¶3</a><strong>1. How should a company weigh cost and harm reduction?</strong> Keeping costs down can help sustain the business. If the savings shift foreseeable harm onto other people, the board should explain who bears the risk, whether the harm can be remedied, and whether a feasible option would cause less harm.</p>
+<p id="ch06-en-part-3-p4" class="numbered-paragraph"><a class="location paragraph-location" href="#ch06-en-part-3-p4" aria-label="Jump to Section 2 ¶4">Section 2 ¶4</a><strong>2. What should the company consider after meeting legal requirements?</strong> The law sets a minimum. The more severe or irreversible the harm, or the harder it is for people to avoid exposure, the stronger the reason to take protective measures first. When evidence is incomplete, the company can pause or limit the activity, commission further testing, and set conditions for reconsideration in proportion to the risk.</p>
+<p id="ch06-en-part-3-p5" class="numbered-paragraph"><a class="location paragraph-location" href="#ch06-en-part-3-p5" aria-label="Jump to Section 2 ¶5">Section 2 ¶5</a><strong>3. How far does responsibility extend?</strong> Under Principles 13, 19, and 22 of the UN Guiding Principles on Business and Human Rights, a company that <strong class="focus-boundary">causes</strong> a human rights harm should stop the activity, prevent it from recurring, and provide for or cooperate in remedying harm that has occurred. A company that <strong class="focus-boundary">contributes to</strong> harm should stop its own contribution, use its leverage to mitigate remaining harm, and provide for or cooperate in remedy. When harm is <strong class="focus-boundary">directly linked</strong> to its operations, products, or services solely through a business relationship, the company should use its leverage to prevent or mitigate the harm, for example by requiring improvements and verifying the results. Appropriate action depends on the severity of the harm, the company’s leverage, and the measures available (United Nations, 2011).</p>
+<h3 id="applying-the-csr-pyramid">3. Applying the CSR Pyramid</h3>
+<p id="ch06-en-part-3-p6" class="numbered-paragraph"><a class="location paragraph-location" href="#ch06-en-part-3-p6" aria-label="Jump to Section 2 ¶6">Section 2 ¶6</a>Carroll’s pyramid identifies the economic, legal, ethical, and philanthropic expectations involved in a decision. The following four steps were developed for this chapter to help students apply those responsibilities in a supervisory board setting.</p>
+<p id="ch06-en-part-3-p7" class="numbered-paragraph"><a class="location paragraph-location" href="#ch06-en-part-3-p7" aria-label="Jump to Section 2 ¶7">Section 2 ¶7</a>When new evidence emerges or remedy falls short, the board should return to the first step, reassess who is affected and what risks remain, and review the original decision.</p>
+<div id="ch06-en-table-2" class="table-location"><a class="location" href="#ch06-en-table-2" aria-label="Jump to Table 2">Table 2</a></div>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Decision step</th>
+<th>Questions to answer</th>
+<th>Evidence and rationale to record</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="mobile-field" aria-hidden="true">Decision step</span>1. Identify impacts</td>
+<td><span class="mobile-field" aria-hidden="true">Questions to answer</span>Who is affected? How severe or likely is the harm? Can it be remedied?</td>
+<td><span class="mobile-field" aria-hidden="true">Evidence and rationale to record</span>Affected groups, test results, available evidence, and gaps</td>
+</tr>
+<tr>
+<td><span class="mobile-field" aria-hidden="true">Decision step</span>2. Establish minimum requirements</td>
+<td><span class="mobile-field" aria-hidden="true">Questions to answer</span>Is an option unlawful or misleading, or does it subject others to serious, foreseeable harm?</td>
+<td><span class="mobile-field" aria-hidden="true">Evidence and rationale to record</span>Applicable standards, independent verification, and conditions for a pause</td>
+</tr>
+<tr>
+<td><span class="mobile-field" aria-hidden="true">Decision step</span>3. Compare feasible options</td>
+<td><span class="mobile-field" aria-hidden="true">Questions to answer</span>Who bears the costs and risks of delay, redesign, or withdrawal, and how much do they bear?</td>
+<td><span class="mobile-field" aria-hidden="true">Evidence and rationale to record</span>Options, cost ranges, remaining risks, and reasons for the choice</td>
+</tr>
+<tr>
+<td><span class="mobile-field" aria-hidden="true">Decision step</span>4. Implement and follow up</td>
+<td><span class="mobile-field" aria-hidden="true">Questions to answer</span>Who is responsible for carrying out the decision, disclosing information, and arranging remedy? When should the decision be reviewed?</td>
+<td><span class="mobile-field" aria-hidden="true">Evidence and rationale to record</span>Responsible parties, deadlines, verification thresholds, and progress on remedy</td>
+</tr>
+</tbody>
+</table></div>
+<p id="ch06-en-part-3-p8" class="numbered-paragraph"><a class="location paragraph-location" href="#ch06-en-part-3-p8" aria-label="Jump to Section 2 ¶8">Section 2 ¶8</a>When several approaches meet the minimum requirements, compare how effectively they reduce harm and whether they are financially viable. Rule out approaches that involve deception or cannot control serious harm. If no acceptable approach remains, the company may need to withdraw from the activity.</p>
+<blockquote>
+<p id="ch06-en-part-3-p9" class="numbered-paragraph"><a class="location paragraph-location" href="#ch06-en-part-3-p9" aria-label="Jump to Section 2 ¶9">Section 2 ¶9</a><strong class="focus-reflect">Think it through.</strong> Volkswagen knows that road emissions are abnormal but has incomplete test results for some models. What should it do immediately? What decision could wait for new evidence?</p>
+</blockquote>
+<h3 id="the-united-nations-sustainable-development-goals-sdgs">4. The United Nations Sustainable Development Goals (SDGs)</h3>
+<p id="ch06-en-part-3-p10" class="numbered-paragraph"><a class="location paragraph-location" href="#ch06-en-part-3-p10" aria-label="Jump to Section 2 ¶10">Section 2 ¶10</a>Carroll’s pyramid identifies what kinds of responsibility arise from a decision. The SDGs help connect a specific impact to a public objective and identify what questions and outcomes to track. Volkswagen’s road emissions illustrate the connection with SDG 3, Good Health and Well-Being.</p>
+<div id="ch06-en-table-3" class="table-location"><a class="location" href="#ch06-en-table-3" aria-label="Jump to Table 3">Table 3</a></div>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Framework</th>
+<th>Application to Volkswagen</th>
+<th>Possible board response</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="mobile-field" aria-hidden="true">Framework</span>SDG 3: Good Health and Well-Being</td>
+<td><span class="mobile-field" aria-hidden="true">Application to Volkswagen</span>Connect excess road emissions to air pollution and health risk. Ask who might face prolonged exposure, such as residents near busy roads.</td>
+<td><span class="mobile-field" aria-hidden="true">Possible board response</span>Require testing under representative driving conditions. Collect exposure data if assessing health impacts.</td>
+</tr>
+<tr>
+<td><span class="mobile-field" aria-hidden="true">Framework</span>Carroll’s four responsibilities</td>
+<td><span class="mobile-field" aria-hidden="true">Application to Volkswagen</span>Estimate the cost of redesign, delay, or withdrawal. Check emissions and reporting requirements. Consider how to reduce exposure and provide accurate information. Public health initiatives can be considered separately under philanthropy.</td>
+<td><span class="mobile-field" aria-hidden="true">Possible board response</span>Set compliance and independent road retesting as launch conditions, name responsible parties, schedule a review, and arrange remedy as appropriate.</td>
+</tr>
+</tbody>
+</table></div>
+<p id="ch06-en-part-3-p11" class="numbered-paragraph"><a class="location paragraph-location" href="#ch06-en-part-3-p11" aria-label="Jump to Section 2 ¶11">Section 2 ¶11</a>Road testing may already be necessary to assess compliance under representative conditions. SDG 3 prompts a further question: who might be exposed to excess emissions? If the emissions occur on busy roads near homes or schools, the supervisory board can request information on routes, times, and exposure to prioritize investigation and mitigation. Road emissions can help compare options. A company claiming that health risks have fallen needs additional evidence, such as changes in exposure. Responsibility and remedy still depend on the company’s relationship to the harm, applicable requirements, and feasible options.</p>
+<blockquote>
+<p id="ch06-en-part-3-p12" class="numbered-paragraph"><a class="location paragraph-location" href="#ch06-en-part-3-p12" aria-label="Jump to Section 2 ¶12">Section 2 ¶12</a><strong>Further reading.</strong> The United Nations adopted the 2030 Agenda for Sustainable Development in 2015, establishing 17 goals. Choose a goal relevant to a company’s core business, identify a specific impact of its operations, and explain what data would show whether the impact has improved (United Nations, 2015).</p>
+</blockquote>
+<hr />
+<h2 id="section-3.how-does-creating-shared-value-differ-from-csr" style="--section-color:var(--teal)"><a class="location" href="#section-3.how-does-creating-shared-value-differ-from-csr" aria-label="Jump to Section 3">Section 3</a> Section 3. How Does Creating Shared Value Differ from CSR?</h2>
+<p id="ch06-en-part-4-p1" class="numbered-paragraph"><a class="location paragraph-location" href="#ch06-en-part-4-p1" aria-label="Jump to Section 3 ¶1">Section 3 ¶1</a>Section 2 identifies responsibilities and explains which options should first be ruled out. This section asks what managers can do once those requirements are met. Could a change in a product, process, or partnership reduce harm and make the response easier to sustain? Creating shared value (CSV) gives students a way to develop and test a concrete business proposal.</p>
+<p id="ch06-en-part-4-p2" class="numbered-paragraph"><a class="location paragraph-location" href="#ch06-en-part-4-p2" aria-label="Jump to Section 3 ¶2">Section 3 ¶2</a>If estimates show that a proposal reduces harm but raises costs, the CSV analysis still helps. It shows where joint gains are unlikely. The board can then use the responsibility framework in Section 2 to compare investment, reduced production, or withdrawal. Students should be able to test a potential joint benefit and explain why a company may still have to act when it expects no commercial return.</p>
+<h3 id="porter-and-kramers-theory-of-creating-shared-value">1. Porter and Kramer’s Theory of Creating Shared Value</h3>
+<p id="ch06-en-part-4-p3" class="numbered-paragraph"><a class="location paragraph-location" href="#ch06-en-part-4-p3" aria-label="Jump to Section 3 ¶3">Section 3 ¶3</a>Porter and Kramer (2011) use <strong class="focus-concept">creating shared value (CSV)</strong> to describe business practices that improve competitiveness and social conditions at the same time. Under this chapter’s broad definition of CSR, CSV is one strategy a company can use to fulfill its responsibilities. Both can be integrated into core operations and measured, and each addresses a different decision question.</p>
+<div id="ch06-en-table-4" class="table-location"><a class="location" href="#ch06-en-table-4" aria-label="Jump to Table 4">Table 4</a></div>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Dimension</th>
+<th>CSR</th>
+<th>CSV</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="mobile-field" aria-hidden="true">Dimension</span>Decision question</td>
+<td><span class="mobile-field" aria-hidden="true">CSR</span>What responsibilities does the company have for its impacts?</td>
+<td><span class="mobile-field" aria-hidden="true">CSV</span>Which practices can improve social outcomes and competitiveness together?</td>
+</tr>
+<tr>
+<td><span class="mobile-field" aria-hidden="true">Dimension</span>Example actions</td>
+<td><span class="mobile-field" aria-hidden="true">CSR</span>Prevent harm, disclose information truthfully, and remedy harm that has occurred</td>
+<td><span class="mobile-field" aria-hidden="true">CSV</span>Improve a production process to reduce pollution and lower material costs</td>
+</tr>
+<tr>
+<td><span class="mobile-field" aria-hidden="true">Dimension</span>Measurement</td>
+<td><span class="mobile-field" aria-hidden="true">CSR</span>Violations, complaints from affected people, and completion of remedy</td>
+<td><span class="mobile-field" aria-hidden="true">CSV</span>Social outcomes such as pollution reduction together with operating outcomes such as unit costs</td>
+</tr>
+<tr>
+<td><span class="mobile-field" aria-hidden="true">Dimension</span>When profit is limited</td>
+<td><span class="mobile-field" aria-hidden="true">CSR</span>Identify which responsibilities still apply and whether withdrawal is acceptable</td>
+<td><span class="mobile-field" aria-hidden="true">CSV</span>Continue looking for joint gains and test them against the available evidence</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="three-ways-to-create-shared-value">2. Three Ways to Create Shared Value</h3>
+<p id="ch06-en-part-4-p4" class="numbered-paragraph"><a class="location paragraph-location" href="#ch06-en-part-4-p4" aria-label="Jump to Section 3 ¶4">Section 3 ¶4</a><strong>1. Reconceiving products and markets</strong></p>
+<p id="ch06-en-part-4-p5" class="numbered-paragraph"><a class="location paragraph-location" href="#ch06-en-part-4-p5" aria-label="Jump to Section 3 ¶5">Section 3 ¶5</a>Suppose a manufacturer develops energy-efficient equipment for small businesses whose electricity bills make up a large share of costs. Representative usage data should show whether customers use less electricity overall. The manufacturer must also be able to sell the equipment at a sustainable price. Both results matter.</p>
+<p id="ch06-en-part-4-p6" class="numbered-paragraph"><a class="location paragraph-location" href="#ch06-en-part-4-p6" aria-label="Jump to Section 3 ¶6">Section 3 ¶6</a><strong>2. Redefining productivity in the value chain</strong></p>
+<p id="ch06-en-part-4-p7" class="numbered-paragraph"><a class="location paragraph-location" href="#ch06-en-part-4-p7" aria-label="Jump to Section 3 ¶7">Section 3 ¶7</a>A factory that reuses cleaning fluid could generate less liquid waste and buy less new solvent. Compare liquid waste per unit of output and unit cost for the same product under comparable production conditions. Include solvent, equipment maintenance, and changeover costs. A decline in both measures supports a claim that waste intensity and unit costs fell together. A claim of lower overall pollution also requires evidence on total liquid waste and the composition and hazards of pollutants over the same period.</p>
+<p id="ch06-en-part-4-p8" class="numbered-paragraph"><a class="location paragraph-location" href="#ch06-en-part-4-p8" aria-label="Jump to Section 3 ¶8">Section 3 ¶8</a><strong>3. Enabling local cluster development</strong></p>
+<p id="ch06-en-part-4-p9" class="numbered-paragraph"><a class="location paragraph-location" href="#ch06-en-part-4-p9" aria-label="Jump to Section 3 ¶9">Section 3 ¶9</a>A company can partner with a local training center to develop equipment maintenance skills. For the community, track employment after training. For the company, track hiring time and equipment downtime. Agree on the assessment period before starting the partnership. The number of courses offered gives only a partial account of results.</p>
+<h3 id="debates-about-csv">3. Debates About CSV</h3>
+<p id="ch06-en-part-4-p10" class="numbered-paragraph"><a class="location paragraph-location" href="#ch06-en-part-4-p10" aria-label="Jump to Section 3 ¶10">Section 3 ¶10</a><strong>1. Is CSV simply another name for CSR?</strong></p>
+<p id="ch06-en-part-4-p11" class="numbered-paragraph"><a class="location paragraph-location" href="#ch06-en-part-4-p11" aria-label="Jump to Section 3 ¶11">Section 3 ¶11</a>Both ideas can describe the same action. A factory that changes its production process to reduce residents’ exposure is addressing its impacts. If that change also lowers unit costs, it fits the logic of CSV. If costs rise, managers still need to use Section 2 to assess the company’s responsibility and compare operating options.</p>
+<p id="ch06-en-part-4-p12" class="numbered-paragraph"><a class="location paragraph-location" href="#ch06-en-part-4-p12" aria-label="Jump to Section 3 ¶12">Section 3 ¶12</a><strong>2. Does CSV overlook conflicts?</strong></p>
+<p id="ch06-en-part-4-p13" class="numbered-paragraph"><a class="location paragraph-location" href="#ch06-en-part-4-p13" aria-label="Jump to Section 3 ¶13">Section 3 ¶13</a><strong>Hypothetical scenario.</strong> A manufacturer meets the legal emissions limit, but an independent investigation finds that its operations expose nearby residents to an avoidable health risk. Installing equipment would cost TWD 20 million. It is the only effective option at the current production volume. Current estimates show no offsetting savings over five years, and the company cannot raise its selling price.</p>
+<div id="ch06-en-table-5" class="table-location"><a class="location" href="#ch06-en-table-5" aria-label="Jump to Table 5">Table 5</a></div>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Effects on the company</th>
+<th>Effects on residents</th>
+<th>What to assess</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="mobile-field" aria-hidden="true">Option</span>Install the equipment</td>
+<td><span class="mobile-field" aria-hidden="true">Effects on the company</span>Equipment and installation costs</td>
+<td><span class="mobile-field" aria-hidden="true">Effects on residents</span>Exposure may continue before installation is complete</td>
+<td><span class="mobile-field" aria-hidden="true">What to assess</span>Require interim mitigation and independent verification after installation</td>
+</tr>
+<tr>
+<td><span class="mobile-field" aria-hidden="true">Option</span>Reduce or suspend the affected production process</td>
+<td><span class="mobile-field" aria-hidden="true">Effects on the company</span>Sales decline, with effects on employees and customers</td>
+<td><span class="mobile-field" aria-hidden="true">Effects on residents</span>Remaining exposure depends on the extent of the reduction</td>
+<td><span class="mobile-field" aria-hidden="true">What to assess</span>Set conditions for restarting and assess impacts on employees</td>
+</tr>
+<tr>
+<td><span class="mobile-field" aria-hidden="true">Option</span>Continue as before</td>
+<td><span class="mobile-field" aria-hidden="true">Effects on the company</span>Lower short-term spending</td>
+<td><span class="mobile-field" aria-hidden="true">Effects on residents</span>Residents continue to face the identified risk</td>
+<td><span class="mobile-field" aria-hidden="true">What to assess</span>Consider both the legal limit and the evidence of actual harm</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p id="ch06-en-part-4-p14" class="numbered-paragraph"><a class="location paragraph-location" href="#ch06-en-part-4-p14" aria-label="Jump to Section 3 ¶14">Section 3 ¶14</a><strong class="focus-reflect">Think it through.</strong> What should the board do first? Assume an independent assessment confirms that both reducing output and installing equipment can bring exposure down to a previously defined acceptable level, and that both meet legal requirements. A production cap can take effect immediately, but reduces working hours and supply. Installing equipment costs TWD 20 million and requires keeping the cap in place during construction until the project is complete and its effects verified. Which option would you choose? Compare harm reduction, effects on employees and customers, and financial viability. Identify an estimate that would cause you to reconsider if it changed.</p>
+</blockquote>
+<p id="ch06-en-part-4-p15" class="numbered-paragraph"><a class="location paragraph-location" href="#ch06-en-part-4-p15" aria-label="Jump to Section 3 ¶15">Section 3 ¶15</a><strong>3. Is CSV practical only for large companies?</strong></p>
+<p id="ch06-en-part-4-p16" class="numbered-paragraph"><a class="location paragraph-location" href="#ch06-en-part-4-p16" aria-label="Jump to Section 3 ¶16">Section 3 ¶16</a>Smaller companies can pilot a change in one process or share the cost of technical testing and training with peers. Scale affects which options are feasible. Actual impacts still need to be measured.</p>
+<blockquote>
+<p id="ch06-en-part-4-p17" class="numbered-paragraph"><a class="location paragraph-location" href="#ch06-en-part-4-p17" aria-label="Jump to Section 3 ¶17">Section 3 ¶17</a><strong class="focus-reflect">Think it through.</strong> If a proposal is expected to reduce both pollution and costs, what data would establish that both outcomes occurred?</p>
+</blockquote>
+<hr />
+<h2 id="section-4.how-can-companies-identify-and-avoid-greenwashing" style="--section-color:var(--amber)"><a class="location" href="#section-4.how-can-companies-identify-and-avoid-greenwashing" aria-label="Jump to Section 4">Section 4</a> Section 4. How Can Companies Identify and Avoid Greenwashing?</h2>
+<p id="ch06-en-part-5-p1" class="numbered-paragraph"><a class="location paragraph-location" href="#ch06-en-part-5-p1" aria-label="Jump to Section 4 ¶1">Section 4 ¶1</a>Section 3 used cleaning-fluid reuse to show how environmental and business outcomes can be measured. If a factory verifies only a decline in liquid waste per unit of output, it should limit its public statement to that result. A claim that “overall pollution fell” requires data on total waste, pollutant composition, and hazards over the same period. This section returns to Volkswagen to examine how the supervisory board can check whether evidence supports the scope of an environmental claim.</p>
+<h3 id="what-is-greenwashing">1. What Is Greenwashing?</h3>
+<p id="ch06-en-part-5-p2" class="numbered-paragraph"><a class="location paragraph-location" href="#ch06-en-part-5-p2" aria-label="Jump to Section 4 ¶2">Section 4 ¶2</a><strong class="focus-evidence">Greenwashing</strong> occurs when exaggeration, falsehood, or omission of material information gives audiences a misleading impression of a product’s or company’s environmental performance.</p>
+<figure class="reading-map three"><figcaption>How to Check an Environmental Claim</figcaption><ol>
+<li><strong>Interpret the claim.</strong><small>What impression would the audience take away?</small></li>
+<li><strong>Compare it with the evidence.</strong><small>Do the scope, baseline, and conditions of use match?</small></li>
+<li><strong>Address the gap.</strong><small>Investigate further, qualify, correct, or suspend the claim.</small></li>
+</ol></figure>
+<h3 id="forms-of-greenwashing">2. Forms of Greenwashing</h3>
+<p id="ch06-en-part-5-p3" class="numbered-paragraph"><a class="location paragraph-location" href="#ch06-en-part-5-p3" aria-label="Jump to Section 4 ¶3">Section 4 ¶3</a>A single advertisement can raise more than one issue. Packaging may be recyclable in certain facilities while being marketed as “fully recyclable,” with no mention that suitable facilities are unavailable in key markets. Omitting that limitation is selective disclosure. Technical tests alone may also fail to substantiate the broader claim. Start with the likely audience impression, identify what evidence is missing, and decide which claims should be suspended, qualified, or corrected.</p>
+<p id="ch06-en-part-5-p4" class="numbered-paragraph"><a class="location paragraph-location" href="#ch06-en-part-5-p4" aria-label="Jump to Section 4 ¶4">Section 4 ¶4</a><strong>1. Selective disclosure:</strong> Sharing favorable information while withholding unfavorable information.</p>
+<p id="ch06-en-part-5-p5" class="numbered-paragraph"><a class="location paragraph-location" href="#ch06-en-part-5-p5" aria-label="Jump to Section 4 ¶5">Section 4 ¶5</a><strong>2. Vague language:</strong> Using broad terms such as “green,” “eco-friendly,” or “natural” without specific evidence.</p>
+<p id="ch06-en-part-5-p6" class="numbered-paragraph"><a class="location paragraph-location" href="#ch06-en-part-5-p6" aria-label="Jump to Section 4 ¶6">Section 4 ¶6</a><strong>3. False claims:</strong> Making environmental claims that conflict with the available evidence.</p>
+<p id="ch06-en-part-5-p7" class="numbered-paragraph"><a class="location paragraph-location" href="#ch06-en-part-5-p7" aria-label="Jump to Section 4 ¶7">Section 4 ¶7</a><strong>4. Shifting attention:</strong> Highlighting a minor environmental initiative while overlooking more significant impacts.</p>
+<p id="ch06-en-part-5-p8" class="numbered-paragraph"><a class="location paragraph-location" href="#ch06-en-part-5-p8" aria-label="Jump to Section 4 ¶8">Section 4 ¶8</a><strong>5. Lack of substantiation:</strong> Making a claim without adequate data or methods to support it.</p>
+<h3 id="criteria-for-assessing-greenwashing">3. Criteria for Assessing Greenwashing</h3>
+<p id="ch06-en-part-5-p9" class="numbered-paragraph"><a class="location paragraph-location" href="#ch06-en-part-5-p9" aria-label="Jump to Section 4 ¶9">Section 4 ¶9</a>Rewrite a claim as a proposition that can be tested, then seek evidence that directly addresses it. If an advertisement promises low emissions in everyday driving, the board should review typical driving conditions, the models tested, and the measured results. Even when an independent report exists, verify that it covers the same models and conditions as the claim.</p>
+<div id="ch06-en-table-6" class="table-location"><a class="location" href="#ch06-en-table-6" aria-label="Jump to Table 6">Table 6</a></div>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>What to check</th>
+<th>Evidence to request</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="mobile-field" aria-hidden="true">What to check</span>Scope and baseline</td>
+<td><span class="mobile-field" aria-hidden="true">Evidence to request</span>Products or activities covered, time period, comparator, and calculation method</td>
+</tr>
+<tr>
+<td><span class="mobile-field" aria-hidden="true">What to check</span>Whether tests reflect actual use</td>
+<td><span class="mobile-field" aria-hidden="true">Evidence to request</span>Test conditions, sample, and original results, with independent retesting where needed</td>
+</tr>
+<tr>
+<td><span class="mobile-field" aria-hidden="true">What to check</span>Whether material unfavorable information was omitted</td>
+<td><span class="mobile-field" aria-hidden="true">Evidence to request</span>Exceptions, failed tests, limitations, and progress on corrective action</td>
+</tr>
+<tr>
+<td><span class="mobile-field" aria-hidden="true">What to check</span>Whether verification covers the claim</td>
+<td><span class="mobile-field" aria-hidden="true">Evidence to request</span>Scope, method, and conclusions of the verification and how they match the claim</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="case-analysis-volkswagens-emissions-scandal">4. Case Analysis: Volkswagen’s Emissions Scandal</h3>
+<p id="ch06-en-part-5-p10" class="numbered-paragraph"><a class="location paragraph-location" href="#ch06-en-part-5-p10" aria-label="Jump to Section 4 ¶10">Section 4 ¶10</a>Start with the FTC material to identify what Volkswagen communicated to consumers. Use the EPA notice to examine the difference between laboratory and road testing. Then ask which conflicting evidence should have prompted a pause or retest. The table distinguishes what was claimed, what can be documented, and what decision-makers should infer.</p>
+<div id="ch06-en-table-7" class="table-location"><a class="location" href="#ch06-en-table-7" aria-label="Jump to Table 7">Table 7</a></div>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Aspect</th>
+<th>Documented information</th>
+<th>Governance judgment</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="mobile-field" aria-hidden="true">Aspect</span>Advertising claim</td>
+<td><span class="mobile-field" aria-hidden="true">Documented information</span>The FTC alleged that “Clean Diesel” advertising presented affected vehicles as low-emission and compliant with emissions standards (FTC, 2016)</td>
+<td><span class="mobile-field" aria-hidden="true">Governance judgment</span>The environmental impression could influence purchasing decisions</td>
+</tr>
+<tr>
+<td><span class="mobile-field" aria-hidden="true">Aspect</span>Test conditions</td>
+<td><span class="mobile-field" aria-hidden="true">Documented information</span>The EPA described how the software used different settings during laboratory testing and normal driving (EPA, 2015)</td>
+<td><span class="mobile-field" aria-hidden="true">Governance judgment</span>Laboratory results alone cannot substantiate a claim about normal road use</td>
+</tr>
+<tr>
+<td><span class="mobile-field" aria-hidden="true">Aspect</span>External evidence</td>
+<td><span class="mobile-field" aria-hidden="true">Documented information</span>The EPA reported that independent road testing found discrepancies and regulators investigated further (EPA, 2015)</td>
+<td><span class="mobile-field" aria-hidden="true">Governance judgment</span>Test results against real-world use and investigate conflicting evidence</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="how-to-avoid-greenwashing">5. How to Avoid Greenwashing</h3>
+<p id="ch06-en-part-5-p11" class="numbered-paragraph"><a class="location paragraph-location" href="#ch06-en-part-5-p11" aria-label="Jump to Section 4 ¶11">Section 4 ¶11</a>Before publication, the product team should supply original test data, conditions, and limitations. The compliance team should check each claim against that evidence. If a material discrepancy emerges, such as a large gap between road and laboratory results, suspend the claim, preserve the original data, and escalate the matter to the board. The board should assign responsibility for an independent review, set a deadline, and define the threshold for reinstating the claim. For claims already published, issue a correction, notify affected people, and monitor remedy. Chapter 9 examines how such evidence enters sustainability reporting and its governance processes.</p>
+<blockquote>
+<p id="ch06-en-part-5-p12" class="numbered-paragraph"><a class="location paragraph-location" href="#ch06-en-part-5-p12" aria-label="Jump to Section 4 ¶12">Section 4 ¶12</a><strong class="focus-reflect">Think it through.</strong> A verification report covers laboratory testing only. What wording would you approve for publication? What additional evidence would you require?</p>
+</blockquote>
+<hr />
+<h2 id="chapter-summary" style="--section-color:var(--teal)"><a class="location" href="#chapter-summary" aria-label="Jump to Summary">Summary</a> Chapter Summary</h2>
+<p id="ch06-en-part-6-p1" class="numbered-paragraph"><a class="location paragraph-location" href="#ch06-en-part-6-p1" aria-label="Jump to Summary ¶1">Summary ¶1</a>This chapter moves from identifying who is owed responsibility to deciding how a board should act. When a company knows a decision may harm others, the board needs to decide what protection should come first, what costs it can justify, and what evidence it can present to affected people. Students should be able to identify the harm and the responsibilities it raises, rule out options that are unlawful or misleading or leave serious harm uncontrolled, compare the costs and effects of the remaining options, and set conditions for verification and remedy. The closing Volkswagen simulation asks students to put those judgments into an actionable decision.</p>
+<p id="ch06-en-part-6-p2" class="numbered-paragraph"><a class="location paragraph-location" href="#ch06-en-part-6-p2" aria-label="Jump to Summary ¶2">Summary ¶2</a>Chapter 5 used Rana Plaza to ask whose warnings companies should hear and how to bring them into decision-making. Chapter 6 asks how to respond and what costs to bear once a warning has surfaced. Chapter 7 applies that judgment to environmental governance, including how to identify climate risks, design responses, and monitor results.</p>
+<p id="ch06-en-part-6-p3" class="numbered-paragraph"><a class="location paragraph-location" href="#ch06-en-part-6-p3" aria-label="Jump to Summary ¶3">Summary ¶3</a><strong>Key Terms</strong></p>
+<div id="ch06-en-table-8" class="table-location"><a class="location" href="#ch06-en-table-8" aria-label="Jump to Table 8">Table 8</a></div>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Abbreviation</th>
+<th>Definition</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="mobile-field" aria-hidden="true">Term</span>Corporate social responsibility</td>
+<td><span class="mobile-field" aria-hidden="true">Abbreviation</span>CSR</td>
+<td><span class="mobile-field" aria-hidden="true">Definition</span>A company’s responsibility for the impacts of its activities on society</td>
+</tr>
+<tr>
+<td><span class="mobile-field" aria-hidden="true">Term</span>CSR pyramid</td>
+<td><span class="mobile-field" aria-hidden="true">Abbreviation</span>—</td>
+<td><span class="mobile-field" aria-hidden="true">Definition</span>Carroll’s framework of economic, legal, ethical, and philanthropic responsibilities</td>
+</tr>
+<tr>
+<td><span class="mobile-field" aria-hidden="true">Term</span>Creating shared value</td>
+<td><span class="mobile-field" aria-hidden="true">Abbreviation</span>CSV</td>
+<td><span class="mobile-field" aria-hidden="true">Definition</span>A strategy for creating economic value and social value together</td>
+</tr>
+<tr>
+<td><span class="mobile-field" aria-hidden="true">Term</span>Greenwashing</td>
+<td><span class="mobile-field" aria-hidden="true">Abbreviation</span>—</td>
+<td><span class="mobile-field" aria-hidden="true">Definition</span>Creating a misleading environmental impression through exaggeration, falsehood, or omission</td>
+</tr>
+<tr>
+<td><span class="mobile-field" aria-hidden="true">Term</span>Externality</td>
+<td><span class="mobile-field" aria-hidden="true">Abbreviation</span>—</td>
+<td><span class="mobile-field" aria-hidden="true">Definition</span>The impact of company activity on a third party when that impact is missing from the market price</td>
+</tr>
+<tr>
+<td><span class="mobile-field" aria-hidden="true">Term</span>Social contract</td>
+<td><span class="mobile-field" aria-hidden="true">Abbreviation</span>—</td>
+<td><span class="mobile-field" aria-hidden="true">Definition</span>The idea that companies depend on social support and acceptance to operate</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="references" style="--section-color:var(--teal)"><a class="location" href="#references" aria-label="Jump to References">References</a> References</h2>
+<p id="ch06-en-part-7-p1" class="numbered-paragraph"><a class="location paragraph-location" href="#ch06-en-part-7-p1" aria-label="Jump to References ¶1">References ¶1</a><strong>Carroll, A. B. (1991).</strong> The pyramid of corporate social responsibility: Toward the moral management of organizational stakeholders. <em>Business Horizons, 34</em>(4), 39–48. <a href="https://doi.org/10.1016/0007-6813(91)90005-G">https://doi.org/10.1016/0007-6813(91)90005-G</a></p>
+<p id="ch06-en-part-7-p2" class="numbered-paragraph"><a class="location paragraph-location" href="#ch06-en-part-7-p2" aria-label="Jump to References ¶2">References ¶2</a><strong>Carroll, A. B. (2016).</strong> Carroll’s pyramid of CSR: Taking another look. <em>International Journal of Corporate Social Responsibility, 1</em>, Article 3. <a href="https://doi.org/10.1186/s40991-016-0004-6">https://doi.org/10.1186/s40991-016-0004-6</a></p>
+<p id="ch06-en-part-7-p3" class="numbered-paragraph"><a class="location paragraph-location" href="#ch06-en-part-7-p3" aria-label="Jump to References ¶3">References ¶3</a><strong>European Commission. (2011).</strong> <em>A renewed EU strategy 2011–14 for corporate social responsibility</em> (COM/2011/0681 final). <a href="https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A52011DC0681">https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A52011DC0681</a></p>
+<p id="ch06-en-part-7-p4" class="numbered-paragraph"><a class="location paragraph-location" href="#ch06-en-part-7-p4" aria-label="Jump to References ¶4">References ¶4</a><strong>Federal Trade Commission. (2016, March 29).</strong> <em>FTC charges Volkswagen deceived consumers with its “Clean Diesel” campaign.</em> <a href="https://www.ftc.gov/news-events/news/press-releases/2016/03/ftc-charges-volkswagen-deceived-consumers-its-clean-diesel-campaign">https://www.ftc.gov/news-events/news/press-releases/2016/03/ftc-charges-volkswagen-deceived-consumers-its-clean-diesel-campaign</a></p>
+<p id="ch06-en-part-7-p5" class="numbered-paragraph"><a class="location paragraph-location" href="#ch06-en-part-7-p5" aria-label="Jump to References ¶5">References ¶5</a><strong>Freeman, R. E. (1984).</strong> <em>Strategic management: A stakeholder approach.</em> Pitman.</p>
+<p id="ch06-en-part-7-p6" class="numbered-paragraph"><a class="location paragraph-location" href="#ch06-en-part-7-p6" aria-label="Jump to References ¶6">References ¶6</a><strong>Friede, G., Busch, T., &amp; Bassen, A. (2015).</strong> ESG and financial performance: Aggregated evidence from more than 2000 empirical studies. <em>Journal of Sustainable Finance &amp; Investment, 5</em>(4), 210–233. <a href="https://doi.org/10.1080/20430795.2015.1118917">https://doi.org/10.1080/20430795.2015.1118917</a></p>
+<p id="ch06-en-part-7-p7" class="numbered-paragraph"><a class="location paragraph-location" href="#ch06-en-part-7-p7" aria-label="Jump to References ¶7">References ¶7</a><strong>Friedman, M. (1970, September 13).</strong> The social responsibility of business is to increase its profits. <em>The New York Times Magazine.</em> <a href="https://miltonfriedman.org/topics/business-and-profit">https://miltonfriedman.org/topics/business-and-profit</a></p>
+<p id="ch06-en-part-7-p8" class="numbered-paragraph"><a class="location paragraph-location" href="#ch06-en-part-7-p8" aria-label="Jump to References ¶8">References ¶8</a><strong>Porter, M. E., &amp; Kramer, M. R. (2011).</strong> Creating shared value. <em>Harvard Business Review</em> (online edition). <a href="https://hbr.org/2011/01/the-big-idea-creating-shared-value">https://hbr.org/2011/01/the-big-idea-creating-shared-value</a></p>
+<p id="ch06-en-part-7-p9" class="numbered-paragraph"><a class="location paragraph-location" href="#ch06-en-part-7-p9" aria-label="Jump to References ¶9">References ¶9</a><strong>U.S. Department of Justice. (2017a, January 11).</strong> <em>Volkswagen AG agrees to plead guilty and pay $4.3 billion in criminal and civil penalties.</em> <a href="https://www.justice.gov/archives/opa/pr/volkswagen-ag-agrees-plead-guilty-and-pay-43-billion-criminal-and-civil-penalties-six">https://www.justice.gov/archives/opa/pr/volkswagen-ag-agrees-plead-guilty-and-pay-43-billion-criminal-and-civil-penalties-six</a></p>
+<p id="ch06-en-part-7-p10" class="numbered-paragraph"><a class="location paragraph-location" href="#ch06-en-part-7-p10" aria-label="Jump to References ¶10">References ¶10</a><strong>U.S. Department of Justice. (2017b, April 21).</strong> <em>Volkswagen AG sentenced in connection with conspiracy to cheat U.S. emissions tests.</em> <a href="https://www.justice.gov/archives/opa/pr/volkswagen-ag-sentenced-connection-conspiracy-cheat-us-emissions-tests">https://www.justice.gov/archives/opa/pr/volkswagen-ag-sentenced-connection-conspiracy-cheat-us-emissions-tests</a></p>
+<p id="ch06-en-part-7-p11" class="numbered-paragraph"><a class="location paragraph-location" href="#ch06-en-part-7-p11" aria-label="Jump to References ¶11">References ¶11</a><strong>U.S. Environmental Protection Agency. (2015, September 18).</strong> <em>Notice of violation to Volkswagen.</em> <a href="https://www.epa.gov/sites/default/files/2015-10/documents/vw-nov-caa-09-18-15.pdf">https://www.epa.gov/sites/default/files/2015-10/documents/vw-nov-caa-09-18-15.pdf</a></p>
+<p id="ch06-en-part-7-p12" class="numbered-paragraph"><a class="location paragraph-location" href="#ch06-en-part-7-p12" aria-label="Jump to References ¶12">References ¶12</a><strong>United Nations. (2011).</strong> <em>Guiding principles on business and human rights.</em> <a href="https://www.ohchr.org/sites/default/files/documents/publications/guidingprinciplesbusinesshr_en.pdf">https://www.ohchr.org/sites/default/files/documents/publications/guidingprinciplesbusinesshr_en.pdf</a></p>
+<p id="ch06-en-part-7-p13" class="numbered-paragraph"><a class="location paragraph-location" href="#ch06-en-part-7-p13" aria-label="Jump to References ¶13">References ¶13</a><strong>United Nations. (2015).</strong> <em>Transforming our world: The 2030 Agenda for Sustainable Development.</em> United Nations. <a href="https://sdgs.un.org/2030agenda">https://sdgs.un.org/2030agenda</a></p>
+<p id="ch06-en-part-7-p14" class="numbered-paragraph"><a class="location paragraph-location" href="#ch06-en-part-7-p14" aria-label="Jump to References ¶14">References ¶14</a><strong>Volkswagen Group. (2015).</strong> <em>Annual report 2015</em> (Group management report, The emissions issue). <a href="https://www.volkswagen-group.com/en/publications/corporate/annual-report-2015-2333/download?disposition=attachment#page=82">https://www.volkswagen-group.com/en/publications/corporate/annual-report-2015-2333/download?disposition=attachment#page=82</a></p>
+<hr />
+<h2 id="exercises" style="--section-color:var(--teal)"><a class="location" href="#exercises" aria-label="Jump to Exercises">Exercises</a> Exercises</h2>
+<h3 id="multiple-choice-questions">Multiple-Choice Questions</h3>
+<ol>
+<li><p>Which statement best reflects Carroll’s four responsibilities?</p>
+<ul>
+<li>(A) If a company is profitable, it can postpone consideration of its other responsibilities.</li>
+<li>(B) Business decisions should take economic, legal, ethical, and philanthropic responsibilities into account together.</li>
+<li>(C) Donations can offset product harm that the company has left unremedied.</li>
+<li>(D) Legal compliance fulfills every ethical responsibility.</li>
+</ul>
+</li>
+<li><p>A company’s equipment meets the legal limit, but reliable evidence shows that nearby residents face serious health risks. What should the board require first?</p>
+<ul>
+<li>(A) Wait until the law changes.</li>
+<li>(B) Fund charitable donations to respond to residents.</li>
+<li>(C) First control exposure and assess feasible mitigation and remedy.</li>
+<li>(D) Act when an improvement can increase sales.</li>
+</ul>
+</li>
+<li><p>An advertisement claims a particular vehicle has low emissions in everyday driving. Which evidence would most directly test the claim?</p>
+<ul>
+<li>(A) The company’s annual charitable spending.</li>
+<li>(B) Independent testing covering that model and representative road conditions.</li>
+<li>(C) Laboratory tests on other models.</li>
+<li>(D) The brand’s customer satisfaction scores.</li>
+</ul>
+</li>
+<li><p>Which example best meets the joint-benefit criterion for CSV?</p>
+<ul>
+<li>(A) A company pays a fine and keeps its original process.</li>
+<li>(B) A company makes donations without tracking outcomes for recipients.</li>
+<li>(C) A company remedies existing harm and expects no commercial return.</li>
+<li>(D) A company improves its production process and verifies both lower pollution and lower unit costs.</li>
+</ul>
+</li>
+<li><p>What can reasonably be inferred from a review finding that ESG and financial performance usually have a nonnegative association?</p>
+<ul>
+<li>(A) Every CSR action will raise profit.</li>
+<li>(B) Higher profit is a prerequisite for corporate responsibility.</li>
+<li>(C) The overall association is worth considering, and causal effects of specific actions need separate verification.</li>
+<li>(D) Financial performance shows whether a product claim misleads consumers.</li>
+</ul>
+</li>
+</ol>
+<h3 id="short-answer-questions">Short-Answer Questions</h3>
+<ol>
+<li>Using the European Commission’s definition of CSR, explain why the impacts of company operations are a board-level issue.</li>
+<li>A product complies with the law but is expected to cause avoidable social harm. What reasons and evidence would Friedman’s and Freeman’s perspectives each ask managers to consider?</li>
+<li>Choose one of the CSV approaches in Section 3. Propose one observable social outcome and one operating outcome, and identify the baseline for comparison.</li>
+<li>In Section 3’s equipment scenario, identify the affected groups, the minimum responsibilities, and two feasible options. Explain who bears the costs.</li>
+<li>Choose an environmental product claim. Explain how you would check its scope, baseline, and verification data, then decide whether it can be published.</li>
+</ol>
+<h3 id="applied-scenario">Applied Scenario</h3>
+<p id="ch06-en-part-8-p1" class="numbered-paragraph"><a class="location paragraph-location" href="#ch06-en-part-8-p1" aria-label="Jump to Exercises ¶1">Exercises ¶1</a><strong>Scenario.</strong> You are an independent director of a Taiwanese food company. The company describes a new product’s packaging as “recyclable.” An investigation finds that it generally cannot enter the recycling stream in the areas where the product is mainly sold. Switching materials would raise costs, and the company cannot raise its price in the short term.</p>
+<ol>
+<li>Distinguish established facts from information that needs checking. Should the board suspend the claim immediately?</li>
+<li>Compare correcting the claim, changing materials, and limiting use of the packaging. Who bears the costs or risks under each option?</li>
+<li>Assign responsibility, set a deadline and verification conditions, and explain how the company should track corrections and improvements.</li>
+</ol>
+<h3 id="case-questions-volkswagens-emissions-scandal">Case Questions: Volkswagen’s Emissions Scandal</h3>
+<p id="ch06-en-part-8-p2" class="numbered-paragraph"><a class="location paragraph-location" href="#ch06-en-part-8-p2" aria-label="Jump to Exercises ¶2">Exercises ¶2</a>Use the opening case and the evidence table in Section 4.</p>
+<ol>
+<li>Which claims can the EPA, FTC, and Volkswagen materials each support? Can the worldwide vehicle count support the conclusion that every affected vehicle emitted at the upper end of the reported range?</li>
+<li>Apply Carroll’s four responsibilities to the product decision. Explain how the company should handle philanthropic spending and remedy.</li>
+<li>Compare the functions of criminal penalties, civil settlements, and routine board oversight. What implementation data would you need to evaluate later improvements?</li>
+</ol>
+<hr />
+<h2 id="closing-case-volkswagens-emissions-scandalhow-should-the-supervisory-board-decide" style="--section-color:var(--berry)"><a class="location" href="#closing-case-volkswagens-emissions-scandalhow-should-the-supervisory-board-decide" aria-label="Jump to Closing case">Closing case</a> Closing Case: Volkswagen’s Emissions Scandal—How Should the Supervisory Board Decide?</h2>
+<blockquote>
+<p id="ch06-en-part-9-p1" class="numbered-paragraph"><a class="location paragraph-location" href="#ch06-en-part-9-p1" aria-label="Jump to Closing case ¶1">Closing case ¶1</a><strong>Central question.</strong> Once abnormal road emissions are known, how much should the company be willing to spend to prevent harm?</p>
+</blockquote>
+<h3 id="case-brief">Case Brief</h3>
+<p id="ch06-en-part-9-p2" class="numbered-paragraph"><a class="location paragraph-location" href="#ch06-en-part-9-p2" aria-label="Jump to Closing case ¶2">Closing case ¶2</a>This classroom simulation draws on the opening case. Imagine you are a Volkswagen supervisory board member. Before launch, you receive an independent road-test report showing that some diesel vehicles emit NOₓ above the applicable standard in normal driving. Under the German Stock Corporation Act (Sections 76 and 111), the management board runs the company and implements decisions. The supervisory board oversees management and gives consent for matters reserved for its approval. Assume that the management board proposes the following options and that the launch and major additional investment require supervisory board consent. The supervisory board can request further information, set review conditions, and decide whether to give its consent. The management board then implements the decision. These are classroom assumptions.</p>
+<div id="ch06-en-table-9" class="table-location"><a class="location" href="#ch06-en-table-9" aria-label="Jump to Table 9">Table 9</a></div>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Consequences for the company</th>
+<th>Consequences for others</th>
+<th>Conditions for the supervisory board</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="mobile-field" aria-hidden="true">Option</span>Launch on schedule and investigate later</td>
+<td><span class="mobile-field" aria-hidden="true">Consequences for the company</span>Delivery schedule is preserved in the short term</td>
+<td><span class="mobile-field" aria-hidden="true">Consequences for others</span>Consumers may be misled, and the public bears the additional emissions</td>
+<td><span class="mobile-field" aria-hidden="true">Conditions for the supervisory board</span>The available evidence does not support approval</td>
+</tr>
+<tr>
+<td><span class="mobile-field" aria-hidden="true">Option</span>Delay the launch, redesign, and retest</td>
+<td><span class="mobile-field" aria-hidden="true">Consequences for the company</span>Delay and retesting costs</td>
+<td><span class="mobile-field" aria-hidden="true">Consequences for others</span>Deliveries are delayed, with a chance to reduce excess emissions at the source</td>
+<td><span class="mobile-field" aria-hidden="true">Conditions for the supervisory board</span>Require independent road tests and evidence of compliance before launch</td>
+</tr>
+<tr>
+<td><span class="mobile-field" aria-hidden="true">Option</span>Cancel the model’s launch in that market</td>
+<td><span class="mobile-field" aria-hidden="true">Consequences for the company</span>Cancellation and contract-related costs, and the loss of a future launch opportunity</td>
+<td><span class="mobile-field" aria-hidden="true">Consequences for others</span>Dealers and customers with advance orders need to be accommodated</td>
+<td><span class="mobile-field" aria-hidden="true">Conditions for the supervisory board</span>Require the management board to plan notifications, refunds, and checks on other models using the same technology</td>
+</tr>
+</tbody>
+</table></div>
+<p id="ch06-en-part-9-p3" class="numbered-paragraph"><a class="location paragraph-location" href="#ch06-en-part-9-p3" aria-label="Jump to Closing case ¶3">Closing case ¶3</a><strong class="focus-evidence">Classroom assumptions for comparison.</strong> All amounts are in New Taiwan dollars (TWD). Costs and time frames are illustrative. Under either option, the company must immediately suspend deliveries and the relevant environmental claims, notify customers, handle refund requests, and investigate other models that may use the same technology. Compare the first 12 months after the decision. Each figure covers only additional direct expenditures specific to that option. Common response costs, sunk costs, and future sales revenue for which reliable estimates are unavailable are excluded.</p>
+<ul>
+<li><strong>Delay the launch and redesign.</strong> Expected delay: six months. Additional spending: TWD 30 million for redesign and independent retesting. Reconsider the launch and advertising claims only after compliance is confirmed and representative road tests substantiate the claims. Dealer partnerships can remain in place while customers wait or request a refund. If testing falls short, the model cannot launch, and redesign costs may be unrecoverable.</li>
+<li><strong>Cancel the launch in that market.</strong> Estimated additional spending: TWD 18 million for cancellation and settling dealer contracts. This removes the affected model from that market and forgoes the opportunity to launch an improved version there later. The difference in stated direct expenditures is TWD 12 million. Also weigh the effects on customers and dealers and the risk that redesign will fail to meet the conditions for reconsideration.</li>
+</ul>
+<h3 id="discussion-questions">Discussion Questions</h3>
+<ol>
+<li>Before launch, which piece of evidence is sufficient for the supervisory board to withhold consent? Explain your reasoning in terms of legal responsibility, ethical responsibility, and Friedman’s conditions for competition. Identify one uncertainty that still needs investigation and specify the information the management board should submit before reconsideration.</li>
+<li>Compare delaying and redesigning with canceling the launch. TWD 12 million is the difference in additional direct expenditures, and a redesigned vehicle still needs to pass retesting and be reconsidered. Choose an option, explain when you would accept or reject the higher spending, and describe the effects on customers and dealers. Set one verifiable condition, such as a spending cap, a maximum acceptable delay, or a test threshold, and explain how a change in that condition would affect your decision.</li>
+<li>Draft a short supervisory board resolution. Specify what the board consents to or defers, the immediate measures, remedy, and verification it requires from the management board, who is responsible for implementation, and when the board expects reports and will review the decision.</li>
+<li>After the emissions discrepancy is confirmed, which indicators could show improvements in emissions, advertising, and reporting of anomalies? For each indicator, name the data source and who should verify it.</li>
+</ol>
+<h3 id="principal-sources-for-the-case">Principal Sources for the Case</h3>
+<p id="ch06-en-part-9-p4" class="numbered-paragraph"><a class="location paragraph-location" href="#ch06-en-part-9-p4" aria-label="Jump to Closing case ¶4">Closing case ¶4</a>The case draws on EPA (2015), FTC (2016), DOJ (2017a, 2017b), and Volkswagen Group (2015), listed in the chapter references. See Sections 76 and 111 of the <a href="https://www.gesetze-im-internet.de/englisch_aktg/englisch_aktg.html">German Stock Corporation Act</a> for the division of responsibilities between the two boards.</p>
+<blockquote>
+<p id="ch06-en-part-9-p5" class="numbered-paragraph"><a class="location paragraph-location" href="#ch06-en-part-9-p5" aria-label="Jump to Closing case ¶5">Closing case ¶5</a><strong>Looking ahead.</strong> This chapter focused on company responsibility for its impacts. Chapter 7 looks at identifying and governing climate risks and putting environmental responsibility into practice.</p>
+</blockquote>
+
+</main>
+<div class="font-controls" role="group" aria-label="Reading controls" hidden>
+  <button type="button" id="font-smaller" aria-label="Decrease text size">A−</button>
+  <output id="font-level" aria-live="polite" aria-label="Current text size">100%</output>
+  <button type="button" id="font-larger" aria-label="Increase text size">A＋</button>
+  <label class="location-option"><input id="show-locations" type="checkbox"> Location markers</label>
+</div>
+<script>
+(() => {
+  const controls = document.querySelector('.font-controls');
+  const smaller = document.getElementById('font-smaller');
+  const larger = document.getElementById('font-larger');
+  const level = document.getElementById('font-level');
+  const key = 'ch06-en-font-percent';
+  const minimum = 80;
+  const maximum = 160;
+  const step = 10;
+  let percent = 100;
+
+  try {
+    const saved = Number(localStorage.getItem(key));
+    if (saved >= minimum && saved <= maximum && saved % step === 0) percent = saved;
+  } catch {
+    // Some file viewers do not allow local storage.
+  }
+
+  function applySize() {
+    document.documentElement.style.fontSize = percent + '%';
+    level.textContent = percent + '%';
+    smaller.disabled = percent <= minimum;
+    larger.disabled = percent >= maximum;
+  }
+
+  function adjust(change) {
+    percent = Math.min(maximum, Math.max(minimum, percent + change));
+    applySize();
+    try { localStorage.setItem(key, String(percent)); } catch {}
+  }
+
+  smaller.addEventListener('click', () => adjust(-step));
+  larger.addEventListener('click', () => adjust(step));
+  applySize();
+  controls.hidden = false;
+})();
+</script>
+</body>
+</html>

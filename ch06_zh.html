@@ -1,0 +1,795 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第6章 我們對社會負什麼責任？——CSR的定義與理論</title>
+<style>
+:root {
+  color-scheme: light;
+  color: #203246;
+  background: #eaf1f6;
+  font-family: system-ui, "Microsoft JhengHei", sans-serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; padding: clamp(.5rem, 3vw, 2rem); line-height: 1.75; overflow-wrap: normal; word-break: normal; }
+main {
+  max-width: 66rem;
+  margin-inline: auto;
+  padding: clamp(1rem, 4vw, 3rem);
+  background: #fff;
+  border: 1px solid #d6e2ec;
+  border-radius: .8rem;
+}
+h1, h2, h3 { line-height: 1.35; }
+h1 { font-size: clamp(1.65rem, 4vw, 2.65rem); color: #142c41; margin-top: 0; }
+h2 { font-size: clamp(1.28rem, 3vw, 1.8rem); color: #124d68; margin-top: 1.9em; }
+h3 { font-size: clamp(1.08rem, 2vw, 1.3rem); margin-top: 1.6em; color: #1b4b60; }
+p, ul, ol { margin-block: .85em; }
+ul, ol { padding-inline-start: 1.5rem; }
+li + li { margin-top: .4rem; }
+a { color: #075985; text-underline-offset: .17em; overflow-wrap: anywhere; }
+blockquote {
+  margin: 1.2rem 0;
+  padding: .8rem clamp(.75rem, 3vw, 1.25rem);
+  border-inline-start: .26rem solid #247b87;
+  background: #edf7f8;
+  border-radius: .3rem;
+}
+blockquote > :first-child { margin-top: 0; }
+blockquote > :last-child { margin-bottom: 0; }
+hr { border: 0; border-top: 1px solid #d6e2ec; margin-block: 2rem; }
+.table-scroll { margin-block: 1.15rem; max-width: 100%; overflow-x: auto; }
+:focus-visible { outline: 2px solid #075985; outline-offset: 2px; }
+table { border-collapse: collapse; width: 100%; min-width: var(--table-width, 0); table-layout: fixed; font-size: .95rem; }
+th, td { padding: .6rem .75rem; text-align: start; vertical-align: top; border: 1px solid #9eafbe; overflow-wrap: break-word; }
+table :is(th, td):first-child { width: 22%; }
+th { background: #e5f0f6; }
+tbody tr:nth-child(even) { background: #f5f8fa; }
+.references p { margin-block: 1rem; }
+@media (max-width: 480px) {
+  body { padding: 0; }
+  main { border: 0; border-radius: 0; }
+  th, td { padding: .45rem .6rem; }
+}
+@media print {
+  body, main { padding: 0; background: #fff; border: 0; }
+  .table-scroll { overflow: visible; }
+  table { min-width: 0; }
+}
+
+body:has(#chapter-six-reading) {
+  --ch6-navy: #153b5b;
+  --ch6-teal: #08665e;
+  --ch6-line: #7f9bad;
+  --ch6-link: #075985;
+  --ch6-stripe: #eff5f9;
+  --ch6-note: #fff6df;
+  --ch6-note-accent: #98701d;
+  --ch6-case: #eaf4ff;
+  --ch6-case-accent: #306ca5;
+  --ch6-extension: #e8f6ee;
+  --ch6-extension-accent: #287257;
+}
+body:has(#chapter-six-reading) h1 { color: var(--ch6-navy); border-bottom: 3px solid var(--ch6-teal); padding-bottom: .35em; }
+body:has(#chapter-six-reading) h2 { color: var(--ch6-teal); }
+body:has(#chapter-six-reading) h3 { color: var(--ch6-navy); }
+body:has(#chapter-six-reading) hr { border: 0; border-top: 1px solid var(--ch6-line); }
+body:has(#chapter-six-reading) blockquote {
+  background: var(--ch6-note);
+  color: #203246;
+  border-inline-start: .28rem solid var(--ch6-note-accent);
+  border-radius: .35rem;
+  padding: .7rem 1rem;
+  margin-inline: 0;
+}
+body:has(#chapter-six-reading) blockquote:first-of-type {
+  background: var(--ch6-case);
+  border-inline-start-color: var(--ch6-case-accent);
+}
+body:has(#chapter-six-reading) blockquote:last-of-type {
+  background: var(--ch6-extension);
+  border-inline-start-color: var(--ch6-extension-accent);
+}
+body:has(#chapter-six-reading) blockquote > :first-child { margin-top: 0; }
+body:has(#chapter-six-reading) blockquote > :last-child { margin-bottom: 0; }
+body:has(#chapter-six-reading) table { border-collapse: collapse; }
+body:has(#chapter-six-reading) table :is(th, td) { border: 1px solid var(--ch6-line); }
+body:has(#chapter-six-reading) table th { background: var(--ch6-navy); color: #fff; }
+body:has(#chapter-six-reading) table tbody tr:nth-child(even) { background: var(--ch6-stripe); }
+body:has(#chapter-six-reading) a { color: var(--ch6-link); overflow-wrap: anywhere; text-underline-offset: .16em; }
+body:has(#chapter-six-reading) table:not(.table-scroll > table) { display: block; max-width: 100%; overflow-x: auto; }
+body.vscode-dark:has(#chapter-six-reading),
+body.vscode-high-contrast:has(#chapter-six-reading) {
+  --ch6-navy: #9fcaff;
+  --ch6-teal: #85ddd1;
+  --ch6-line: #7892a5;
+  --ch6-link: #8dcfff;
+  --ch6-stripe: #273848;
+}
+body:is(.vscode-dark, .vscode-high-contrast):has(#chapter-six-reading) table th { color: #142c41; }
+body:is(.vscode-dark, .vscode-high-contrast):has(#chapter-six-reading) blockquote a { color: #075985; }
+</style>
+<style>
+html { font-size: 100%; }
+body { font-size: 1.05rem; }
+h1 { font-size: 1.85rem; }
+h2 { font-size: 1.45rem; }
+h3 { font-size: 1.15rem; }
+h1,h2,h3 { overflow-wrap: anywhere; }
+[id] { scroll-margin-top: 1rem; }
+.chapter-toc { background: #f0f6fa; padding: .65rem 1rem; border: 1px solid #c5d9e7; border-radius: .5rem; }
+.chapter-toc p { margin: .45rem 0; }
+.chapter-toc ol { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .3rem 1.5rem; list-style: none; padding: 0; }
+.chapter-toc li { margin: 0; }
+.location { display: inline-block; font-size: .83rem; font-weight: 650; line-height: 1.4; color: #075c57; background: #e7f5f2; padding: .15em .45em; border-radius: .24rem; margin-inline-end: .45em; vertical-align: middle; white-space: nowrap; }
+.numbered-paragraph { position: relative; }
+.table-location { margin-top: 1rem; }
+.table-location + .table-scroll { margin-top: .35rem; }
+.legacy-anchor { display: block; height: 0; }
+:target:not(.legacy-anchor) { outline: 2px solid #168477; outline-offset: .18rem; }
+@media (min-width: 900px) {
+  .numbered-paragraph { padding-inline-start: 7rem; }
+  .paragraph-location { position: absolute; inset-inline-start: 0; top: .18em; }
+}
+@media (max-width: 620px) {
+  .chapter-toc ol { grid-template-columns: 1fr; }
+  .paragraph-location { display: table; margin-bottom: .25rem; }
+}
+</style>
+
+<style>
+.location-option {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  min-height: 2.75rem;
+  cursor: pointer;
+  font-size: .9rem;
+}
+.location-option input {
+  flex: none;
+  width: 1rem;
+  height: 1rem;
+  accent-color: #08665e;
+}
+body:not(:has(#show-locations:checked)) main .location { display: none; }
+body:not(:has(#show-locations:checked)) main .numbered-paragraph { padding-inline-start: 0; }
+body:not(:has(#show-locations:checked)) main :is(.block-location, .table-location) { display: none; }
+body:not(:has(#show-locations:checked)) main :is(h2, h3, p, li):target > .location {
+  display: inline-block;
+  position: static;
+}
+body:not(:has(#show-locations:checked)) main :is(.table-location:target, blockquote:target > .block-location) {
+  display: block;
+}
+body:not(:has(#show-locations:checked)) main :is(.table-location:target, blockquote:target > .block-location) > .location {
+  display: inline-block;
+}
+</style>
+<style>
+.mobile-field { display: none; }
+@media screen and (max-width: 680px) {
+  body { padding: 0; font-size: 1.25rem; line-height: 1.7; overflow-wrap: anywhere; }
+  main { width: 100%; min-width: 0; padding: 1rem; border: 0; border-radius: 0; }
+  h1, h2, h3, blockquote, .references { min-width: 0; max-width: 100%; }
+  .chapter-toc ol { grid-template-columns: minmax(0, 1fr); }
+  .table-scroll { width: 100%; min-width: 0; overflow: visible; }
+  .table-scroll table { display: block; width: 100%; min-width: 0; max-width: 100%; font-size: 1.125rem; position: relative; }
+  .table-scroll thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .table-scroll tbody { display: grid; gap: .75rem; background: transparent; }
+  body:has(#chapter-six-reading) .table-scroll tbody tr {
+    display: block; min-width: 0; border: 1px solid #7f9bad; border-radius: .4rem; background: #fff;
+  }
+  body:has(#chapter-six-reading) .table-scroll tbody td {
+    display: grid; grid-template-columns: minmax(0, 1fr); gap: .2rem; width: auto;
+    min-width: 0; padding: .6rem .75rem; border: 0; overflow-wrap: anywhere;
+  }
+  body:has(#chapter-six-reading) .table-scroll tbody td + td { border-top: 1px solid #d6e2ec; }
+  .table-scroll tbody td:first-child { background: #eaf4ff; }
+  .mobile-field { display: block; color: #153b5b; font-weight: 700; font-size: 1rem; }
+  .cell-value { min-width: 0; }
+}
+</style>
+<style>
+.font-controls { position: fixed; z-index: 5; right: max(.65rem, env(safe-area-inset-right)); bottom: max(.65rem, env(safe-area-inset-bottom)); display: grid; grid-template-columns: auto auto auto; align-items: center; max-width: calc(100% - 1.3rem); gap: 4px; padding: 4px; border: 1px solid #9fb5c3; border-radius: 12px; background: #fff; color: #153b5b; box-shadow: 0 3px 14px #153b5b25; font-size: 15px; }
+.font-controls[hidden] { display: none; }
+.font-controls .location-option { grid-column: 1 / -1; justify-content: center; min-height: 44px; padding-inline: 6px; font-size: inherit; }
+.font-controls button { min-width: 44px; min-height: 44px; border: 0; border-radius: 8px; background: #eaf4ff; color: #153b5b; font: 700 16px system-ui, sans-serif; cursor: pointer; }
+.font-controls button:disabled { opacity: .45; cursor: default; }
+.font-controls output { min-width: 4ch; text-align: center; font-variant-numeric: tabular-nums; }
+body:has(.font-controls:not([hidden])) main { padding-bottom: calc(104px + env(safe-area-inset-bottom)); }
+@media print { .font-controls { display: none; } }
+</style>
+<style>
+
+/* Chapter 6 reading palette */
+:root{--ink:#24324b;--teal:#08645c;--blue:#245391;--violet:#663b87;--amber:#80500d;--berry:#923654;background:#f1f5fa}
+body:has(#chapter-six-reading){background:linear-gradient(145deg,#e9f7f4 0%,#f2f0fc 53%,#fff4e5 100%);color:var(--ink)}
+#chapter-six-reading{background:#fff;color:var(--ink);border-color:#c9d9e6}
+body:has(#chapter-six-reading) #chapter-six-reading h1{color:#21345a;border-color:var(--teal);background:linear-gradient(110deg,#ddf4ee,#ece8fa 72%,#fff2dc);padding:.65em .7em;border-radius:.5rem}
+#chapter-six-reading .chapter-toc{background:#eef7fc;border-color:#c8deec}
+#chapter-six-reading .chapter-toc a{color:#245391}
+body:has(#chapter-six-reading) #chapter-six-reading h2{border-inline-start:.28em solid currentColor;padding-inline-start:.55em;color:var(--section-color,var(--teal))}
+#volkswagen-csr,#volkswagen-2{--section-color:var(--berry)}
+#section{--section-color:var(--blue)}
+#carroll{--section-color:var(--violet)}
+#csr-2{--section-color:var(--teal)}
+#section-3{--section-color:var(--amber)}
+#chapter-six-reading .focus-question{color:var(--berry)}
+#chapter-six-reading .focus-concept{color:var(--teal)}
+#chapter-six-reading .focus-boundary{color:var(--violet)}
+#chapter-six-reading .focus-evidence{color:var(--blue)}
+#chapter-six-reading .focus-reflect{color:var(--amber)}
+#chapter-six-reading .focus-lead{background:#fcf0f4;border-inline-start:.25rem solid var(--berry);border-radius:.35rem;padding-block:.65em}
+#chapter-six-reading .reading-map{margin:1.2rem 0;padding:1rem;border:1px solid #cedbe8;border-radius:.65rem;background:#f6f9fc}
+.reading-map figcaption{font-weight:750;color:#21345a}
+.reading-map ol{display:grid;grid-template-columns:repeat(var(--columns,4),minmax(0,1fr));list-style:none;gap:.6rem;padding:0;margin:.65rem 0 0;counter-reset:reading-step}
+.reading-map li{margin:0;min-width:0;padding:.55em .65em;border:1px solid #d3dce7;border-top:.25rem solid var(--node-color);border-radius:.42rem;background:#fff;counter-increment:reading-step;overflow-wrap:anywhere}
+.reading-map li:nth-child(1){--node-color:var(--blue)}
+.reading-map li:nth-child(2){--node-color:var(--violet)}
+.reading-map li:nth-child(3){--node-color:var(--teal)}
+.reading-map li:nth-child(4){--node-color:var(--amber)}
+.reading-map li::before{content:counter(reading-step) ". ";font-weight:750;color:var(--node-color)}
+.reading-map li strong{color:var(--node-color)}
+.reading-map li small{display:block;margin-top:.25em;font-size:.88em}
+.reading-map.three{--columns:3}
+@media(max-width:820px){.reading-map ol{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.reading-map ol{grid-template-columns:minmax(0,1fr)}}
+@media print{body:has(#chapter-six-reading),#chapter-six-reading h1,#chapter-six-reading .reading-map{background:#fff!important}.reading-map{break-inside:avoid}}
+
+</style>
+</head>
+<body>
+<main id="chapter-six-reading">
+<h1 id="csr">第6章 我們對社會負什麼責任？——CSR的定義與理論</h1>
+<nav class="chapter-toc" aria-label="本章目錄"><p><strong>本章目錄</strong></p><ol>
+<li><a href="#volkswagen-csr">章首個案：Volkswagen 排放造假——CSR的極端破產</a></li>
+<li><a href="#section">第一節 企業的責任只是賺錢嗎？為什麼社會期待不只如此？</a></li>
+<li><a href="#carroll">第二節 Carroll的金字塔：經濟、法律、倫理、慈善，如何平衡？</a></li>
+<li><a href="#csr-2">第三節 共享價值和CSR有什麼不同？</a></li>
+<li><a href="#section-3">第四節 漂綠如何判斷？如何避免？</a></li>
+<li><a href="#section-8">本章小結</a></li>
+<li><a href="#section-9">參考文獻</a></li>
+<li><a href="#section-10">習題</a></li>
+<li><a href="#volkswagen-2">章尾個案：Volkswagen 排放造假——董事會如何決策？</a></li>
+</ol></nav>
+<h2 id="volkswagen-csr"><a class="location" href="#volkswagen-csr" aria-label="連結至 章首">章首</a> 章首個案：Volkswagen 排放造假——CSR的極端破產</h2>
+<p id="ch06-part-1-p1" class="numbered-paragraph"><a class="location paragraph-location" href="#ch06-part-1-p1" aria-label="連結至 章首 ¶1">章首 ¶1</a>部分福斯柴油車在實驗室測試時會加強排放控制，正常上路後，控制效果卻會減弱。美國環保署（EPA）於 2015 年 9 月 18 日對 Volkswagen（福斯汽車）等公司發出違規通知，指出部分在美國銷售的 2.0 升柴油車使用了可辨識實驗室測試的軟體。依行駛條件，氮氧化物（NOₓ）排放可達適用標準的 10 至 40 倍。同月，福斯集團另行揭露，全球約 1,100 萬輛搭載 EA 189 引擎的車輛涉及排放數據差異。這兩個數字分屬美國特定車型的排放倍數與公司揭露的全球涉及車輛數（U.S. Environmental Protection Agency [EPA], 2015；Volkswagen Group, 2015）。</p>
+<p id="ch06-part-1-p2" class="numbered-paragraph"><a class="location paragraph-location" href="#ch06-part-1-p2" aria-label="連結至 章首 ¶2">章首 ¶2</a>美國聯邦交易委員會（FTC）於 2016 年指控福斯以「清潔柴油」（Clean Diesel）廣告誤導消費者。2017 年，美國司法部宣布福斯同意認罪並支付 43 億美元，其中 28 億美元為刑事罰金、15 億美元為其他民事和解。福斯於同年 3 月 10 日認罪，法院於 4 月 21 日接受認罪協議並判刑（Federal Trade Commission [FTC], 2016；U.S. Department of Justice [DOJ], 2017a, 2017b）。</p>
+<p id="ch06-part-1-p3" class="numbered-paragraph"><a class="location paragraph-location" href="#ch06-part-1-p3" aria-label="連結至 章首 ¶3">章首 ¶3</a><strong class="focus-question">核心問題</strong></p>
+<p id="ch06-part-1-p4" class="numbered-paragraph focus-lead"><a class="location paragraph-location" href="#ch06-part-1-p4" aria-label="連結至 章首 ¶4">章首 ¶4</a>假設你是福斯監事會成員，收到一份可信的道路測試報告，發現車輛上路時測得的排放高於實驗室測得的結果。繼續上市，可能讓消費者與公眾承擔風險。暫緩上市，則可能增加開發成本並耽誤交付。<strong class="focus-question">當企業知道某項決策可能傷害他人時，應在何時改變做法？如果改善會降低獲利，企業應承擔多少代價，又該如何證明改善有效？</strong></p>
+<p id="ch06-part-1-p5" class="numbered-paragraph"><a class="location paragraph-location" href="#ch06-part-1-p5" aria-label="連結至 章首 ¶5">章首 ¶5</a><strong class="focus-concept">本章定位</strong></p>
+<p id="ch06-part-1-p6" class="numbered-paragraph"><a class="location paragraph-location" href="#ch06-part-1-p6" aria-label="連結至 章首 ¶6">章首 ¶6</a>第五章以 Rana Plaza 案追問企業應聽見誰的警訊，以及警訊如何進入決策。本章從收到警訊之後談起。要對福斯案作出可交代的決議，得先說明企業為何需要回應，再辨認各方案必須守住的責任底線。在此基礎上，才能比較減害方案及代價，最後用證據檢驗改善效果與對外承諾。</p>
+<figure class="reading-map "><figcaption>從收到警訊到驗證改善</figcaption><ol><li><strong>辨認責任</strong><small>外部成本由誰承擔？</small></li><li><strong>確認底線</strong><small>哪些做法應先排除？</small></li><li><strong>比較方案</strong><small>減害效果與代價如何取捨？</small></li><li><strong>驗證改善</strong><small>怎麼確認改善有效、補救有進展，並據實對外說明？</small></li></ol></figure>
+<p id="ch06-part-1-p7" class="numbered-paragraph"><a class="location paragraph-location" href="#ch06-part-1-p7" aria-label="連結至 章首 ¶7">章首 ¶7</a><strong class="focus-concept">學習目標</strong></p>
+<p id="ch06-part-1-p8" class="numbered-paragraph"><a class="location paragraph-location" href="#ch06-part-1-p8" aria-label="連結至 章首 ¶8">章首 ¶8</a>讀完本章，你能用福斯案練習以下四項判斷。</p>
+<ol>
+<li><strong>說明為何要回應警訊。</strong> 定義企業社會責任（CSR），並比較 Friedman 與 Freeman 的觀點如何影響對排放警訊的判斷（第一節）。</li>
+<li><strong>界定責任底線。</strong> 運用 Carroll 的四類責任，說明哪些行動應先採取、哪些方案須先排除（第二節）。</li>
+<li><strong>比較可行方案與代價。</strong> 以共享價值（CSV）檢驗能否同時減害與改善經營，並說明缺乏共同獲益時，企業如何比較方案及分配代價（第三節）。</li>
+<li><strong class="focus-evidence">檢查改善證據。</strong> 判斷道路測試能否支持環保宣稱，並提出監事會可要求的查核、補救與追蹤條件（第四節、章尾個案）。</li>
+</ol>
+<hr />
+<h2 id="section"><a class="location" href="#section" aria-label="連結至 第一節">第一節</a> 第一節 企業的責任只是賺錢嗎？為什麼社會期待不只如此？</h2>
+<p id="ch06-part-2-p1" class="numbered-paragraph"><a class="location paragraph-location" href="#ch06-part-2-p1" aria-label="連結至 第一節 ¶1">第一節 ¶1</a><strong class="focus-concept">企業社會責任（Corporate Social Responsibility, CSR）</strong> 指企業對其活動所造成的社會影響負責。歐洲執委會（2011）將遵循適用法律及勞資雙方協議視為前提，並主張企業與利害關係人合作，把社會、環境、倫理、人權與消費者議題納入營運及核心策略，辨識、預防與減輕可能的負面影響。</p>
+<h3 id="friedman">一、Friedman的股東至上論</h3>
+<p id="ch06-part-2-p2" class="numbered-paragraph"><a class="location paragraph-location" href="#ch06-part-2-p2" aria-label="連結至 第一節 ¶2">第一節 ¶2</a>Friedman（1970）以經理人的代理角色出發，主張經理人應按企業所有者的目標運用資源，通常是增加利潤。他將守法及遵守社會基本倫理習俗列為條件，並要求競爭過程避免欺騙與舞弊。若企業所有者本身授權追求其他目標，經理人也應遵守該授權。依此觀點，福斯的排放造假已違反追求獲利的前提；真正有爭議的是，在合法且資訊誠實的選項之間，經理人能以何種理由接受較低的獲利。</p>
+<h3 id="freeman">二、Freeman的利害關係人理論</h3>
+<p id="ch06-part-2-p3" class="numbered-paragraph"><a class="location paragraph-location" href="#ch06-part-2-p3" aria-label="連結至 第一節 ¶3">第一節 ¶3</a>Freeman（1984）的利害關係人觀點把能影響企業目標、或受到企業目標實現過程影響的個人與團體納入策略分析。承接第五章，辨認利害關係人後，管理者還需要判斷企業如何造成影響、有哪些可行回應，以及不同做法會把成本分配給誰。</p>
+<h3 id="section-1">三、為什麼社會期待不只如此？</h3>
+<p id="ch06-part-2-p4" class="numbered-paragraph"><a class="location paragraph-location" href="#ch06-part-2-p4" aria-label="連結至 第一節 ¶4">第一節 ¶4</a>Friedman 讓我們看到追求獲利有哪些條件，Freeman 則提醒我們去看誰承擔了企業決策的後果。以下三點接續回答：為什麼這些後果值得董事會處理，以及處理它們對企業經營有何意義。</p>
+<p id="ch06-part-2-p5" class="numbered-paragraph"><a class="location paragraph-location" href="#ch06-part-2-p5" aria-label="連結至 第一節 ¶5">第一節 ¶5</a><strong>1. 外部性（Externality）問題</strong></p>
+<p id="ch06-part-2-p6" class="numbered-paragraph"><a class="location paragraph-location" href="#ch06-part-2-p6" aria-label="連結至 第一節 ¶6">第一節 ¶6</a>公司的營運活動可能產生外部性——對第三方造成的影響，但未反映在市場價格中。例如：</p>
+<ul>
+<li>工廠排放廢水污染河流，下遊居民承受健康風險</li>
+<li>工廠排放溫室氣體，加劇氣候變遷</li>
+</ul>
+<p id="ch06-part-2-p7" class="numbered-paragraph"><a class="location paragraph-location" href="#ch06-part-2-p7" aria-label="連結至 第一節 ¶7">第一節 ¶7</a>以工廠排放廢水為例，產品價格可能沒有反映下游居民承擔的健康風險。若董事會只計算公司支出，就會漏掉這部分成本。因此，評估營運方案時應把受影響者及其承擔的成本納入決策。至於企業應採取哪些措施、做到什麼程度，第二節會從責任邊界與可行方案進一步判斷。</p>
+<p id="ch06-part-2-p8" class="numbered-paragraph"><a class="location paragraph-location" href="#ch06-part-2-p8" aria-label="連結至 第一節 ¶8">第一節 ¶8</a><strong>2. 社會契約（Social Contract）</strong></p>
+<p id="ch06-part-2-p9" class="numbered-paragraph"><a class="location paragraph-location" href="#ch06-part-2-p9" aria-label="連結至 第一節 ¶9">第一節 ¶9</a>公司經營需要社會的支持和認可。社會「允許」公司存在，是因為公司為社會創造價值。如果公司只追求利潤而忽視社會責任，可能失去其「社會合法性」。</p>
+<p id="ch06-part-2-p10" class="numbered-paragraph"><a class="location paragraph-location" href="#ch06-part-2-p10" aria-label="連結至 第一節 ¶10">第一節 ¶10</a><strong>3. 長期利益</strong></p>
+<p id="ch06-part-2-p11" class="numbered-paragraph"><a class="location paragraph-location" href="#ch06-part-2-p11" aria-label="連結至 第一節 ¶11">第一節 ¶11</a>Friede 等人（2015）彙整的是 ESG 與財務績效的實證研究。整體證據多呈非負向關聯，但研究對象與衡量方式各異，關聯也不足以證明某項 CSR 措施必然提高利潤。企業仍須說明，當預期沒有財務回報時，為何應承擔減害或補救成本。</p>
+<p id="ch06-part-2-p12" class="numbered-paragraph"><a class="location paragraph-location" href="#ch06-part-2-p12" aria-label="連結至 第一節 ¶12">第一節 ¶12</a>綜合來看，三點各有不同作用。<strong class="focus-concept">外部性</strong>說明為什麼只看公司獲利，會漏掉公眾承擔的成本。<strong class="focus-concept">社會契約</strong>說明企業為什麼需要向受影響者交代其決策。這兩點讓董事會有理由把傷害納入決策。<strong class="focus-concept">長期利益</strong>則提供另一項經營上的理由：減害有時也能維護信任或降低未來成本。即使這些好處難以證明，受影響者承擔的傷害仍須處理。</p>
+<p id="ch06-part-2-p13" class="numbered-paragraph"><a class="location paragraph-location" href="#ch06-part-2-p13" aria-label="連結至 第一節 ¶13">第一節 ¶13</a>回到福斯案，依 Friedman 的主張，守法與誠實競爭本就是追求獲利的前提。Freeman 的觀點進一步提醒董事會，應把承受排放影響的公眾納入決策。三點合起來的結論是：可信的傷害警訊一出現，企業便有理由調查、保護受影響者，並比較可行做法。即使尚無證據顯示改善能增加獲利，董事會仍須決定最低應做到哪裡。這就是第二節要處理的責任底線與取捨。</p>
+<p id="ch06-part-2-p14" class="numbered-paragraph"><a class="location paragraph-location" href="#ch06-part-2-p14" aria-label="連結至 第一節 ¶14">第一節 ¶14</a>💭 <strong class="focus-reflect">想一想</strong>：若一項改善措施合法、自願，而且預期會降低獲利，Friedman 與 Freeman 的觀點會各要求管理者說明什麼？</p>
+<hr />
+<h2 id="carroll"><a class="location" href="#carroll" aria-label="連結至 第二節">第二節</a> 第二節 Carroll的金字塔：經濟、法律、倫理、慈善，如何平衡？</h2>
+<p id="ch06-part-3-p1" class="numbered-paragraph"><a class="location paragraph-location" href="#ch06-part-3-p1" aria-label="連結至 第二節 ¶1">第二節 ¶1</a>第一節說明了企業為何需要處理營運影響，但同一個決策常同時涉及守法、避免傷害與維持經營。這一節用 Carroll 的模型釐清各項責任，再把它轉化為董事會可用來判斷底線、比較代價與追蹤補救的步驟。</p>
+<h3 id="carrollcsr">一、Carroll的CSR金字塔模型</h3>
+<p id="ch06-part-3-p2" class="numbered-paragraph"><a class="location paragraph-location" href="#ch06-part-3-p2" aria-label="連結至 第二節 ¶2">第二節 ¶2</a>Carroll（1991、2016）以經濟責任為金字塔底座，並區分法律、倫理與慈善責任。企業在同一項決策中須同時考量這四類期待。經濟可行性使企業得以持續經營，倫理考量也貫穿獲利、守法與回饋社會的方式。</p>
+<div id="ch06-table-1" class="table-location"><a class="location" href="#ch06-table-1" aria-label="連結至 表 1">表 1</a></div>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>責任類別</th>
+<th>社會對企業的期待</th>
+<th>套用到同一項產品決策</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="mobile-field" aria-hidden="true">責任類別</span>經濟</td>
+<td><span class="mobile-field" aria-hidden="true">社會對企業的期待</span>維持財務可行性</td>
+<td><span class="mobile-field" aria-hidden="true">套用到同一項產品決策</span>評估重新設計和延後上市的成本</td>
+</tr>
+<tr>
+<td><span class="mobile-field" aria-hidden="true">責任類別</span>法律</td>
+<td><span class="mobile-field" aria-hidden="true">社會對企業的期待</span>遵守適用規範</td>
+<td><span class="mobile-field" aria-hidden="true">套用到同一項產品決策</span>依法進行測試並提交真實資料</td>
+</tr>
+<tr>
+<td><span class="mobile-field" aria-hidden="true">責任類別</span>倫理</td>
+<td><span class="mobile-field" aria-hidden="true">社會對企業的期待</span>公平對待受影響者，處理可預見的傷害</td>
+<td><span class="mobile-field" aria-hidden="true">套用到同一項產品決策</span>遇到重大異常時調查、告知並降低風險</td>
+</tr>
+<tr>
+<td><span class="mobile-field" aria-hidden="true">責任類別</span>慈善</td>
+<td><span class="mobile-field" aria-hidden="true">社會對企業的期待</span>自願投入有益社會的活動</td>
+<td><span class="mobile-field" aria-hidden="true">套用到同一項產品決策</span>支持公共健康教育，另行履行合規及補救義務</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="section-2">二、金字塔的爭議</h3>
+<p id="ch06-part-3-p3" class="numbered-paragraph"><a class="location paragraph-location" href="#ch06-part-3-p3" aria-label="連結至 第二節 ¶3">第二節 ¶3</a><strong>1. 經濟成本與減害責任如何處理？</strong> 降低成本有助於維持經營，但若節省的成本來自把可預見的傷害轉嫁給他人，董事會須交代誰承受風險、傷害是否能補救，以及是否存在較少傷害的可行方案。</p>
+<p id="ch06-part-3-p4" class="numbered-paragraph"><a class="location paragraph-location" href="#ch06-part-3-p4" aria-label="連結至 第二節 ¶4">第二節 ¶4</a><strong>2. 合法之後還要考量什麼？</strong> 法規是決策底線。風險愈嚴重、愈難逆轉，或受影響者愈難避開風險，企業愈有理由先採取保護措施。若證據不足，可依風險程度採取暫停、補測或限縮措施，再設定重審條件。</p>
+<p id="ch06-part-3-p5" class="numbered-paragraph"><a class="location paragraph-location" href="#ch06-part-3-p5" aria-label="連結至 第二節 ¶5">第二節 ¶5</a><strong>3. 責任的邊界在哪裡？</strong> 依聯合國《企業與人權指導原則》第 13、19、22 項，企業<strong class="focus-boundary">造成</strong>人權傷害時，應停止相關行為、預防再次發生，並對已發生的傷害提供或合作補救。企業<strong class="focus-boundary">促成</strong>傷害時，應停止自身的促成行為，運用影響力減輕剩餘傷害，並對已發生的傷害提供或合作補救。企業與傷害的關係若<strong class="focus-boundary">僅是透過商業關係直接連結到自身營運、產品或服務</strong>，則應運用影響力預防或減輕影響，例如要求改善並驗證結果。具體做法須考量傷害的嚴重性、企業的影響力與可行措施（United Nations, 2011）。</p>
+<h3 id="csr-1">三、CSR金字塔的應用</h3>
+<p id="ch06-part-3-p6" class="numbered-paragraph"><a class="location paragraph-location" href="#ch06-part-3-p6" aria-label="連結至 第二節 ¶6">第二節 ¶6</a>Carroll 的金字塔提供經濟、法律、倫理與慈善四類責任，用來辨認一項決策涉及哪些期待。下表的四個步驟由本章為課堂討論設計，協助學生把這些責任轉成監事會可用的程序：辨認影響、確認底線、比較方案，以及落實與追蹤。</p>
+<p id="ch06-part-3-p7" class="numbered-paragraph"><a class="location paragraph-location" href="#ch06-part-3-p7" aria-label="連結至 第二節 ¶7">第二節 ¶7</a>發現新證據或補救未達標時，董事會應回到第一步，重估受影響者與風險，再檢查原決議是否仍可執行。</p>
+<div id="ch06-table-2" class="table-location"><a class="location" href="#ch06-table-2" aria-label="連結至 表 2">表 2</a></div>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>判斷步驟</th>
+<th>應回答的問題</th>
+<th>應留下的決策依據</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="mobile-field" aria-hidden="true">判斷步驟</span>① 辨認影響</td>
+<td><span class="mobile-field" aria-hidden="true">應回答的問題</span>誰受影響？傷害多嚴重、多可能發生、能否補救？</td>
+<td><span class="mobile-field" aria-hidden="true">應留下的決策依據</span>受影響者、測試結果、證據及缺口</td>
+</tr>
+<tr>
+<td><span class="mobile-field" aria-hidden="true">判斷步驟</span>② 確認底線</td>
+<td><span class="mobile-field" aria-hidden="true">應回答的問題</span>是否違法、誤導，或讓他人承受重大且可預見的傷害？</td>
+<td><span class="mobile-field" aria-hidden="true">應留下的決策依據</span>適用標準、獨立查核與暫停條件</td>
+</tr>
+<tr>
+<td><span class="mobile-field" aria-hidden="true">判斷步驟</span>③ 比較可行方案</td>
+<td><span class="mobile-field" aria-hidden="true">應回答的問題</span>延後、改設計或退出，各由誰承擔多少成本與風險？</td>
+<td><span class="mobile-field" aria-hidden="true">應留下的決策依據</span>方案、成本範圍、剩餘風險與選擇理由</td>
+</tr>
+<tr>
+<td><span class="mobile-field" aria-hidden="true">判斷步驟</span>④ 落實與追蹤</td>
+<td><span class="mobile-field" aria-hidden="true">應回答的問題</span>誰負責執行、揭露與補救？何時重審？</td>
+<td><span class="mobile-field" aria-hidden="true">應留下的決策依據</span>負責人、期限、驗證門檻與補救進度</td>
+</tr>
+</tbody>
+</table></div>
+<p id="ch06-part-3-p8" class="numbered-paragraph"><a class="location paragraph-location" href="#ch06-part-3-p8" aria-label="連結至 第二節 ¶8">第二節 ¶8</a>當多種做法都能守住底線，企業可比較減害效果與財務可行性。若一項做法涉及欺騙，或無法控制重大傷害，應先排除，接著評估是否有可接受的方案，必要時退出該業務。</p>
+<p id="ch06-part-3-p9" class="numbered-paragraph"><a class="location paragraph-location" href="#ch06-part-3-p9" aria-label="連結至 第二節 ¶9">第二節 ¶9</a>💭 <strong class="focus-reflect">想一想</strong>：若福斯知道道路排放異常，且尚未掌握所有車型的測試結果，哪項措施應立即採取？哪項決定可等新證據出現再重審？</p>
+<h3 id="sdgs">四、聯合國永續發展目標（SDGs）</h3>
+<p id="ch06-part-3-p10" class="numbered-paragraph"><a class="location paragraph-location" href="#ch06-part-3-p10" aria-label="連結至 第二節 ¶10">第二節 ¶10</a>Carroll 的 CSR 金字塔用來判斷企業對一項決策負有哪些經濟、法律、倫理與慈善責任。SDGs 則可協助辨認這項決策影響哪一個公共目標，進而選定要問的問題與要追蹤的結果。以下沿用福斯案，以道路排放與 SDG 3「健康與福祉」為例。</p>
+<div id="ch06-table-3" class="table-location"><a class="location" href="#ch06-table-3" aria-label="連結至 表 3">表 3</a></div>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>分析工具</th>
+<th>在福斯案中怎麼用</th>
+<th>董事會可據此採取的行動</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="mobile-field" aria-hidden="true">分析工具</span>SDG 3「健康與福祉」</td>
+<td><span class="mobile-field" aria-hidden="true">在福斯案中怎麼用</span>把道路排放落差連到空氣污染與健康風險，追問哪些人可能長期暴露，例如交通繁忙道路周邊的居民</td>
+<td><span class="mobile-field" aria-hidden="true">董事會可據此採取的行動</span>要求測試涵蓋具代表性的實際行駛情境；若要判斷健康影響，再結合暴露資料</td>
+</tr>
+<tr>
+<td><span class="mobile-field" aria-hidden="true">分析工具</span>Carroll 的四類責任</td>
+<td><span class="mobile-field" aria-hidden="true">在福斯案中怎麼用</span>經濟上估算改設計、延後或退出的代價，法律上確認排放標準與申報義務，倫理上考量如何減少公眾暴露及告知真實資訊，慈善上可另行支持公共健康活動</td>
+<td><span class="mobile-field" aria-hidden="true">董事會可據此採取的行動</span>將合規與獨立道路複測列為上市門檻，指定負責人及重審日期，並視影響情況安排補救</td>
+</tr>
+</tbody>
+</table></div>
+<p id="ch06-part-3-p11" class="numbered-paragraph"><a class="location paragraph-location" href="#ch06-part-3-p11" aria-label="連結至 第二節 ¶11">第二節 ¶11</a>道路測試在合規審查中就可能有必要，用來確認車輛在代表性條件下是否符合排放要求。SDG 3 帶來的進一步問題是：額外排放可能影響哪些人？若排放發生在車流密集、鄰近住宅或學校的路段，監事會可以要求補充行駛地點、時段及暴露資料，作為決定調查和減害優先順序的依據。道路排放量可用來比較方案的減排效果。若要進一步宣稱健康風險已下降，還須有暴露變化或其他適切證據。具體責任與補救程度仍依企業與傷害的關係、適用規範及可行方案判斷。</p>
+<blockquote>
+<p id="ch06-part-3-p12" class="numbered-paragraph"><a class="location paragraph-location" href="#ch06-part-3-p12" aria-label="連結至 第二節 ¶12">第二節 ¶12</a><strong>延伸閱讀</strong>　聯合國於 2015 年通過《2030 永續發展議程》，提出 17 項目標。閱讀時可挑選一個與本業有關的目標，列出企業活動造成的具體影響，再說明要收集哪些資料才能判斷影響是否改善（United Nations, 2015）。</p>
+</blockquote>
+<hr />
+<h2 id="csr-2"><a class="location" href="#csr-2" aria-label="連結至 第三節">第三節</a> 第三節 共享價值和CSR有什麼不同？</h2>
+<p id="ch06-part-4-p1" class="numbered-paragraph"><a class="location paragraph-location" href="#ch06-part-4-p1" aria-label="連結至 第三節 ¶1">第三節 ¶1</a>第二節回答了「企業有什麼責任」和「哪些選項應先排除」。第三節處理董事會接下來會面對的實際選擇：在守住底線的前提下，能否改變產品、製程或合作方式，讓履責更有條件持續？導入共享價值（CSV）的目的，是讓學生練習提出並檢驗一個具體的營運方案。</p>
+<p id="ch06-part-4-p2" class="numbered-paragraph"><a class="location paragraph-location" href="#ch06-part-4-p2" aria-label="連結至 第三節 ¶2">第三節 ¶2</a>若試算顯示減害有效但成本上升，CSV 的檢驗仍然有用：它讓董事會看清楚共同獲益在哪裡行不通，接下來就要依第二節的責任判斷，比較投資、減產或退出。本節希望學生能做到兩件事：找出並驗證可能的共同獲益方案，也能在缺乏商業回報時，解釋公司為何仍有責任行動。</p>
+<h3 id="porterkramer">一、Porter與Kramer的共享價值理論</h3>
+<p id="ch06-part-4-p3" class="numbered-paragraph"><a class="location paragraph-location" href="#ch06-part-4-p3" aria-label="連結至 第三節 ¶3">第三節 ¶3</a>Porter 與 Kramer（2011）提出共享價值（Creating Shared Value, CSV），強調透過本業同時改善企業競爭力及社會條件。從本章採用的廣義 CSR 定義來看，共享價值可作為企業履責的一種策略。兩者都可能融入核心營運，都可以衡量；差別在於要回答的決策問題。</p>
+<div id="ch06-table-4" class="table-location"><a class="location" href="#ch06-table-4" aria-label="連結至 表 4">表 4</a></div>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>比較面向</th>
+<th>CSR</th>
+<th>CSV</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="mobile-field" aria-hidden="true">比較面向</span>決策問題</td>
+<td><span class="mobile-field" aria-hidden="true">CSR</span>企業對自身影響應承擔哪些責任？</td>
+<td><span class="mobile-field" aria-hidden="true">CSV</span>哪些做法能同時改善社會結果與企業競爭力？</td>
+</tr>
+<tr>
+<td><span class="mobile-field" aria-hidden="true">比較面向</span>行動例子</td>
+<td><span class="mobile-field" aria-hidden="true">CSR</span>防止傷害、如實揭露、對已發生的傷害提供補救</td>
+<td><span class="mobile-field" aria-hidden="true">CSV</span>改善製程以同時減少污染與降低耗材成本</td>
+</tr>
+<tr>
+<td><span class="mobile-field" aria-hidden="true">比較面向</span>衡量方式</td>
+<td><span class="mobile-field" aria-hidden="true">CSR</span>例如違規件數、受影響者申訴與補救完成率</td>
+<td><span class="mobile-field" aria-hidden="true">CSV</span>同時檢查污染減量等社會成果及單位成本等營運成果</td>
+</tr>
+<tr>
+<td><span class="mobile-field" aria-hidden="true">比較面向</span>獲利受限時</td>
+<td><span class="mobile-field" aria-hidden="true">CSR</span>仍須判斷應履行的責任及可接受的退出方式</td>
+<td><span class="mobile-field" aria-hidden="true">CSV</span>繼續尋找共同受益的方案，並以證據檢查是否達成</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="csv">二、CSV的三種方式</h3>
+<p id="ch06-part-4-p4" class="numbered-paragraph"><a class="location paragraph-location" href="#ch06-part-4-p4" aria-label="連結至 第三節 ¶4">第三節 ¶4</a><strong>1. 重新構想產品和市場</strong></p>
+<p id="ch06-part-4-p5" class="numbered-paragraph"><a class="location paragraph-location" href="#ch06-part-4-p5" aria-label="連結至 第三節 ¶5">第三節 ¶5</a>以假設的節能設備為例，廠商可優先服務電費占成本比重高的小商家。若代表性使用資料顯示顧客的總用電確實下降，同時公司也能以可持續的價格銷售，才看得到兩類成果。</p>
+<p id="ch06-part-4-p6" class="numbered-paragraph"><a class="location paragraph-location" href="#ch06-part-4-p6" aria-label="連結至 第三節 ¶6">第三節 ¶6</a><strong>2. 重新定義價值鏈中的生產力</strong></p>
+<p id="ch06-part-4-p7" class="numbered-paragraph"><a class="location paragraph-location" href="#ch06-part-4-p7" aria-label="連結至 第三節 ¶7">第三節 ¶7</a>例如工廠改用可循環使用的清洗液，可能同時減少廢液與新溶劑採購量。以相同產品與可比的生產條件為基準，分別檢查每單位產品的廢液量與單位成本。成本須計入溶劑、設備維護與切換支出。兩項數據都下降時，可以說明每單位產品的廢液量與成本同步改善。若要進一步主張整體污染減少，還要查核同一期間的廢液總量、污染物組成與危害性。</p>
+<p id="ch06-part-4-p8" class="numbered-paragraph"><a class="location paragraph-location" href="#ch06-part-4-p8" aria-label="連結至 第三節 ¶8">第三節 ¶8</a><strong>3. 建立產業集群</strong></p>
+<p id="ch06-part-4-p9" class="numbered-paragraph"><a class="location paragraph-location" href="#ch06-part-4-p9" aria-label="連結至 第三節 ¶9">第三節 ¶9</a>例如企業與在地職訓中心合作培養設備維護人才。對社區，可追蹤學員完成訓練後的就業情況；對企業，可追蹤招募時間及設備停機時間。合作前要先議定評估期間，避免僅用開課人數推論成效。</p>
+<h3 id="csv-1">三、CSV的爭議</h3>
+<p id="ch06-part-4-p10" class="numbered-paragraph"><a class="location paragraph-location" href="#ch06-part-4-p10" aria-label="連結至 第三節 ¶10">第三節 ¶10</a><strong>1. 是否只是「換個名字的CSR」？</strong></p>
+<p id="ch06-part-4-p11" class="numbered-paragraph"><a class="location paragraph-location" href="#ch06-part-4-p11" aria-label="連結至 第三節 ¶11">第三節 ¶11</a>兩者可能描述同一項行動。工廠改善製程並減少居民暴露，已是在處理自身影響；若同一項改善也降低單位成本，便符合 CSV 的共同獲益邏輯。若成本持續上升，管理者仍須依第二節的方法判斷減害責任與營運方案。</p>
+<p id="ch06-part-4-p12" class="numbered-paragraph"><a class="location paragraph-location" href="#ch06-part-4-p12" aria-label="連結至 第三節 ¶12">第三節 ¶12</a><strong>2. 是否忽略了衝突？</strong></p>
+<p id="ch06-part-4-p13" class="numbered-paragraph"><a class="location paragraph-location" href="#ch06-part-4-p13" aria-label="連結至 第三節 ¶13">第三節 ¶13</a><strong>假設情境</strong>：一家製造商的製程符合現行排放標準，但獨立調查顯示營運會使附近居民持續暴露於可避免的健康風險。改善設備須投入 2,000 萬元，亦是維持現有產量下唯一能有效降低該風險的做法。依手邊估計，未來五年沒有可抵銷支出的節省，產品也無法加價。</p>
+<div id="ch06-table-5" class="table-location"><a class="location" href="#ch06-table-5" aria-label="連結至 表 5">表 5</a></div>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>可行選項</th>
+<th>企業承擔</th>
+<th>居民承擔</th>
+<th>判斷重點</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="mobile-field" aria-hidden="true">可行選項</span>投入改善</td>
+<td><span class="mobile-field" aria-hidden="true">企業承擔</span>設備支出與施工成本</td>
+<td><span class="mobile-field" aria-hidden="true">居民承擔</span>改善完成前仍有暴露風險</td>
+<td><span class="mobile-field" aria-hidden="true">判斷重點</span>要求施工期間先減害，完工後獨立驗證</td>
+</tr>
+<tr>
+<td><span class="mobile-field" aria-hidden="true">可行選項</span>減產或暫停受影響製程</td>
+<td><span class="mobile-field" aria-hidden="true">企業承擔</span>營收下降、員工與客戶受影響</td>
+<td><span class="mobile-field" aria-hidden="true">居民承擔</span>視減產幅度而定，殘餘風險須確認</td>
+<td><span class="mobile-field" aria-hidden="true">判斷重點</span>設定復產條件，同時評估對員工的影響</td>
+</tr>
+<tr>
+<td><span class="mobile-field" aria-hidden="true">可行選項</span>維持原做法</td>
+<td><span class="mobile-field" aria-hidden="true">企業承擔</span>短期支出較低</td>
+<td><span class="mobile-field" aria-hidden="true">居民承擔</span>持續承受已辨認的風險</td>
+<td><span class="mobile-field" aria-hidden="true">判斷重點</span>法定限值與實際傷害均須納入判斷</td>
+</tr>
+</tbody>
+</table></div>
+<p id="ch06-part-4-p14" class="numbered-paragraph"><a class="location paragraph-location" href="#ch06-part-4-p14" aria-label="連結至 第三節 ¶14">第三節 ¶14</a>💭 <strong class="focus-reflect">想一想</strong>：你會要求董事會先採取什麼措施？假設獨立評估確認限量生產與加裝設備都能使居民暴露降至事先訂定的可接受水準，且兩案都符合規範。限量生產可立即執行，但會減少工時與供貨。加裝設備須投入 2,000 萬元，施工期間須維持限量，完工並驗證後才可恢復產量。你會選哪個方案？請比較減害效果、對員工與客戶的影響及財務可行性，並指出哪一項估計改變時，你會重新考慮。</p>
+<p id="ch06-part-4-p15" class="numbered-paragraph"><a class="location paragraph-location" href="#ch06-part-4-p15" aria-label="連結至 第三節 ¶15">第三節 ¶15</a><strong>3. 是否只適用於大企業？</strong></p>
+<p id="ch06-part-4-p16" class="numbered-paragraph"><a class="location paragraph-location" href="#ch06-part-4-p16" aria-label="連結至 第三節 ¶16">第三節 ¶16</a>中小企業可以先以單一流程試行，或與同業分攤技術測試和人員訓練的成本。規模會影響可選擇的方案，成效仍須用能反映實際影響的資料檢驗。</p>
+<p id="ch06-part-4-p17" class="numbered-paragraph"><a class="location paragraph-location" href="#ch06-part-4-p17" aria-label="連結至 第三節 ¶17">第三節 ¶17</a>💭 <strong class="focus-reflect">想一想</strong>：若一項改善同時減少污染與成本，要用哪些資料才能證明兩類成果均有發生？</p>
+<hr />
+<h2 id="section-3"><a class="location" href="#section-3" aria-label="連結至 第四節">第四節</a> 第四節 漂綠如何判斷？如何避免？</h2>
+<p id="ch06-part-5-p1" class="numbered-paragraph"><a class="location paragraph-location" href="#ch06-part-5-p1" aria-label="連結至 第四節 ¶1">第四節 ¶1</a>第三節以清洗液回收說明如何檢查環境與營運成果。假設工廠只證實每單位產品的廢液量下降，對外就應把改善說明限定在這項指標。若要宣稱「整體污染減少」，還須檢視同一期間的廢液總量、污染物組成與危害性。第四節把這個判斷帶回福斯案，看看監事會如何查核環保宣稱的範圍是否符合證據。</p>
+<h3 id="section-4">一、漂綠的定義</h3>
+<p id="ch06-part-5-p2" class="numbered-paragraph"><a class="location paragraph-location" href="#ch06-part-5-p2" aria-label="連結至 第四節 ¶2">第四節 ¶2</a>漂綠（Greenwashing）是指企業透過誇大、虛假或遺漏關鍵資訊，使受眾對產品或企業的環境表現形成誤導性的印象。</p>
+<figure class="reading-map three"><figcaption>查核環保宣稱的順序</figcaption><ol><li><strong>讀懂宣稱</strong><small>受眾會形成什麼印象？</small></li><li><strong>比對證據</strong><small>範圍、基準和使用條件是否一致？</small></li><li><strong>處理落差</strong><small>補查、限縮、更正或暫停宣稱。</small></li></ol></figure>
+<h3 id="section-5">二、漂綠的形式</h3>
+<p id="ch06-part-5-p3" class="numbered-paragraph"><a class="location paragraph-location" href="#ch06-part-5-p3" aria-label="連結至 第四節 ¶3">第四節 ¶3</a>同一項廣告可能同時出現數種問題。例如一款包材在特定設備中可以回收，公司卻以「全面可回收」宣傳，並省略主要銷售地區缺乏這類設備。省略回收條件屬於選擇性揭露，技術測試又不足以支持「全面可回收」，因此也可能涉及證據不足。分析時，先指出受眾可能形成的印象，再交代缺了什麼證據，以及公司應暫停、限縮或更正哪些宣稱。</p>
+<p id="ch06-part-5-p4" class="numbered-paragraph"><a class="location paragraph-location" href="#ch06-part-5-p4" aria-label="連結至 第四節 ¶4">第四節 ¶4</a><strong>1. 選擇性揭露</strong>：只揭露好的資訊，隱瞞壞的資訊</p>
+<p id="ch06-part-5-p5" class="numbered-paragraph"><a class="location paragraph-location" href="#ch06-part-5-p5" aria-label="連結至 第四節 ¶5">第四節 ¶5</a><strong>2. 模糊用語</strong>：使用含糊的環保用語而無具體數據（例如，「環保」「綠色」「天然」）</p>
+<p id="ch06-part-5-p6" class="numbered-paragraph"><a class="location paragraph-location" href="#ch06-part-5-p6" aria-label="連結至 第四節 ¶6">第四節 ¶6</a><strong>3. 虛假宣稱</strong>：做出與可得證據不符的環保宣稱</p>
+<p id="ch06-part-5-p7" class="numbered-paragraph"><a class="location paragraph-location" href="#ch06-part-5-p7" aria-label="連結至 第四節 ¶7">第四節 ¶7</a><strong>4. 轉移焦點</strong>：強調次要的環保行動，忽視主要的環境影響</p>
+<p id="ch06-part-5-p8" class="numbered-paragraph"><a class="location paragraph-location" href="#ch06-part-5-p8" aria-label="連結至 第四節 ¶8">第四節 ¶8</a><strong>5. 缺乏證據</strong>：缺乏足以支持宣稱的資料或方法</p>
+<h3 id="section-6">三、漂綠的判斷標準</h3>
+<p id="ch06-part-5-p9" class="numbered-paragraph"><a class="location paragraph-location" href="#ch06-part-5-p9" aria-label="連結至 第四節 ¶9">第四節 ¶9</a>先把宣稱改寫成可查證的命題，再找與該命題直接對應的資料。若廣告宣稱車輛在日常行駛時低排放，董事會應檢視常見道路條件、測試車型與實測結果。即使已有第三方報告，也要確認報告所涵蓋的車型、使用情境與宣稱一致。</p>
+<div id="ch06-table-6" class="table-location"><a class="location" href="#ch06-table-6" aria-label="連結至 表 6">表 6</a></div>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>檢查重點</th>
+<th>應要求的證據</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="mobile-field" aria-hidden="true">檢查重點</span>宣稱的範圍與基準</td>
+<td><span class="mobile-field" aria-hidden="true">應要求的證據</span>適用產品或活動、期間、比較基準與計算方法</td>
+</tr>
+<tr>
+<td><span class="mobile-field" aria-hidden="true">檢查重點</span>測試是否貼近實際使用</td>
+<td><span class="mobile-field" aria-hidden="true">應要求的證據</span>測試條件、樣本與原始結果，必要時要求獨立複測</td>
+</tr>
+<tr>
+<td><span class="mobile-field" aria-hidden="true">檢查重點</span>有無省略重大不利資訊</td>
+<td><span class="mobile-field" aria-hidden="true">應要求的證據</span>例外情況、失敗測試、限制及既有改善進度</td>
+</tr>
+<tr>
+<td><span class="mobile-field" aria-hidden="true">檢查重點</span>驗證是否涵蓋該主張</td>
+<td><span class="mobile-field" aria-hidden="true">應要求的證據</span>驗證的範圍、方法與結論，以及與宣稱的對應</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="volkswagen">四、案例分析：Volkswagen排放造假</h3>
+<p id="ch06-part-5-p10" class="numbered-paragraph"><a class="location paragraph-location" href="#ch06-part-5-p10" aria-label="連結至 第四節 ¶10">第四節 ¶10</a>福斯案例可分三步讀。先用 FTC 的資料辨認公司向消費者傳達了什麼，再用 EPA 的違規通知檢查實驗室與道路測試的落差，最後追問哪些反證應該觸發暫停宣稱或複測。下表用同一個案例示範如何區分對外宣稱、可核實的資料與治理判斷。</p>
+<div id="ch06-table-7" class="table-location"><a class="location" href="#ch06-table-7" aria-label="連結至 表 7">表 7</a></div>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>觀察面向</th>
+<th>可核實的資料</th>
+<th>判斷</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="mobile-field" aria-hidden="true">觀察面向</span>廣告宣稱</td>
+<td><span class="mobile-field" aria-hidden="true">可核實的資料</span>FTC 指控「清潔柴油」廣告將涉案車款宣傳為低排放、符合排放規範（FTC, 2016）</td>
+<td><span class="mobile-field" aria-hidden="true">判斷</span>環保印象足以影響購買判斷</td>
+</tr>
+<tr>
+<td><span class="mobile-field" aria-hidden="true">觀察面向</span>測試條件</td>
+<td><span class="mobile-field" aria-hidden="true">可核實的資料</span>EPA 說明軟體在實驗室與正常行駛下採用不同設定（EPA, 2015）</td>
+<td><span class="mobile-field" aria-hidden="true">判斷</span>實驗室結果不足以支持正常道路使用的環保宣稱</td>
+</tr>
+<tr>
+<td><span class="mobile-field" aria-hidden="true">觀察面向</span>外部證據</td>
+<td><span class="mobile-field" aria-hidden="true">可核實的資料</span>EPA 通知記錄外部道路測試發現異常，監管機關進一步調查（EPA, 2015）</td>
+<td><span class="mobile-field" aria-hidden="true">判斷</span>應對照實際使用情境並正面處理反證</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="section-7">五、如何避免漂綠</h3>
+<p id="ch06-part-5-p11" class="numbered-paragraph"><a class="location paragraph-location" href="#ch06-part-5-p11" aria-label="連結至 第四節 ¶11">第四節 ¶11</a>發布前，由產品團隊提出測試原始資料、適用條件與限制，法遵團隊逐項檢查廣告用語是否超出證據。遇到道路與實驗室結果明顯不符等重大異常時，應暫停相關宣稱、保存原始資料並向董事會提報。董事會要指定獨立查核的負責人、期限及重啟門檻。若宣稱已發布，還須更正、通知受影響者並追蹤補救。第九章再處理這類資料如何進入永續報告及其治理流程。</p>
+<p id="ch06-part-5-p12" class="numbered-paragraph"><a class="location paragraph-location" href="#ch06-part-5-p12" aria-label="連結至 第四節 ¶12">第四節 ¶12</a>💭 <strong class="focus-reflect">想一想</strong>：若一份驗證報告只涵蓋實驗室測試，你會批准哪些文字對外發布？還需要什麼證據？</p>
+<hr />
+<h2 id="section-8"><a class="location" href="#section-8" aria-label="連結至 小結">小結</a> 本章小結</h2>
+<p id="ch06-part-6-p1" class="numbered-paragraph"><a class="location paragraph-location" href="#ch06-part-6-p1" aria-label="連結至 小結 ¶1">小結 ¶1</a>本章把「企業應對誰負責」往前推進到一個可由董事會作成決議的問題。企業知道某項決策可能傷害他人時，應先採取什麼保護措施、可接受多大的改善代價，又要用什麼證據向受影響者交代？學生應能據此從傷害與責任出發，排除違法、誤導或無法控制重大傷害的方案，再比較其餘選項的成本、減害效果與可行性，最後設定驗證及補救條件。章尾的福斯模擬正是用來檢驗這套判斷能不能寫成一份可執行的決議。</p>
+<p id="ch06-part-6-p2" class="numbered-paragraph"><a class="location paragraph-location" href="#ch06-part-6-p2" aria-label="連結至 小結 ¶2">小結 ¶2</a>第五章透過 Rana Plaza 追問企業應聽見誰的警訊，以及如何讓警訊進入決策。第六章接續處理警訊已出現之後，企業應做哪些選擇並承擔什麼代價。第七章會把這套責任判斷放進環境治理，進一步討論如何辨認氣候風險、訂定管理措施及追蹤成效。</p>
+<p id="ch06-part-6-p3" class="numbered-paragraph"><a class="location paragraph-location" href="#ch06-part-6-p3" aria-label="連結至 小結 ¶3">小結 ¶3</a><strong>關鍵術語：</strong></p>
+<div id="ch06-table-8" class="table-location"><a class="location" href="#ch06-table-8" aria-label="連結至 表 8">表 8</a></div>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>術語</th>
+<th>英文</th>
+<th>定義</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="mobile-field" aria-hidden="true">術語</span>企業社會責任</td>
+<td><span class="mobile-field" aria-hidden="true">英文</span>Corporate Social Responsibility (CSR)</td>
+<td><span class="mobile-field" aria-hidden="true">定義</span>企業對自身活動造成的社會影響負責</td>
+</tr>
+<tr>
+<td><span class="mobile-field" aria-hidden="true">術語</span>CSR 金字塔</td>
+<td><span class="mobile-field" aria-hidden="true">英文</span>CSR Pyramid</td>
+<td><span class="mobile-field" aria-hidden="true">定義</span>Carroll 將企業社會責任區分為經濟、法律、倫理與慈善責任的模型</td>
+</tr>
+<tr>
+<td><span class="mobile-field" aria-hidden="true">術語</span>共享價值</td>
+<td><span class="mobile-field" aria-hidden="true">英文</span>Creating Shared Value (CSV)</td>
+<td><span class="mobile-field" aria-hidden="true">定義</span>同時創造經濟價值與社會價值的策略</td>
+</tr>
+<tr>
+<td><span class="mobile-field" aria-hidden="true">術語</span>漂綠</td>
+<td><span class="mobile-field" aria-hidden="true">英文</span>Greenwashing</td>
+<td><span class="mobile-field" aria-hidden="true">定義</span>以誇大、虛假或遺漏關鍵資訊形成誤導性的環境印象</td>
+</tr>
+<tr>
+<td><span class="mobile-field" aria-hidden="true">術語</span>外部性</td>
+<td><span class="mobile-field" aria-hidden="true">英文</span>Externality</td>
+<td><span class="mobile-field" aria-hidden="true">定義</span>公司活動對第三方造成的影響，但未反映在市場價格中</td>
+</tr>
+<tr>
+<td><span class="mobile-field" aria-hidden="true">術語</span>社會契約</td>
+<td><span class="mobile-field" aria-hidden="true">英文</span>Social Contract</td>
+<td><span class="mobile-field" aria-hidden="true">定義</span>公司經營需要社會的支持和認可</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="section-9"><a class="location" href="#section-9" aria-label="連結至 文獻">文獻</a> 參考文獻</h2>
+<p id="ch06-part-7-p1" class="numbered-paragraph"><a class="location paragraph-location" href="#ch06-part-7-p1" aria-label="連結至 文獻 ¶1">文獻 ¶1</a>本章內容主要依據以下學術文獻與實務報告：</p>
+<p id="ch06-part-7-p2" class="numbered-paragraph"><a class="location paragraph-location" href="#ch06-part-7-p2" aria-label="連結至 文獻 ¶2">文獻 ¶2</a><strong>Carroll, A. B. (1991).</strong> The pyramid of corporate social responsibility: Toward the moral management of organizational stakeholders. <em>Business Horizons, 34</em>(4), 39–48. <a href="https://doi.org/10.1016/0007-6813(91)90005-G">https://doi.org/10.1016/0007-6813(91)90005-G</a></p>
+<p id="ch06-part-7-p3" class="numbered-paragraph"><a class="location paragraph-location" href="#ch06-part-7-p3" aria-label="連結至 文獻 ¶3">文獻 ¶3</a><strong>Carroll, A. B. (2016).</strong> Carroll’s pyramid of CSR: Taking another look. <em>International Journal of Corporate Social Responsibility, 1</em>, Article 3. <a href="https://doi.org/10.1186/s40991-016-0004-6">https://doi.org/10.1186/s40991-016-0004-6</a></p>
+<p id="ch06-part-7-p4" class="numbered-paragraph"><a class="location paragraph-location" href="#ch06-part-7-p4" aria-label="連結至 文獻 ¶4">文獻 ¶4</a><strong>European Commission. (2011).</strong> <em>A renewed EU strategy 2011–14 for corporate social responsibility</em> (COM/2011/0681 final). <a href="https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A52011DC0681">https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A52011DC0681</a></p>
+<p id="ch06-part-7-p5" class="numbered-paragraph"><a class="location paragraph-location" href="#ch06-part-7-p5" aria-label="連結至 文獻 ¶5">文獻 ¶5</a><strong>Federal Trade Commission. (2016, March 29).</strong> <em>FTC charges Volkswagen deceived consumers with its “Clean Diesel” campaign.</em> <a href="https://www.ftc.gov/news-events/news/press-releases/2016/03/ftc-charges-volkswagen-deceived-consumers-its-clean-diesel-campaign">https://www.ftc.gov/news-events/news/press-releases/2016/03/ftc-charges-volkswagen-deceived-consumers-its-clean-diesel-campaign</a></p>
+<p id="ch06-part-7-p6" class="numbered-paragraph"><a class="location paragraph-location" href="#ch06-part-7-p6" aria-label="連結至 文獻 ¶6">文獻 ¶6</a><strong>Freeman, R. E. (1984).</strong> <em>Strategic management: A stakeholder approach.</em> Pitman.</p>
+<p id="ch06-part-7-p7" class="numbered-paragraph"><a class="location paragraph-location" href="#ch06-part-7-p7" aria-label="連結至 文獻 ¶7">文獻 ¶7</a><strong>Friede, G., Busch, T., &amp; Bassen, A. (2015).</strong> ESG and financial performance: Aggregated evidence from more than 2000 empirical studies. <em>Journal of Sustainable Finance &amp; Investment, 5</em>(4), 210–233. <a href="https://doi.org/10.1080/20430795.2015.1118917">https://doi.org/10.1080/20430795.2015.1118917</a></p>
+<p id="ch06-part-7-p8" class="numbered-paragraph"><a class="location paragraph-location" href="#ch06-part-7-p8" aria-label="連結至 文獻 ¶8">文獻 ¶8</a><strong>Friedman, M. (1970, September 13).</strong> The social responsibility of business is to increase its profits. <em>The New York Times Magazine.</em> <a href="https://miltonfriedman.org/topics/business-and-profit">https://miltonfriedman.org/topics/business-and-profit</a></p>
+<p id="ch06-part-7-p9" class="numbered-paragraph"><a class="location paragraph-location" href="#ch06-part-7-p9" aria-label="連結至 文獻 ¶9">文獻 ¶9</a><strong>Porter, M. E., &amp; Kramer, M. R. (2011).</strong> Creating shared value. <em>Harvard Business Review</em>（網路版）. <a href="https://hbr.org/2011/01/the-big-idea-creating-shared-value">https://hbr.org/2011/01/the-big-idea-creating-shared-value</a></p>
+<p id="ch06-part-7-p10" class="numbered-paragraph"><a class="location paragraph-location" href="#ch06-part-7-p10" aria-label="連結至 文獻 ¶10">文獻 ¶10</a><strong>U.S. Department of Justice. (2017a, January 11).</strong> <em>Volkswagen AG agrees to plead guilty and pay $4.3 billion in criminal and civil penalties.</em> <a href="https://www.justice.gov/archives/opa/pr/volkswagen-ag-agrees-plead-guilty-and-pay-43-billion-criminal-and-civil-penalties-six">https://www.justice.gov/archives/opa/pr/volkswagen-ag-agrees-plead-guilty-and-pay-43-billion-criminal-and-civil-penalties-six</a></p>
+<p id="ch06-part-7-p11" class="numbered-paragraph"><a class="location paragraph-location" href="#ch06-part-7-p11" aria-label="連結至 文獻 ¶11">文獻 ¶11</a><strong>U.S. Department of Justice. (2017b, April 21).</strong> <em>Volkswagen AG sentenced in connection with conspiracy to cheat U.S. emissions tests.</em> <a href="https://www.justice.gov/archives/opa/pr/volkswagen-ag-sentenced-connection-conspiracy-cheat-us-emissions-tests">https://www.justice.gov/archives/opa/pr/volkswagen-ag-sentenced-connection-conspiracy-cheat-us-emissions-tests</a></p>
+<p id="ch06-part-7-p12" class="numbered-paragraph"><a class="location paragraph-location" href="#ch06-part-7-p12" aria-label="連結至 文獻 ¶12">文獻 ¶12</a><strong>U.S. Environmental Protection Agency. (2015, September 18).</strong> <em>Notice of violation to Volkswagen.</em> <a href="https://www.epa.gov/sites/default/files/2015-10/documents/vw-nov-caa-09-18-15.pdf">https://www.epa.gov/sites/default/files/2015-10/documents/vw-nov-caa-09-18-15.pdf</a></p>
+<p id="ch06-part-7-p13" class="numbered-paragraph"><a class="location paragraph-location" href="#ch06-part-7-p13" aria-label="連結至 文獻 ¶13">文獻 ¶13</a><strong>United Nations. (2011).</strong> <em>Guiding principles on business and human rights.</em> <a href="https://www.ohchr.org/sites/default/files/documents/publications/guidingprinciplesbusinesshr_en.pdf">https://www.ohchr.org/sites/default/files/documents/publications/guidingprinciplesbusinesshr_en.pdf</a></p>
+<p id="ch06-part-7-p14" class="numbered-paragraph"><a class="location paragraph-location" href="#ch06-part-7-p14" aria-label="連結至 文獻 ¶14">文獻 ¶14</a><strong>United Nations. (2015).</strong> <em>Transforming our world: The 2030 Agenda for Sustainable Development.</em> United Nations. <a href="https://sdgs.un.org/2030agenda">https://sdgs.un.org/2030agenda</a></p>
+<p id="ch06-part-7-p15" class="numbered-paragraph"><a class="location paragraph-location" href="#ch06-part-7-p15" aria-label="連結至 文獻 ¶15">文獻 ¶15</a><strong>Volkswagen Group. (2015).</strong> <em>Annual report 2015</em> (Group management report, The emissions issue). <a href="https://www.volkswagen-group.com/en/publications/corporate/annual-report-2015-2333/download?disposition=attachment#page=82">https://www.volkswagen-group.com/en/publications/corporate/annual-report-2015-2333/download?disposition=attachment#page=82</a></p>
+<hr />
+<h2 id="section-10"><a class="location" href="#section-10" aria-label="連結至 習題">習題</a> 習題</h2>
+<h3 id="section-11">選擇題</h3>
+<ol>
+<li><p>以下哪一項最符合 Carroll 對四類責任的解讀？</p>
+<ul>
+<li>(A) 只要能獲利，就可延後考慮其他責任。</li>
+<li>(B) 組織決策應同時檢視經濟、法律、倫理與慈善責任。</li>
+<li>(C) 捐款可以抵銷未補救的產品危害。</li>
+<li>(D) 符合法律就已履行所有倫理責任。</li>
+</ul>
+</li>
+<li><p>公司設備符合法定限值，可靠證據卻顯示周邊居民承受嚴重健康風險。董事會應優先要求什麼？</p>
+<ul>
+<li>(A) 等法規修正後再討論。</li>
+<li>(B) 先編列公益捐款以回應居民。</li>
+<li>(C) 先控制暴露並評估可行的減害與補救措施。</li>
+<li>(D) 等改善能增加營收再啟動。</li>
+</ul>
+</li>
+<li><p>廣告稱某車款在日常行駛時低排放。哪項證據最能直接檢驗該宣稱？</p>
+<ul>
+<li>(A) 企業年度公益支出。</li>
+<li>(B) 足以涵蓋宣稱車款與代表性道路條件的獨立測試。</li>
+<li>(C) 其他車款的實驗室測試。</li>
+<li>(D) 該品牌的消費者滿意度。</li>
+</ul>
+</li>
+<li><p>以下哪個案例最符合 CSV 的共同獲益條件？</p>
+<ul>
+<li>(A) 公司接受罰款，但保留原流程。</li>
+<li>(B) 公司捐款，但未追蹤對受益者的影響。</li>
+<li>(C) 公司對既有傷害提供補救，預期沒有商業回報。</li>
+<li>(D) 公司改善製程並同時驗證污染減量與單位成本下降。</li>
+</ul>
+</li>
+<li><p>看到 ESG 與財務績效多呈非負向關聯的綜合研究，可以合理推論什麼？</p>
+<ul>
+<li>(A) 每項 CSR 措施都會提高獲利。</li>
+<li>(B) 提高獲利是履責的必要前提。</li>
+<li>(C) 整體關聯值得參考，個別措施的因果效果仍須另行驗證。</li>
+<li>(D) 企業可用財務績效判定產品是否誤導消費者。</li>
+</ul>
+</li>
+</ol>
+<h3 id="section-12">問答題</h3>
+<ol>
+<li>依歐洲執委會的 CSR 定義，說明為什麼處理營運造成的影響是董事會議題。</li>
+<li>同一項產品合法但預期會造成可避免的社會傷害。試說明 Friedman 與 Freeman 的觀點各會要求哪些理由與證據。</li>
+<li>選擇第三節的一種 CSV 路徑，提出一項可觀察的社會成果和一項營運成果，並交代比較基準。</li>
+<li>以第三節的設備改善情境為例，辨認受影響者、責任底線及兩個可行方案，說明誰承擔成本。</li>
+<li>挑選一項「環保」產品宣稱，說明應如何檢查範圍、基準及驗證資料，再判斷是否足以對外發布。</li>
+</ol>
+<h3 id="section-13">情境題</h3>
+<p id="ch06-part-8-p1" class="numbered-paragraph"><a class="location paragraph-location" href="#ch06-part-8-p1" aria-label="連結至 習題 ¶1">習題 ¶1</a><strong>情境</strong>：你是一家臺灣食品公司的獨立董事。公司宣稱新產品包裝「可回收」，但調查顯示，這種包裝在主要銷售地區通常無法進入回收流程。修改包材會提高成本，且短期內無法漲價。</p>
+<ol>
+<li>請區分已知事實與待查證資訊，並說明董事會當下是否應暫停宣稱。</li>
+<li>比較更正說明、改用包材與限縮使用範圍三種做法。各方案會把成本或風險分配給誰？</li>
+<li>設定負責人、處理期限與驗證條件，說明如何追蹤更正及改善。</li>
+</ol>
+<h3 id="volkswagen-1">案例題：Volkswagen 排放造假</h3>
+<p id="ch06-part-8-p2" class="numbered-paragraph"><a class="location paragraph-location" href="#ch06-part-8-p2" aria-label="連結至 習題 ¶2">習題 ¶2</a>根據章首事實與第四節證據表，回答下列問題。</p>
+<ol>
+<li>分別指出 EPA、FTC 與福斯集團資料能支持的主張。全球涉及車輛數能否用來推論所有車輛都排放至上限倍數？</li>
+<li>用 Carroll 的四類責任評估這項產品決策，說明慈善投入與補救責任應如何分開處理。</li>
+<li>比較刑事罰金、民事和解與董事會日常監督的功能。還需要哪些執行資料，才能評估日後的改善？</li>
+</ol>
+<hr />
+<h2 id="volkswagen-2"><a class="location" href="#volkswagen-2" aria-label="連結至 章尾">章尾</a> 章尾個案：Volkswagen 排放造假——董事會如何決策？</h2>
+<blockquote>
+<p id="ch06-part-9-p1" class="numbered-paragraph"><a class="location paragraph-location" href="#ch06-part-9-p1" aria-label="連結至 章尾 ¶1">章尾 ¶1</a><strong>核心問題：當道路排放異常已浮現，公司願意為避免傷害承擔多少代價？</strong></p>
+</blockquote>
+<h3 id="section-14">個案摘要</h3>
+<p id="ch06-part-9-p2" class="numbered-paragraph"><a class="location paragraph-location" href="#ch06-part-9-p2" aria-label="連結至 章尾 ¶2">章尾 ¶2</a>回到章首。以下是依已知事實設計的課堂模擬。假設你是福斯監事會成員，上市前收到獨立道路測試報告，指出部分柴油車在正常駕駛時的 NOₓ 排放高於適用標準。德國股份公司的管理董事會負責經營與執行，監事會負責監督，並就依法定或公司規則保留同意權的事項行使同意權（《德國股份公司法》第 76、111 條）。本題假設管理董事會提出下列方案，且涉案車型的上市與重大追加投資列為須經監事會同意的事項。監事會可要求補件、設定重審條件並決定是否同意這些事項，後續由管理董事會執行。這是教學設定。</p>
+<div id="ch06-table-9" class="table-location"><a class="location" href="#ch06-table-9" aria-label="連結至 表 9">表 9</a></div>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>選項</th>
+<th>企業承擔</th>
+<th>對其他人的影響</th>
+<th>監事會應設定的條件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="mobile-field" aria-hidden="true">選項</span>按期上市，日後再查</td>
+<td><span class="mobile-field" aria-hidden="true">企業承擔</span>暫時保住交車時程</td>
+<td><span class="mobile-field" aria-hidden="true">對其他人的影響</span>消費者可能受誤導，公眾承受額外排放</td>
+<td><span class="mobile-field" aria-hidden="true">監事會應設定的條件</span>依現有證據不可批准</td>
+</tr>
+<tr>
+<td><span class="mobile-field" aria-hidden="true">選項</span>暫緩上市、改設計後複測</td>
+<td><span class="mobile-field" aria-hidden="true">企業承擔</span>延誤及重測成本</td>
+<td><span class="mobile-field" aria-hidden="true">對其他人的影響</span>延後交付；有機會從源頭減少額外排放</td>
+<td><span class="mobile-field" aria-hidden="true">監事會應設定的條件</span>以獨立道路測試及合規證據作為上市門檻</td>
+</tr>
+<tr>
+<td><span class="mobile-field" aria-hidden="true">選項</span>取消涉案車型在該市場上市</td>
+<td><span class="mobile-field" aria-hidden="true">企業承擔</span>額外的取消與契約處理支出，並放棄未來上市機會</td>
+<td><span class="mobile-field" aria-hidden="true">對其他人的影響</span>須處理對經銷商與已下訂顧客的影響</td>
+<td><span class="mobile-field" aria-hidden="true">監事會應設定的條件</span>要求管理董事會提出通知、退款及追查其他車型的安排</td>
+</tr>
+</tbody>
+</table></div>
+<p id="ch06-part-9-p3" class="numbered-paragraph"><a class="location paragraph-location" href="#ch06-part-9-p3" aria-label="連結至 章尾 ¶3">章尾 ¶3</a><strong class="focus-evidence">比較用的假設資料</strong>。以下金額均為新臺幣，時程與金額均為教學設定。兩案都須立即暫停涉案車型交付及相關環保宣稱，通知顧客、受理退款並追查其他可能使用相同技術的車型。比較期間為決議日起 12 個月，下列金額只計入各案特有的新增直接支出。共同措施支出、過去已投入且無法收回的成本，以及尚無可靠估計的未來銷售收益，均排除於這兩筆金額。</p>
+<ul>
+<li><strong>暫緩上市、改設計</strong>：預計延後 6 個月，額外支出 3,000 萬元，用於重新設計與獨立複測。只有證據確認符合法定要求，且代表性道路測試支持預定宣稱時，才可重新審議上市及宣稱。期間保留經銷商的合作機會，顧客仍須等待或選擇退款。若複測未達門檻，車型不得上市，已支出的改設計費用可能無法回收。</li>
+<li><strong>取消在該市場上市</strong>：預估新增 1,800 萬元的取消及經銷商契約結清支出，可立即確定涉案車型將退出該市場，公司也會放棄改善後在該市場上市的機會。兩案所列直接支出相差 1,200 萬元。判斷時也須考慮方案對顧客與經銷商的影響，以及改設計後未能達到重審門檻的風險。</li>
+</ul>
+<h3 id="section-15">討論問題</h3>
+<ol>
+<li>上市前，哪一項已知證據足以支持監事會暫緩同意上市？請分別從法律責任、倫理責任及 Friedman 的競爭條件說明理由。再指出一項仍需查證的不確定性，並說明管理董事會應提交什麼資料，才可提請重審。</li>
+<li>比較「暫緩上市、改設計」與「取消上市」。1,200 萬元是兩案新增直接支出的差額，改設計後仍須通過複測並重新審議。請選一案，說明你會在什麼條件下接受或拒絕較高的支出，以及顧客與經銷商會承受哪些影響。最後提出一項可查核的條件，例如追加支出上限、可接受的最長延後期間或複測門檻，並說明條件改變時，你會如何調整決定。</li>
+<li>請起草一份簡短監事會決議，交代哪些事項同意或暫緩，要求管理董事會提出哪些立即措施、補救安排與查驗資料，以及由誰執行、何時回報、何時重審。</li>
+<li>排放異常確認後，哪些指標可以證明企業真的改善了排放、廣告和異常通報？分別指出資料來源與查核人。</li>
+</ol>
+<h3 id="section-16">主要參考文獻</h3>
+<p id="ch06-part-9-p4" class="numbered-paragraph"><a class="location paragraph-location" href="#ch06-part-9-p4" aria-label="連結至 章尾 ¶4">章尾 ¶4</a>本案史實依據為本章參考文獻所列 EPA（2015）、FTC（2016）、DOJ（2017a、2017b）及 Volkswagen Group（2015）。德國公司治理的權限分工參照《德國股份公司法》第 76、111 條。https://www.gesetze-im-internet.de/englisch_aktg/englisch_aktg.html</p>
+<blockquote>
+<p id="ch06-part-9-p5" class="numbered-paragraph"><a class="location paragraph-location" href="#ch06-part-9-p5" aria-label="連結至 章尾 ¶5">章尾 ¶5</a><strong>本章承後</strong>：本章以企業對影響的責任為核心。第七章接續討論如何辨識及治理氣候風險，並將環境責任落實到管理決策。</p>
+</blockquote>
+
+
+</main>
+<div class="font-controls" role="group" aria-label="教材閱讀工具" hidden>
+  <button type="button" id="font-smaller" aria-label="縮小字級">A−</button>
+  <output id="font-level" aria-live="polite" aria-label="目前字級比例">100%</output>
+  <button type="button" id="font-larger" aria-label="放大字級">A＋</button>
+  <label class="location-option"><input id="show-locations" type="checkbox"> 位置標記</label>
+</div>
+<script>
+(() => {
+  const controls = document.querySelector('.font-controls');
+  const smaller = document.getElementById('font-smaller');
+  const larger = document.getElementById('font-larger');
+  const level = document.getElementById('font-level');
+  const key = 'ch06-zh-font-percent';
+  const minimum = 80;
+  const maximum = 160;
+  const step = 10;
+  let percent = 100;
+
+  try {
+    const saved = Number(localStorage.getItem(key));
+    if (saved >= minimum && saved <= maximum && saved % step === 0) percent = saved;
+  } catch {
+    // Some file viewers do not allow local storage.
+  }
+
+  function applySize() {
+    document.documentElement.style.fontSize = percent + '%';
+    level.textContent = percent + '%';
+    smaller.disabled = percent <= minimum;
+    larger.disabled = percent >= maximum;
+  }
+
+  function adjust(change) {
+    percent = Math.min(maximum, Math.max(minimum, percent + change));
+    applySize();
+    try { localStorage.setItem(key, String(percent)); } catch {}
+  }
+
+  smaller.addEventListener('click', () => adjust(-step));
+  larger.addEventListener('click', () => adjust(step));
+  applySize();
+  controls.hidden = false;
+})();
+</script>
+</body>
+</html>
