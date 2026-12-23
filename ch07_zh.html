@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第7章 我們對環境負什麼責任？——氣候風險與環境治理</title>
+<style>
+:root{--ink:#202e32;--teal:#12635e;--blue:#234d77;--plum:#6c355b;--line:#cad8d6;--paper:#fff}
+*{box-sizing:border-box}body{margin:0;background:#eef5f3;color:var(--ink);font:1.0625rem/1.8 "Noto Sans TC","Microsoft JhengHei",sans-serif}
+main{max-width:960px;margin:2rem auto;padding:clamp(1rem,4vw,3.25rem);background:var(--paper);border-top:.35rem solid var(--teal)}
+h1,h2,h3{line-height:1.42;scroll-margin-top:1rem}h1{font-size:clamp(1.6rem,4vw,2.2rem);color:#153c45}h2{font-size:1.5rem;color:var(--teal);border-bottom:2px solid var(--line);padding-bottom:.35rem;margin-top:2.2rem}h3{color:var(--blue);margin-top:1.65rem}p{margin:.8rem 0}
+a{color:var(--blue);text-underline-offset:.18em;overflow-wrap:anywhere}strong{color:var(--teal)}blockquote{margin:1.15rem 0;padding:.15rem 1rem;border-left:.28rem solid var(--teal);background:#edf7f5}blockquote.think{border-color:var(--plum);background:#faf0f6}blockquote.think strong{color:var(--plum)}
+#opening,#closing{color:var(--plum)}#toc+ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.35rem 1rem;padding:1rem 1rem 1rem 2rem;background:#edf4fa}
+table{border-collapse:collapse;width:100%;margin:1.1rem 0;font-size:.95em}th,td{border:1px solid var(--line);padding:.55rem .65rem;text-align:left;vertical-align:top;overflow-wrap:anywhere}th{background:#edf4fa;color:var(--blue)}tr:nth-child(even) td{background:#f8fbfa}hr{border:0;border-top:1px solid var(--line);margin:1.65rem 0}
+.boundary-figure{margin:1.3rem 0;padding:1rem 1.15rem;border:1px solid var(--line);border-radius:.65rem;background:#f4faf8}.boundary-figure figcaption{color:var(--teal);font-weight:700;font-size:1.15em}.life-stages,.scope-cards{display:grid;gap:.6rem;padding:0;list-style:none}.life-stages{grid-template-columns:repeat(4,minmax(0,1fr))}.scope-cards{grid-template-columns:repeat(3,minmax(0,1fr))}.life-stages li,.scope-cards li{padding:.55rem .7rem;background:#e1f1ed;border-radius:.35rem}.life-stages{counter-reset:stage}.life-stages li::before{counter-increment:stage;content:counter(stage) ". ";font-weight:700;color:var(--teal)}.scope-cards li{background:#e9f1fa}.scope-cards li:nth-child(3){background:#f6eaf2}.scope-cards strong{display:block;color:var(--blue)}
+@media(max-width:600px){main{margin:0}#toc+ul,.scope-cards{grid-template-columns:1fr}.life-stages{grid-template-columns:repeat(2,minmax(0,1fr))}th,td{padding:.35rem}}
+@media print{body,main{margin:0;background:#fff}main{padding:0;max-width:none}h2,h3{break-after:avoid}figure,blockquote{break-inside:avoid}}
+
+table caption{caption-side:top;text-align:left;font-weight:700;color:var(--blue);padding:0 0 .4rem}.boundary-figure figcaption{margin-top:.85rem}
+
+:root{--ink:#24324b;--teal:#08645c;--blue:#245391;--violet:#663b87;--amber:#80500d;--berry:#923654}
+body{background:linear-gradient(145deg,#e9f7f4,#f2f0fc 53%,#fff4e5);overflow-wrap:anywhere}
+main{border-color:#8fcbbc;border-radius:.8rem}
+h1{background:linear-gradient(110deg,#ddf4ee,#ece8fa 72%,#fff2dc);padding:.6em .7em;border-radius:.5rem;color:#21345a}
+h2{border-inline-start:.25em solid currentColor;padding-inline-start:.55em}
+#risk{color:var(--blue)}#emissions{color:var(--violet)}#disclosure{color:var(--teal)}#taiwan{color:var(--amber)}#opening,#closing{color:var(--berry)}
+#toc+ul{border:1px solid #c8deec;border-radius:.5rem;background:#eef7fc}
+.focus-question{color:var(--berry)}.focus-concept{color:var(--teal)}.focus-evidence{color:var(--blue)}
+blockquote:has(.focus-question){background:#fcf0f4;border-color:var(--berry)}
+blockquote.think{background:#fff5e5;border-color:var(--amber)}blockquote.think strong{color:var(--amber)}
+.life-stages li:nth-child(2){background:#eaf1fb}.life-stages li:nth-child(3){background:#f1eafb}.life-stages li:nth-child(4){background:#fff1da}
+.location{display:none;font-size:.8rem;font-weight:650;line-height:1.4;color:#075c57;background:#e7f5f2;padding:.15em .45em;border-radius:.25rem;margin-inline-end:.45em;vertical-align:middle;white-space:nowrap}
+body.show-locations .location{display:inline-block}
+:target{outline:2px solid #168477;outline-offset:.18rem;scroll-margin-top:1rem}
+figcaption[id],caption[id],p[id]{scroll-margin-top:1rem}
+@media(max-width:600px){main{border-radius:0}.show-locations p .location{display:table;margin-bottom:.3rem}}
+@media print{body,main,h1{background:#fff}.location{display:none!important}}
+
+.font-controls { position: fixed; z-index: 5; right: max(.65rem, env(safe-area-inset-right)); bottom: max(.65rem, env(safe-area-inset-bottom)); display: grid; grid-template-columns: auto auto auto; align-items: center; max-width: calc(100% - 1.3rem); gap: 4px; padding: 4px; border: 1px solid #9fb5c3; border-radius: 12px; background: #fff; color: #153b5b; box-shadow: 0 3px 14px #153b5b25; font-size: 15px; }
+.font-controls[hidden] { display: none; }
+.font-controls .location-option { grid-column: 1 / -1; justify-content: center; min-height: 44px; padding-inline: 6px; font-size: inherit; }
+.font-controls button { min-width: 44px; min-height: 44px; border: 0; border-radius: 8px; background: #eaf4ff; color: #153b5b; font: 700 16px system-ui, sans-serif; cursor: pointer; }
+.font-controls button:disabled { opacity: .45; cursor: default; }
+.font-controls output { min-width: 4ch; text-align: center; font-variant-numeric: tabular-nums; }
+body:has(.font-controls:not([hidden])) main { padding-bottom: calc(104px + env(safe-area-inset-bottom)); }
+@media print { .font-controls { display: none; } }
+
+.chapter-navigation{margin:1.3rem 0 2rem;padding:.9rem 1rem;background:#eef7fc;border:1px solid #c8deec;border-radius:.6rem}.chapter-navigation #toc{margin:0 0 .45rem;border:0;padding:0;font-size:1.28rem}.toc-group+.toc-group{border-top:1px solid #c8deec;margin-top:.4rem;padding-top:.45rem}.toc-group h3{margin:0;font-size:.9rem;color:#345870}.toc-group ul{list-style:none;margin:.12rem 0;padding:0;display:block}.toc-group a{display:block;padding:.21rem .4rem;text-decoration:none}.toc-group a:hover,.toc-group a:focus-visible{background:#dbeefa;text-decoration:underline;border-radius:.25rem}
+</style>
+</head>
+<body>
+<main><h1 id="section">第7章 我們對環境負什麼責任？——氣候風險與環境治理</h1>
+<nav class="chapter-navigation" aria-labelledby="toc"><h2 id="toc">本章目錄</h2><div class="toc-group"><h3>章首</h3><ul><li><a href="#opening">章首個案：Tesla</a></li></ul></div><div class="toc-group"><h3>課文</h3><ul><li><a href="#risk">第一節　氣候風險與財務影響</a></li><li><a href="#emissions">第二節　排放盤查與淨零路徑</a></li><li><a href="#disclosure">第三節　TCFD 與 ISSB 氣候揭露</a></li><li><a href="#taiwan">第四節　台灣的環境治理</a></li></ul></div><div class="toc-group"><h3>章末</h3><ul><li><a href="#summary">本章小結</a></li><li><a href="#references">參考文獻</a></li><li><a href="#exercises">習題</a></li><li><a href="#closing">章尾個案：BP 深水地平線漏油</a></li></ul></div></nav>
+
+<h2 id="opening"><a class="location" href="#opening" aria-label="連結至章首">章首</a> 章首個案：Tesla——電動車產業的環境治理挑戰</h2>
+<p id="ch07-opening-p1"><a class="location" href="#ch07-opening-p1" aria-label="連結至章首 ¶1">章首 ¶1</a>純電動車行駛時沒有燃油燃燒造成的尾氣排放，但電池與車輛製造、充電所用的電力也可能產生溫室氣體。Tesla 的《2024 影響力報告》估算車輛的生命週期排放。讀者判斷某款車是否較低碳時，應先查估算納入了哪些製造與使用階段，以及採用什麼電力來源（Tesla，《2024 影響力報告》）。</p>
+<p id="ch07-opening-p2"><a class="location" href="#ch07-opening-p2" aria-label="連結至章首 ¶2">章首 ¶2</a>比較結果也取決於用途。比較兩款車時，可固定行駛里程與使用條件。比較電動車和公共運輸時，則宜用每位乘客每公里的排放，並交代載客率。比較單位不同，數字就不能直接相比。</p>
+<p id="ch07-opening-p3"><a class="location" href="#ch07-opening-p3" aria-label="連結至章首 ¶3">章首 ¶3</a>車廠還要了解供應鏈的其他環境影響。例如，電池材料開採及加工可能涉及用水、廢水與地方生態，這些問題需要另外查證。</p>
+<p id="ch07-opening-p4"><a class="location" href="#ch07-opening-p4" aria-label="連結至章首 ¶4">章首 ¶4</a><strong>董事會情境（課堂設定）</strong>　假設管理階層打算宣稱某款電動車在特定通勤情境下排放較低，董事手上卻只有車輛耗電量。批准宣稱前，還需要哪些製造、用電與載客資料？</p>
+<p id="ch07-opening-p5"><a class="location" href="#ch07-opening-p5" aria-label="連結至章首 ¶5">章首 ¶5</a>若公司又高度依賴一家排放與用水資料不全的電池供應商，董事會還要判斷：供應中斷或買方提高低碳採購要求，會影響哪些訂單？應先查證哪個環節，又要用什麼證據追蹤改善？</p>
+<blockquote>
+<p id="ch07-opening-p6"><a class="location" href="#ch07-opening-p6" aria-label="連結至章首 ¶6">章首 ¶6</a><strong class="focus-question">核心問題</strong>　當產品的環境宣稱牽涉整條供應鏈，董事會如何判斷哪些環境影響與營運風險值得優先處理、公司應採取什麼行動，以及能用哪些證據對外說明進度？</p>
+</blockquote>
+<p id="ch07-opening-p7"><a class="location" href="#ch07-opening-p7" aria-label="連結至章首 ¶7">章首 ¶7</a><strong class="focus-concept">本章定位</strong>　第六章透過福斯案，練習在出現可信警訊後，確認責任底線、比較方案並驗證改善。本章以氣候風險為主軸，將這套方法用於環境治理。董事會一方面要辨認企業對環境造成的影響，另一方面也要評估氣候變化與低碳轉型如何影響營運及財務，再據以決定管理措施、追蹤指標與對外揭露。</p>
+<p id="ch07-opening-p8"><a class="location" href="#ch07-opening-p8" aria-label="連結至章首 ¶8">章首 ¶8</a><strong>學習目標</strong>　沿著同一場董事會審查，完成四項判斷。</p>
+<table><caption id="ch07-table-1"><a class="location" href="#ch07-table-1" aria-label="連結至位置">位置</a>表 7-1　章首個案的提問與各節學習目標</caption>
+<thead>
+<tr>
+<th>個案引出什麼疑問？</th>
+<th>讀完後能做什麼？</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>供應中斷或低碳採購要求，會怎樣影響公司？</td>
+<td><strong>第一節｜判斷風險。</strong> 選一項實體或轉型風險，說明它如何影響營運、利潤或現金，以及董事會應考量哪些受影響者。</td>
+</tr>
+<tr>
+<td>要查供應商、工廠還是顧客用電，並從哪裡開始減排？</td>
+<td><strong>第二節｜界定排放和比較措施。</strong> 區分產品生命週期與企業盤查範圍，判斷範疇一、二、三，並比較可採取的減排方案。</td>
+</tr>
+<tr>
+<td>如何知道有人負責、改善有成效，且對外說法有根據？</td>
+<td><strong>第三節｜閱讀與查問揭露。</strong> 說明 TCFD 建議與 ISSB 發布的 IFRS S2 如何銜接，再用四大構面檢查一份氣候資料，指出董事會還應要求哪些證據。</td>
+</tr>
+<tr>
+<td>將相同問題帶回台灣，企業面對哪些制度要求與執行限制？</td>
+<td><strong>第四節｜評估台灣政策。</strong> 用涵蓋範圍、減量誘因與執行能力，說明一項政策如何影響企業，及其成效還需要哪些資料來驗證。</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="risk"><a class="location" href="#risk" aria-label="連結至第一節">第一節</a> 第一節 氣候變遷如何變成企業的財務風險？</h2>
+<p id="ch07-risk-p1"><a class="location" href="#ch07-risk-p1" aria-label="連結至第一節 ¶1">第一節 ¶1</a><strong class="focus-concept">本節要解決的問題</strong>　章首董事收到的是一項排放宣稱，但審查很快碰到經營問題。這一節先釐清氣候事件與低碳轉型如何影響出貨、成本與現金，再用海川案練習董事會如何比較方案並考量受影響者。</p>
+<p id="ch07-risk-p2"><a class="location" href="#ch07-risk-p2" aria-label="連結至第一節 ¶2">第一節 ¶2</a>第六章由企業活動對外造成的影響出發，例如工廠排放溫室氣體，加劇氣候變遷。本節再看氣候變遷與低碳轉型如何影響企業，例如極端降雨使工廠停工，或碳費增加營運成本。即使環境傷害尚未反映在企業損益，董事會仍應評估受影響者及可採取的減害措施。</p>
+<blockquote>
+<p id="ch07-risk-p3"><a class="location" href="#ch07-risk-p3" aria-label="連結至第一節 ¶3">第一節 ¶3</a><strong>財務影響示例</strong>　暴雨淹水 → 產線停工 → 出貨延遲 → 營收遞延或增加違約成本。</p>
+</blockquote>
+<h3 id="section-2">一、氣候風險的類型</h3>
+<p id="ch07-risk-p4"><a class="location" href="#ch07-risk-p4" aria-label="連結至第一節 ¶4">第一節 ¶4</a>風險關心的是<strong>未來可能發生什麼，以及發生後會帶來多大影響</strong>。辨認風險時，可從三個問題開始。第一，可能出現什麼危害或變化？第二，企業的哪些人員、設施或交易會接觸到它？第三，這些環節有多容易受損，公司有沒有替代方案？例如，兩座工廠都處於暴雨區域，低窪廠區的配電設備若位於地下，又缺乏備援，停工風險可能更高。相同的降雨危害，會因據點的暴露程度、脆弱性和應變能力而造成不同後果。</p>
+<p id="ch07-risk-p5"><a class="location" href="#ch07-risk-p5" aria-label="連結至第一節 ¶5">第一節 ¶5</a>依 TCFD（2017），氣候風險可從<strong>實體風險</strong>與<strong>轉型風險</strong>兩個方向辨認。以下用一家虛構的台灣精密零件廠「海川公司」貫穿本章。它有一座主廠，部分原料來自單一供應商，也接外銷訂單。</p>
+<p id="ch07-risk-p6"><a class="location" href="#ch07-risk-p6" aria-label="連結至第一節 ¶6">第一節 ¶6</a><strong>實體風險｜天氣與長期氣候變化如何影響營運</strong></p>
+<p id="ch07-risk-p7"><a class="location" href="#ch07-risk-p7" aria-label="連結至第一節 ¶7">第一節 ¶7</a>急性風險來自特定事件，例如颱風、洪水或一波熱浪。假設颱風使海川公司的主要供應商停工，海川自己的廠房沒有淹水，手邊的安全庫存卻只夠三天。供應商若第四天仍無法出貨，海川就可能跟著減產。要評估這項風險，公司須了解供應商的復原時間、替代材料的認證期，以及延遲後有多少訂單還能補交。</p>
+<p id="ch07-risk-p8"><a class="location" href="#ch07-risk-p8" aria-label="連結至第一節 ¶8">第一節 ¶8</a>慢性風險則來自條件逐步改變。例如，若廠區多年來面對更高的夏季氣溫，維持同樣室內溫度需要更多冷卻用電，設備也可能接近運轉上限。戶外或高溫場域的工作人員則可能需要調整班表及休息安排。同一地點可以同時有急性與慢性風險。一波熱浪可能迫使公司當週調班，長期升溫則會影響冷卻設備的採購規格與預算。判斷長期變化需要多年的資料及情境假設。</p>
+<p id="ch07-risk-p9"><a class="location" href="#ch07-risk-p9" aria-label="連結至第一節 ¶9">第一節 ¶9</a><strong>轉型風險｜政策、技術和市場變化如何改變經營條件</strong></p>
+<p id="ch07-risk-p10"><a class="location" href="#ch07-risk-p10" aria-label="連結至第一節 ¶10">第一節 ¶10</a>假設海川的主力製程使用燃氣設備。政策若提高排放成本，公司可能要承擔更高的營運支出。這是<strong>政策風險</strong>。若同業導入能耗較低的設備，能以更低的單位成本生產，海川的舊設備可能提早失去競爭力。這是<strong>技術風險</strong>。若主要買家把產品排放資料納入採購評分，海川交不出資料便可能失去續約機會。這是<strong>市場風險</strong>。若企業對外宣稱產品已大幅減碳，卻無法交代基準年與計算範圍，客戶可能降低對其資料的信任，並提高查證要求。這是<strong>聲譽風險</strong>。分類可以重疊，例如買方採購條件可能受政策或自身減量承諾影響。</p>
+<p id="ch07-risk-p11"><a class="location" href="#ch07-risk-p11" aria-label="連結至第一節 ¶11">第一節 ¶11</a>轉型也會帶來機會。海川若能降低單位耗能、穩定提供可信的排放資料，可能節省部分成本，也可能提高競標資格。這些收益仍須用訂單、能源支出與投資成本驗證，並考量效益何時會出現。</p>
+<h3 id="section-3">二、氣候風險的財務影響</h3>
+<p id="ch07-risk-p12"><a class="location" href="#ch07-risk-p12" aria-label="連結至第一節 ¶12">第一節 ¶12</a>董事會在聽到「這座工廠有淹水風險」時，還需要知道<strong>哪個環節中斷、多久能恢復、多少金額會受影響、何時需要現金</strong>。同一場洪水可以同時影響收入、成本、資產和融資。沿著每條因果路徑估算，有助於比較對策並避免重複計算。</p>
+<table><caption id="ch07-table-2"><a class="location" href="#ch07-table-2" aria-label="連結至位置">位置</a>表 7-2　氣候風險的財務影響與查證資料</caption>
+<thead>
+<tr>
+<th>面向</th>
+<th>從事件到財務影響</th>
+<th>可先查哪些資料</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>收入</strong></td>
+<td>無法準時交貨時，客戶可能接受延後、取消訂單或改向其他供應商採購。三種結果對本期和全年的收入不同。</td>
+<td>交付條款、客戶允許的延遲天數、可補回的產能</td>
+</tr>
+<tr>
+<td><strong>成本與現金</strong></td>
+<td>公司可能增加清理、維修、外包或緊急運輸費用。若要先付款才能復工，現金壓力可能早於保險理賠。</td>
+<td>付款日、保險自負額、可能的理賠時點</td>
+</tr>
+<tr>
+<td><strong>資產</strong></td>
+<td>設備受損或長期使用條件改變，可能使它未來可收回的價值下降。資產是否須認列減損，需依適用會計規範評估。</td>
+<td>帳面金額、可使用年限、未來現金流與替代用途</td>
+</tr>
+<tr>
+<td><strong>融資</strong></td>
+<td>貸款方若判斷停工會影響償債能力，可能要求更多資料、擔保或調整條件。</td>
+<td>債務到期日、可動用額度、保險與復原計畫</td>
+</tr>
+</tbody>
+</table>
+<p id="ch07-risk-p13"><a class="location" href="#ch07-risk-p13" aria-label="連結至第一節 ¶13">第一節 ¶13</a><strong>算一次｜三天停工會少多少收入？</strong> 另設一個情境：洪水淹到海川自己的配電室，主廠停工。假設海川每日原訂出貨新臺幣 100 萬元，停工三天影響 300 萬元訂單。其中 200 萬元可在下月補交，100 萬元遭取消。若補交後才能按契約收款，200 萬元涉及收款延後，100 萬元則是未能實現的訂單收入。公司另外支出 40 萬元搶修費。董事會若要估算利潤影響，還要扣除取消訂單後省下的材料等變動成本。若要估算現金缺口，則須把實際付款、補交後收款與理賠的時間放在同一張時間表。以上金額均為教材假設。</p>
+<p id="ch07-risk-p14"><a class="location" href="#ch07-risk-p14" aria-label="連結至第一節 ¶14">第一節 ¶14</a><strong>同一場停工，為什麼會有三種財務答案？</strong> 沿用上例，假設取消的 100 萬元訂單原需 60 萬元材料及其他可避免的變動成本。若 200 萬元訂單都能在下月按原條件補交，取消訂單造成的利潤減少約為 40 萬元，加上 40 萬元搶修費，合計約減少 80 萬元。這個簡化估算未計入違約金、保險理賠和其他新增成本。</p>
+<p id="ch07-risk-p15"><a class="location" href="#ch07-risk-p15" aria-label="連結至第一節 ¶15">第一節 ¶15</a>現金則要看不同的時間點。再假設補交的 200 萬元原應在本月底收款，現在順延到下月底，40 萬元搶修費卻要在本月付清。本月底，單看這兩筆變動，公司比原計畫少了 240 萬元可用現金。這個數字還沒有算取消訂單對收款與支出的影響。對董事會而言，<strong>利潤估算</strong>用來看損失有多大，<strong>現金預測</strong>用來檢查公司能不能如期付薪資和貨款、撐到恢復收款。若海川此時也有貸款即將到期，管理階層應同時報告還款日、可動用額度和各種情境下的最低現金餘額。</p>
+<table><caption id="ch07-table-3"><a class="location" href="#ch07-table-3" aria-label="連結至位置">位置</a>表 7-3　三天停工的三種財務口徑</caption>
+<thead>
+<tr>
+<th>口徑</th>
+<th style="text-align: right;">金額</th>
+<th>比較基礎</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>受影響訂單</td>
+<td style="text-align: right;">300 萬元</td>
+<td>原排程的三天訂單，含延後補交 200 萬元和取消 100 萬元。</td>
+</tr>
+<tr>
+<td>估計利潤減少</td>
+<td style="text-align: right;">80 萬元</td>
+<td>以跨月計，取消訂單少收 100 萬元，省下變動成本 60 萬元，另付搶修費 40 萬元。</td>
+</tr>
+<tr>
+<td>月底可用現金減少</td>
+<td style="text-align: right;">240 萬元</td>
+<td>只計延期收款 200 萬元及當月搶修付款 40 萬元。</td>
+</tr>
+</tbody>
+</table>
+<p id="ch07-risk-p16"><a class="location" href="#ch07-risk-p16" aria-label="連結至第一節 ¶16">第一節 ¶16</a>資產與融資則可能把影響拉長。若淹水只是一次損害，海川可能主要面對修繕費和短期營運中斷。若同一據點反覆淹水，設備未來可正常使用的時間可能減少，廠房也可能需要重新評估可收回金額。貸款方若因此調整擔保要求或授信條件，融資成本與可借金額也會改變。轉型風險有類似路徑。若大客戶把碳資料列為續約條件，海川要先確認受影響的訂單與續約時間，再估算盤查及改善所需支出。舊設備若因此提早退役，還要評估剩餘使用價值。將這些後果分開，才看得出風險是當期支出、跨期收入變動，還是投資回收條件改變。</p>
+<p id="ch07-risk-p17"><a class="location" href="#ch07-risk-p17" aria-label="連結至第一節 ¶17">第一節 ¶17</a>管理氣候風險時，企業可同時做<strong>減緩</strong>與<strong>調適</strong>。降低能源與製程排放屬於減緩，改善防洪及備援則屬於調適。董事會可分別追蹤年度排放與復原時間，了解兩類措施的成效。</p>
+<h3 id="section-4">三、董事會怎麼決策？企業應對誰負責？</h3>
+<p id="ch07-risk-p18"><a class="location" href="#ch07-risk-p18" aria-label="連結至第一節 ¶18">第一節 ¶18</a>假設海川停工後，管理階層提出三個方案：抬高配電設備、增加原料庫存，或培養第二家供應商。董事會若只看哪個方案最便宜，可能會選到解決不同問題的措施。抬高配電設備處理的是自家廠房淹水，增加庫存只能爭取一段緩衝時間，第二供應商則要經過驗證，也可能和原供應商同處一個受災區域。<strong>公司治理的工作，是要求管理階層說明方案對應的風險、財務假設和仍未處理的影響，再作出可追蹤的決議。</strong> 董事會可要求用相同的期間比較支出、可能減少的停工天數與資金需求，並把假設寫進決策紀錄。</p>
+<p id="ch07-risk-p19"><a class="location" href="#ch07-risk-p19" aria-label="連結至第一節 ¶19">第一節 ¶19</a>接著問第六章的問題：<strong>誰承擔企業決策的後果？</strong> 例如，海川若靠短期趕工減少違約損失，就要檢查員工的安全、工作負荷與休息安排。若靠延後付款維持自己的現金，供應商可能承受更大的資金壓力。若發生環境污染，公司應辨認受影響的社區及環境，安排必要的調查、減害與補救，並追蹤結果。這些影響即使暫時沒有計入公司損益，也應進入決策。CSR 要求企業看見自己如何造成、加重或減輕他人承擔的影響，並說明做了哪些處理。</p>
+<p id="ch07-risk-p20"><a class="location" href="#ch07-risk-p20" aria-label="連結至第一節 ¶20">第一節 ¶20</a>把兩個問題放在同一份提案，可以沿用第六章的四個決策步驟。</p>
+<table><caption id="ch07-table-4"><a class="location" href="#ch07-table-4" aria-label="連結至位置">位置</a>表 7-4　海川董事會的決策步驟與紀錄</caption>
+<thead>
+<tr>
+<th>決策步驟</th>
+<th>海川董事會要留下的依據</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>辨認影響</td>
+<td>記錄停工和流動性風險，也列出員工、供應商、客戶及周邊社區可能受到的影響。</td>
+</tr>
+<tr>
+<td>確認底線</td>
+<td>先確認安全復工及污染防治條件。要求管理階層說明如何在趕工與採購安排中維持勞動安全及合規。</td>
+</tr>
+<tr>
+<td>比較方案</td>
+<td>並列投資成本、恢復供貨所需時間、現金需求與措施對受影響者的後果。也要交代哪些風險仍會留下。</td>
+</tr>
+<tr>
+<td>落實與追蹤</td>
+<td>指派工程部驗證防洪及備援，財務部追蹤現金和授信，人資或採購回報員工與供應商受到的影響，並訂定回報期限與重審條件。</td>
+</tr>
+</tbody>
+</table>
+<p id="ch07-risk-p21"><a class="location" href="#ch07-risk-p21" aria-label="連結至第一節 ¶21">第一節 ¶21</a>例如，董事會可以要求「備援方案在演練中三天內恢復關鍵產線」，並要求在改善前後各驗證一次。若測得需要五天，管理階層須提出補強方案，並重算可能延遲的訂單及現金缺口。若有員工安全事件或供應商受到重大影響，董事會也應追問處理進度。這些紀錄可以接到第三節的氣候揭露。讀者應能從報告看見誰負責、做了什麼，以及用何種證據判斷是否改善。</p>
+<blockquote class="think"><p id="ch07-risk-p22"><a class="location" href="#ch07-risk-p22" aria-label="連結至第一節 ¶22">第一節 ¶22</a><strong>想一想</strong>　海川預算只夠先做一項投資。請在抬高配電設備、增加原料庫存與導入第二供應商之中選一項。用一條因果路徑說明它會降低哪種財務風險，指出哪些人會受影響、公司應守住什麼底線，再訂一項董事會可驗證的追蹤指標。</p></blockquote>
+<hr />
+<h2 id="emissions"><a class="location" href="#emissions" aria-label="連結至第二節">第二節</a> 第二節 範疇一、二、三的差異？淨零路徑怎麼走？</h2>
+<p id="ch07-emissions-p1"><a class="location" href="#ch07-emissions-p1" aria-label="連結至第二節 ¶1">第二節 ¶1</a><strong class="focus-concept">本節要解決的問題</strong>　第一節說明風險為什麼值得管。若要採取減量行動，公司還要知道排放發生在哪裡、誰掌握資料。這一節從 Tesla 的產品比較回到企業清冊，再用海川案說明盤查結果如何影響減排選擇。</p>
+<h3 id="section-6">一、碳排放的三個範圍</h3>
+<p id="ch07-emissions-p2"><a class="location" href="#ch07-emissions-p2" aria-label="連結至第二節 ¶2">第二節 ¶2</a>企業做溫室氣體盤查，通常是在問「這家公司在某一期間的營運與價值鏈，涉及多少排放？」第一步是決定納入哪些據點及活動，接著收集燃料用量、電表度數或採購量等資料。排放可以用量測或估算取得。採用估算時，常把<strong>活動數據乘以排放係數</strong>，將能源、物料或運輸資料轉成排放量。不同溫室氣體可依其暖化影響換算為二氧化碳當量（CO₂e），方便在同一盤查中加總。</p>
+<p id="ch07-emissions-p3"><a class="location" href="#ch07-emissions-p3" aria-label="連結至第二節 ¶3">第二節 ¶3</a>以海川公司為例，假設某製程所在廠房一年外購 100,000 度電，教學用電力排放係數假設為每度 0.5 公斤 CO₂e，估計就是 50,000 公斤、也就是 50 公噸 CO₂e。正式盤查時，應查明適用的係數來源、資料年度及計算口徑。如果隔年耗電度數持平、係數下降，估算排放也可能下降。管理階層要進一步說明，改變來自用電效率、電力來源，還是係數變化。</p>
+<p id="ch07-emissions-p4"><a class="location" href="#ch07-emissions-p4" aria-label="連結至第二節 ¶4">第二節 ¶4</a>GHG Protocol 依企業與排放來源的關係，將排放分為三個範疇。讀表時先固定報導主體。本例站在海川公司的角度。</p>
+<table><caption id="ch07-table-5"><a class="location" href="#ch07-table-5" aria-label="連結至位置">位置</a>表 7-5　企業溫室氣體排放的三個範疇</caption>
+<thead>
+<tr>
+<th>範疇</th>
+<th>定義</th>
+<th>例子</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>範疇一</strong></td>
+<td>直接排放</td>
+<td>企業擁有或控制的固定燃燒、車輛燃油和製程排放</td>
+</tr>
+<tr>
+<td><strong>範疇二</strong></td>
+<td>間接能源排放</td>
+<td>公司使用外購電力、蒸汽、加熱或冷卻所產生的間接排放</td>
+</tr>
+<tr>
+<td><strong>範疇三</strong></td>
+<td>其他間接排放</td>
+<td>價值鏈上游的外購材料與商務旅行，以及下游的售出產品使用與報廢處理</td>
+</tr>
+</tbody>
+</table>
+<figure class="boundary-figure" aria-labelledby="boundary-caption">
+<p><strong>產品生命週期</strong>　這輛車的排放在哪些階段發生？</p>
+<ol class="life-stages">
+<li>原料與電池</li>
+<li>整車製造</li>
+<li>充電與使用</li>
+<li>報廢與回收</li>
+</ol>
+<p><strong>企業溫室氣體盤查</strong>　從車廠看，排放應列在哪個範疇？</p>
+<ul class="scope-cards">
+<li><strong>範疇一｜直接排放</strong>自營工廠燃燒天然氣</li>
+<li><strong>範疇二｜外購能源</strong>自營工廠使用外購電力</li>
+<li><strong>範疇三｜價值鏈排放</strong>外購電池製造、售出車輛充電用電</li>
+</ul>
+<figcaption id="boundary-caption"><a class="location" href="#boundary-caption" aria-label="連結至圖 7-1">位置</a>圖 7-1　同一輛電動車的兩種排放邊界</figcaption>
+</figure>
+<p id="ch07-emissions-p5"><a class="location" href="#ch07-emissions-p5" aria-label="連結至第二節 ¶5">第二節 ¶5</a>售出車輛充電的發電排放可歸入車廠的範疇三「售出產品的使用」。若報導主體換成外購電力供車隊充電的企業，同一用電又可能是該企業的範疇二。請在判斷前先寫出「誰在盤查」（GHG Protocol, 2011）。</p>
+<p id="ch07-emissions-p6"><a class="location" href="#ch07-emissions-p6" aria-label="連結至第二節 ¶6">第二節 ¶6</a>把圖中的觀念用到海川：自營設備燃燒天然氣，列入範疇一。廠房外購電力，列入範疇二。外購原料在供應商工廠生產時的排放，對海川屬於範疇三。若原料供應商用自己的鍋爐燃燒天然氣，這部分同時是該供應商的範疇一。企業各自的清冊反映不同報導邊界，若有人把多家供應鏈企業的清冊直接相加，應先處理彼此重疊的活動。</p>
+<p id="ch07-emissions-p7"><a class="location" href="#ch07-emissions-p7" aria-label="連結至第二節 ¶7">第二節 ¶7</a>要檢驗減量成效，董事會可先要求交代<strong>盤查邊界、基準年、衡量方法與年度進度</strong>。基準年是用來比較變化的起點。若公司收購新廠或把製程外包，年度數字可能受盤查邊界改變影響。讀者可以問，公司是否用一致邊界比較，哪些排放從營運移到供應鏈，以及實際生產一件產品所需的能源有沒有下降。</p>
+<h3 id="section-7">二、淨零轉型策略</h3>
+<p id="ch07-emissions-p8"><a class="location" href="#ch07-emissions-p8" aria-label="連結至第二節 ¶8">第二節 ¶8</a><strong>1. 科學基礎減量目標（SBTi）</strong></p>
+<p id="ch07-emissions-p9"><a class="location" href="#ch07-emissions-p9" aria-label="連結至第二節 ¶9">第二節 ¶9</a>科學基礎減量目標倡議（SBTi）提供企業設定及申請驗證減排目標的準則。科學基礎目標的用意，是讓企業以符合氣候目標的減量路徑設定方向。企業先盤查排放，再依適用版本、目標期間及行業要求確定涵蓋範圍。判讀企業宣告時，應區分承諾設定目標、目標已獲驗證及實際減量進度。</p>
+<p id="ch07-emissions-p10"><a class="location" href="#ch07-emissions-p10" aria-label="連結至第二節 ¶10">第二節 ¶10</a><strong>2. 內部碳定價（Internal Carbon Price）</strong></p>
+<p id="ch07-emissions-p11"><a class="location" href="#ch07-emissions-p11" aria-label="連結至第二節 ¶11">第二節 ¶11</a>內部碳定價是企業用來比較投資或分配資源的管理工具。假設兩台設備的壽命及產量相同，節能設備每年比舊型設備少排 100 公噸 CO₂e。公司若採每公噸新臺幣 1,000 元的<strong>影子價格</strong>，在投資評估中可反映每年 10 萬元的碳成本差異，再連同設備價差、電費與維修費一起比較。這個金額是公司設定的評估假設。若公司實際向營運單位依排放量分攤費用，並用於支持節能專案，就是<strong>內部碳費</strong>。企業也可回頭計算，既有措施平均為每公噸減量花多少成本，作為<strong>隱含價格</strong>的參考。</p>
+<p id="ch07-emissions-p12"><a class="location" href="#ch07-emissions-p12" aria-label="連結至第二節 ¶12">第二節 ¶12</a>假設海川同時想把燃氣設備改為電熱設備，應把範疇一減少的燃料排放及範疇二增加的用電排放放在一起看，並評估電力容量與成本。轉型方案也可從提高良率、減少報廢或協助供應商改善製程開始。要判斷哪些措施先做，可比較各方案的預估減量、成本、執行時間與資料可靠程度。</p>
+<p id="ch07-emissions-p13"><a class="location" href="#ch07-emissions-p13" aria-label="連結至第二節 ¶13">第二節 ¶13</a><strong>3. 剩餘排放與碳移除</strong></p>
+<p id="ch07-emissions-p14"><a class="location" href="#ch07-emissions-p14" aria-label="連結至第二節 ¶14">第二節 ¶14</a>先推動營運與價值鏈減排，再以符合適用準則的碳移除中和深度減排後的剩餘排放。購買碳權支持再生能源等外部專案時，應交代用途及計量方式。企業自身的排放清冊、減排進度與碳權使用應分別呈現（SBTi, 企業淨零標準）。例如，公司今年營運排放 1,000 公噸 CO₂e，另外購買 200 公噸的外部碳權。閱讀報告時，應先找到清冊上的 1,000 公噸，再了解碳權來自何種專案、用於哪項聲明。若要主張達到淨零，還須檢查先前的深度減排及剩餘排放的中和是否符合適用準則。</p>
+<h3 id="section-8">三、碳費、碳稅與排放交易</h3>
+<p id="ch07-emissions-p15"><a class="location" href="#ch07-emissions-p15" aria-label="連結至第二節 ¶15">第二節 ¶15</a>排放造成的氣候成本有一部分由社會承擔。碳定價透過對排放或含碳活動形成價格，讓企業在選設備、買能源或安排產量時也須考慮這項成本。與前面的內部碳定價相比，政府制度有法定對象、計價方式和履約要求。</p>
+<p id="ch07-emissions-p16"><a class="location" href="#ch07-emissions-p16" aria-label="連結至第二節 ¶16">第二節 ¶16</a>在碳費與碳稅中，管理者可從公告費率或稅率出發估算受管制活動的成本。實際負擔仍取決於計費或課稅基礎、門檻和優惠條件。在排放交易中，主管機關先設定納管排放總量，企業須依規則繳回足夠配額。若配額有市場價格，企業便可比較自己減排一噸的成本，以及取得配額的成本。三者的制度比較整理如下。</p>
+<table><caption id="ch07-table-6"><a class="location" href="#ch07-table-6" aria-label="連結至位置">位置</a>表 7-6　碳費、碳稅與排放交易的比較</caption>
+<thead>
+<tr>
+<th>工具</th>
+<th>價格如何形成</th>
+<th>閱讀制度時的重點</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>碳費</td>
+<td>主管機關依法公告費率</td>
+<td>徵收對象、優惠條件、收入用途</td>
+</tr>
+<tr>
+<td>碳稅</td>
+<td>依各地稅制訂定稅率</td>
+<td>稅基、適用對象、收入用途</td>
+</tr>
+<tr>
+<td>排放交易（ETS）</td>
+<td>主管機關設定納管排放總量，配額可透過市場交易</td>
+<td>總量上限、配額分配、履約規則</td>
+</tr>
+</tbody>
+</table>
+<p id="ch07-emissions-p17"><a class="location" href="#ch07-emissions-p17" aria-label="連結至第二節 ¶17">第二節 ¶17</a>台灣碳費的適用條件見第四節。歐盟層級的 EU ETS 是主要碳定價工具之一。歐盟碳邊境調整機制（CBAM）的憑證價格依 EU ETS 配額拍賣成交價的加權平均計算。企業應另查產品是否在 CBAM 適用範圍，以及客戶要求提供的資料（European Commission, CBAM 憑證價格）。</p>
+<blockquote class="think"><p id="ch07-emissions-p18"><a class="location" href="#ch07-emissions-p18" aria-label="連結至第二節 ¶18">第二節 ¶18</a><strong>想一想</strong>：供應商用電同時影響誰的盤查結果？品牌商與供應商各能採取什麼減排措施？</p></blockquote>
+<hr />
+<h2 id="disclosure"><a class="location" href="#disclosure" aria-label="連結至第三節">第三節</a> 第三節 TCFD和ISSB如何改變企業的氣候揭露？</h2>
+<p id="ch07-disclosure-p1"><a class="location" href="#ch07-disclosure-p1" aria-label="連結至第三節 ¶1">第三節 ¶1</a><strong class="focus-concept">本節要解決的問題</strong>　前兩節已辨認海川的停工風險，也說明怎麼衡量排放。現在假設你拿到一頁董事會資料，上面寫著「淹水風險已受控，減碳進度符合預期」。你要能判斷這兩句話有哪些證據、還缺什麼，並說明投資人或銀行為什麼在意。讀完本節，你可以帶走一張讀報告時能直接使用的查問表。</p>
+<h3 id="tcfd-issb">一、從 TCFD 的揭露建議到 ISSB 準則</h3>
+<p id="ch07-disclosure-p2"><a class="location" href="#ch07-disclosure-p2" aria-label="連結至第三節 ¶2">第三節 ¶2</a>想像銀行正在評估海川的五年期貸款。它需要知道洪水是否可能中斷營運、公司有沒有編列備援預算，以及停工後能不能按期還款。<strong>氣候相關財務揭露</strong>整理的正是這類資料，讓投資人和貸款方判斷氣候風險與機會如何影響企業前景。從公司內部看，董事會必須先取得並檢視證據，才能合理支持公司對外說明。</p>
+<p id="ch07-disclosure-p3"><a class="location" href="#ch07-disclosure-p3" aria-label="連結至第三節 ¶3">第三節 ¶3</a>金融穩定委員會於 2015 年成立氣候相關財務揭露工作小組（TCFD）。工作小組於 2017 年提出建議，將氣候揭露整理成<strong>治理、策略、風險管理、指標與目標</strong>四個構面。這個架構提供一個閱讀順序：先看誰負責，再看公司打算怎麼應對、平時怎麼管理，最後用數字檢查進度。</p>
+<p id="ch07-disclosure-p4"><a class="location" href="#ch07-disclosure-p4" aria-label="連結至第三節 ¶4">第三節 ¶4</a>國際永續準則委員會（ISSB）於 2023 年發布 <strong>IFRS S1</strong> 與 <strong>IFRS S2</strong>。S1 提供永續相關財務揭露的一般要求，S2 聚焦氣候。兩項準則納入 TCFD 建議，沿用四個構面，並將氣候情境分析、排放衡量及產業相關資訊等揭露要求具體化。TCFD 於 2023 年完成工作，IFRS 基金會自 2024 年起承接氣候揭露進展監測。查閱企業報告時，仍需確認該年度及所在地適用的規定與過渡安排（IFRS Foundation, 2023）。</p>
+<h3 id="section-9">二、董事會查問表｜如何檢查海川的兩句話？</h3>
+<table><caption id="ch07-table-7"><a class="location" href="#ch07-table-7" aria-label="連結至位置">位置</a>表 7-7　氣候揭露四大構面與董事會查問資料</caption>
+<thead>
+<tr>
+<th>四大構面</th>
+<th>董事會該要求哪些資料？</th>
+<th>從資料能判斷什麼？</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>治理</strong></td>
+<td>責任分工、董事會或委員會的審議紀錄、上報期限與異常升級條件。</td>
+<td>找出誰負責改善、誰監督，以及未達標時誰必須把問題提上來。</td>
+</tr>
+<tr>
+<td><strong>策略</strong></td>
+<td>受暴露的廠址和供應商、停工及減排方案、投資預算，以及對收入、成本和現金的影響估算。</td>
+<td>檢查方案能否處理主要風險，以及公司是否已有資金和執行安排。</td>
+</tr>
+<tr>
+<td><strong>風險管理</strong></td>
+<td>風險清單、分級理由、供應商備援測試紀錄、尚待改善事項及下次複核時間。</td>
+<td>判斷「受控」是否有測試支持，以及哪些弱點還須處理。</td>
+</tr>
+<tr>
+<td><strong>指標與目標</strong></td>
+<td>預計復原時間、最近一次演練結果，以及排放基準年、盤查邊界、各範疇實績與目標差距。</td>
+<td>驗證復原是否達標、排放是否按一致口徑比較，以及轉型進度是否需要修正。</td>
+</tr>
+</tbody>
+</table>
+<p id="ch07-disclosure-p5"><a class="location" href="#ch07-disclosure-p5" aria-label="連結至第三節 ¶5">第三節 ¶5</a><strong class="focus-evidence">示範判讀。</strong> 假設海川承諾三天內復原，最新演練用了五天。董事應先確認測試涵蓋主廠還是整條供應鏈，再請管理階層更新受影響的訂單、現金缺口和改善日期。若同份文件說「排放比去年降低」，但今年將高耗能製程外包，董事還要看比較邊界是否一致，以及外包活動的排放是否已在適用的範疇三類別反映。在證據未齊前，對外說明宜列出實際結果、尚待查證的範圍與下一次檢視時間。以上為教材情境。</p>
+<h3 id="section-10">三、情境分析</h3>
+<p id="ch07-disclosure-p6"><a class="location" href="#ch07-disclosure-p6" aria-label="連結至第三節 ¶6">第三節 ¶6</a>情境分析用來檢查現行策略在不同假設下是否仍可行。以同一家台灣製造商為例：</p>
+<table><caption id="ch07-table-8"><a class="location" href="#ch07-table-8" aria-label="連結至位置">位置</a>表 7-8　海川氣候情境的假設與檢驗問題</caption>
+<thead>
+<tr>
+<th>教學情境</th>
+<th>假設</th>
+<th>企業要檢驗的問題</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>政策快速收緊</td>
+<td>碳價及買方低碳要求較快提高</td>
+<td>電費或合規成本改變時，節能和採購方案是否仍可行？</td>
+</tr>
+<tr>
+<td>政策推進較慢、極端降雨加劇</td>
+<td>近期碳成本調整較緩，廠區淹水風險上升</td>
+<td>停工損失多大？備援產線和防洪投資夠用嗎？</td>
+</tr>
+</tbody>
+</table>
+<p id="ch07-disclosure-p7"><a class="location" href="#ch07-disclosure-p7" aria-label="連結至第三節 ¶7">第三節 ¶7</a>情境分析從明確的假設出發，詢問企業在不同條件下能否繼續營運並負擔成本。假設海川有一筆五年期設備投資。政策收緊時，公司可比較燃氣設備與電熱設備在不同能源價格及排放成本下的總支出。若暴雨造成停工天數增加，公司可比較備援產線、異地外包及調整庫存的代價。兩個情境都可能有實體及轉型風險，據點及期間不同也會改變結論。</p>
+<p id="ch07-disclosure-p8"><a class="location" href="#ch07-disclosure-p8" aria-label="連結至第三節 ¶8">第三節 ¶8</a>管理者可以從結果找出值得優先處理的風險。例如，兩種情境都顯示單一廠址缺乏備援是弱點，就有理由先估算備援方案。若昂貴的設備汰換只有在某項成本假設成立時才划算，管理者可以設定重新評估的條件與日期。向外揭露時，可以說清楚假設的來源、所涵蓋的廠區、預估期間，以及哪項資訊不足。讀者才知道結果該如何解讀。</p>
+<h3 id="ifrs-s2">四、用 IFRS S2 檢查對外揭露</h3>
+<p id="ch07-disclosure-p9"><a class="location" href="#ch07-disclosure-p9" aria-label="連結至第三節 ¶9">第三節 ¶9</a>讀報告時，除了確認公司是否涵蓋四個構面，還可用 IFRS S2 查三種容易缺少的證據。第一，<strong>排放資料是否可解讀</strong>。應說明各範疇排放與衡量口徑，並確認適用規定及過渡安排。第二，<strong>策略是否經得起情境檢驗</strong>。公司應以與自身情況相稱的情境分析評估氣候韌性，讓讀者理解關鍵假設與限制。第三，<strong>轉型資訊是否能支持決策</strong>。若企業已有轉型計畫，應交代相關策略、重要假設及依賴條件。是否須制定或發布正式計畫，須另查適用法規（IFRS Foundation, 2025）。</p>
+<p id="ch07-disclosure-p10"><a class="location" href="#ch07-disclosure-p10" aria-label="連結至第三節 ¶10">第三節 ¶10</a>董事會的內部資料可以保留更細的測試紀錄、風險上報與預算細節。對外揭露則依適用準則與重大性判斷，呈現投資人和貸款方了解企業前景所需的資訊。前兩者都依賴公司的紀錄，但完整的氣候財務揭露仍無法代替公司對員工、社區及其他受影響者的管理與溝通。</p>
+<blockquote class="think"><p id="ch07-disclosure-p11"><a class="location" href="#ch07-disclosure-p11" aria-label="連結至第三節 ¶11">第三節 ¶11</a><strong>想一想</strong>　假設海川報告只寫「洪水風險可控，排放年減 10%」。你會要求哪一項治理紀錄、哪一項復原測試結果，以及哪一組排放比較資料？拿到資料後，寫出一句目前有證據支持的對外說明。</p></blockquote>
+<hr />
+<h2 id="taiwan"><a class="location" href="#taiwan" aria-label="連結至第四節">第四節</a> 第四節 台灣的環境治理政策夠嗎？</h2>
+<p id="ch07-taiwan-p1"><a class="location" href="#ch07-taiwan-p1" aria-label="連結至第四節 ¶1">第四節 ¶1</a><strong class="focus-concept">本節要解決的問題</strong>　前三節從企業出發，處理風險、盤查及揭露。但一家企業能採取的措施，也受碳費、能源供應及買方要求影響。本節回到台灣，用涵蓋範圍、減量誘因與執行能力，判斷例如海川這樣的企業應如何回應，以及政策在哪些地方還能支持它履責。</p>
+<h3 id="section-12">一、台灣的環境治理法規</h3>
+<p id="ch07-taiwan-p2"><a class="location" href="#ch07-taiwan-p2" aria-label="連結至第四節 ¶2">第四節 ¶2</a>一家工廠可能同時排放溫室氣體、產生空氣污染物，並排放製程廢水。三類影響的量測單位、主管規範及改善措施不同。以燃氣設備為例，節省燃料可減少部分溫室氣體排放，仍需依適用標準確認空氣污染物排放是否符合要求。廢水則另須確認濃度、處理方式與排放條件。從這個例子可看出，企業的環境治理有多項同時要處理的責任。</p>
+<table><caption id="ch07-table-9"><a class="location" href="#ch07-table-9" aria-label="連結至位置">位置</a>表 7-9　台灣主要環境治理法規與適用議題</caption>
+<thead>
+<tr>
+<th>法規</th>
+<th>內容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>氣候變遷因應法</strong>（2023）</td>
+<td>2050年淨零排放目標、碳費制度</td>
+</tr>
+<tr>
+<td><strong>再生能源發展條例</strong></td>
+<td>推廣再生能源及相關措施</td>
+</tr>
+<tr>
+<td><strong>空氣污染防制法</strong></td>
+<td>空氣污染物排放與污染源管制</td>
+</tr>
+<tr>
+<td><strong>水污染防治法</strong></td>
+<td>水污染排放標準</td>
+</tr>
+</tbody>
+</table>
+<p id="ch07-taiwan-p3"><a class="location" href="#ch07-taiwan-p3" aria-label="連結至第四節 ¶3">第四節 ¶3</a><strong>台灣碳費</strong>　依環境部公告，符合盤查、登錄及查驗規定的電力、燃氣供應業與製造業，全廠場直接排放與用電間接排放年合計達 2.5 萬公噸 CO₂e，即屬徵收對象。一般費率為每公噸新臺幣 300 元，自 2025 年生效，首次依 2025 年排放量於 2026 年申報繳納。符合自主減量計畫及指定目標等條件時，可申請核定優惠費率（環境部，2024、2026）。金融政策也可透過融資條件及綠色金融支持轉型。</p>
+<p id="ch07-taiwan-p4"><a class="location" href="#ch07-taiwan-p4" aria-label="連結至第四節 ¶4">第四節 ¶4</a><strong>把制度用到一家工廠。</strong> 假設海川的全廠年排放量中，直接排放為 12,000 公噸 CO₂e，使用電力的間接排放為 14,000 公噸，合計 26,000 公噸。若同時符合前述業別及盤查、登錄與查驗條件，就跨過徵收對象門檻。接著要依適用辦法確認計費排放量及費率，才能估算繳費金額。另一家小供應商即使未達門檻，也可能因客戶採購條件而需要估算排放。課堂上可把主管機關的要求、客戶合約的要求，以及企業自己設定的減量目標分別寫下來，再討論各自的行動與期限。</p>
+<h3 id="section-13">二、台灣企業的環境治理</h3>
+<p id="ch07-taiwan-p5"><a class="location" href="#ch07-taiwan-p5" aria-label="連結至第四節 ¶5">第四節 ¶5</a>下面兩家公司提供不同的讀報告練習。台積電公開的再生能源使用目標，可以拿來問企業會用什麼方式取得電力、今年已做到多少，以及廠區擴建會不會同時推高總用電。台達電的內部碳費機制則適合追問，費用怎麼分攤、支持哪些專案，以及公司如何檢查專案的減排成效。把一項企業承諾讀成可檢查的管理問題，需要找到基準年、適用範圍及歷年實績。</p>
+<table><caption id="ch07-table-10"><a class="location" href="#ch07-table-10" aria-label="連結至位置">位置</a>表 7-10　台灣企業的環境治理措施與監督問題</caption>
+<thead>
+<tr>
+<th>企業</th>
+<th>公開目標或已採取措施</th>
+<th>董事會可追問的資料</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>台積電</td>
+<td>公告 2050 年淨零目標。依 2023 年公告，2030 年全公司生產營運據點的再生能源使用比例目標為 60%，2040 年全球營運目標為 100%。</td>
+<td>再生能源使用實績、範疇一至三排放進度與供應商資料。</td>
+</tr>
+<tr>
+<td>台達電</td>
+<td>公開說明已建立內部碳費機制，以支持營運減碳。</td>
+<td>資金用在哪些減排專案？估算減排量如何驗證？</td>
+</tr>
+</tbody>
+</table>
+<p id="ch07-taiwan-p6"><a class="location" href="#ch07-taiwan-p6" aria-label="連結至第四節 ¶6">第四節 ¶6</a>（台積電，2023、2025；台達電，2023）</p>
+<h3 id="section-14">三、台灣環境治理的挑戰</h3>
+<p id="ch07-taiwan-p7"><a class="location" href="#ch07-taiwan-p7" aria-label="連結至第四節 ¶7">第四節 ¶7</a>評估政策是否足夠，可以先決定要解決什麼問題，再找得到可以支持判斷的證據。</p>
+<p id="ch07-taiwan-p8"><a class="location" href="#ch07-taiwan-p8" aria-label="連結至第四節 ¶8">第四節 ¶8</a><strong>涵蓋範圍。</strong> 碳費可先集中納管達門檻的排放源。中小供應商即使未被直接徵收，仍可能面對買方的盤查要求。若政策關心的是整條供應鏈的排放，除了看被納管的企業家數，也可看它們占相關排放的比例，以及未直接納管的供應商有沒有機會參與減量。外銷企業還應依產品與交易角色，確認是否有 CBAM 的資料需求。</p>
+<p id="ch07-taiwan-p9"><a class="location" href="#ch07-taiwan-p9" aria-label="連結至第四節 ¶9">第四節 ¶9</a><strong>減量誘因。</strong> 可以問，企業若更換設備、改善製程或採購低碳能源，預期節省的支出是否足以影響投資決定。答案也取決於能源價格、設備使用年限與能否取得適合的低碳電力。評估成效宜比較受管制企業的投資行為與實際排放變化，並說明景氣、產量等其他可能原因。</p>
+<p id="ch07-taiwan-p10"><a class="location" href="#ch07-taiwan-p10" aria-label="連結至第四節 ¶10">第四節 ¶10</a><strong>執行能力。</strong> 有能力收集電費單，和有能力把每條產品線的排放算清楚，是兩個不同程度的工作。中小企業可能缺少分表、專責人員或供應商資料。政策若能提供盤查輔導與工具，仍可再追問參與者能否持續更新資料，以及取得資料後能不能形成可執行的減量方案。大型買方也可與供應商共用合理的資料格式，降低每家廠商重複填報的成本。</p>
+<blockquote class="think"><p id="ch07-taiwan-p11"><a class="location" href="#ch07-taiwan-p11" aria-label="連結至第四節 ¶11">第四節 ¶11</a><strong>想一想</strong>：從<strong>涵蓋範圍、減量誘因、執行能力</strong>選一項，指出現行政策的限制、支持判斷的證據及仍需取得的資料。</p></blockquote>
+<hr />
+<h2 id="summary"><a class="location" href="#summary" aria-label="連結至小結">小結</a> 本章小結</h2>
+<p id="ch07-summary-p1"><a class="location" href="#ch07-summary-p1" aria-label="連結至小結 ¶1">小結 ¶1</a>第六章從福斯案出發，問企業收到可信警訊後，應如何確認責任底線、比較方案並驗證改善。本章把這套判斷放進環境治理。Tesla 個案從查驗低碳宣稱出發，讓我們看到兩個方向：企業的產品與供應鏈會對環境造成影響，氣候變化、低碳政策與採購要求也會反過來影響企業的營運與財務。董事會評估方案時，要把兩個方向一起看，才能知道公司承受什麼風險，以及員工、供應商或社區可能承擔哪些後果。</p>
+<p id="ch07-summary-p2"><a class="location" href="#ch07-summary-p2" aria-label="連結至小結 ¶2">小結 ¶2</a>以海川為例，洪水造成停工時，訂單延後、取消與搶修支出分別影響收入、利潤與現金。查清這些影響後，董事會才能判斷備援投資值不值得做。若要管理排放，則要先確認清冊邊界及基準年，再判斷應改善自家製程、購電，還是與供應商合作。碳費等政策會改變部分投資的成本與誘因；公司能否執行，還要看能源、技術與資料是否到位。氣候揭露把這些判斷與執行結果交給讀者檢視。若復原演練花了五天，原目標是三天，董事會應要求更新財務估算、訂出改善期限，並據實說明仍待處理的風險。</p>
+<p id="ch07-summary-p3"><a class="location" href="#ch07-summary-p3" aria-label="連結至小結 ¶3">小結 ¶3</a>章尾 BP 個案把同一套監督方法用到營運安全與污染治理。當關鍵數據互相矛盾，誰有權叫停？誰能獨立覆核？改善到什麼程度才能繼續？這些問題也把本章帶向第八章。到了勞工、人權與多元平等議題，讀者可以沿用「誰受影響、誰負責、用什麼證據驗證」來判斷，包括供應鏈勞工能否通報問題、企業如何防止傷害，以及補救有沒有真正到達受影響的人。</p>
+<p id="ch07-summary-p4"><a class="location" href="#ch07-summary-p4" aria-label="連結至小結 ¶4">小結 ¶4</a><strong>關鍵術語</strong></p>
+<table><caption id="ch07-table-11"><a class="location" href="#ch07-table-11" aria-label="連結至位置">位置</a>表 7-11　本章關鍵術語及定義</caption>
+<thead>
+<tr>
+<th>術語</th>
+<th>英文</th>
+<th>定義</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>實體風險</td>
+<td>Physical Risk</td>
+<td>氣候變遷引起的極端天氣和長期氣候變化對企業的風險</td>
+</tr>
+<tr>
+<td>轉型風險</td>
+<td>Transition Risk</td>
+<td>從高碳經濟轉向低碳經濟過程中企業面臨的風險</td>
+</tr>
+<tr>
+<td>範疇一／二／三</td>
+<td>Scope 1/2/3</td>
+<td>依報導企業的組織邊界區分直接排放、外購能源間接排放與其他間接排放</td>
+</tr>
+<tr>
+<td>淨零排放</td>
+<td>Net Zero Emissions</td>
+<td>溫室氣體排放量與移除量達到平衡</td>
+</tr>
+<tr>
+<td>內部碳定價</td>
+<td>Internal Carbon Price</td>
+<td>企業內部對碳排放設定的價格</td>
+</tr>
+<tr>
+<td>情境分析</td>
+<td>Scenario Analysis</td>
+<td>評估企業在不同氣候情境下的韌性</td>
+</tr>
+<tr>
+<td>擱淺資產</td>
+<td>Stranded Assets</td>
+<td>因氣候政策或技術變化而提前貶值的資產</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="references"><a class="location" href="#references" aria-label="連結至文獻">文獻</a> 參考文獻</h2>
+<ul>
+<li>GHG Protocol. (2011). <em>Corporate Value Chain (Scope 3) Accounting and Reporting Standard.</em> <a href="https://ghgprotocol.org/corporate-value-chain-scope-3-standard">https://ghgprotocol.org/corporate-value-chain-scope-3-standard</a></li>
+<li>IFRS Foundation. (2023). <em>ISSB and TCFD.</em> <a href="https://www.ifrs.org/sustainability/tcfd/">https://www.ifrs.org/sustainability/tcfd/</a></li>
+<li>IFRS Foundation. (2023). <em>IFRS S2 Climate-related Disclosures.</em> <a href="https://www.ifrs.org/issued-standards/ifrs-sustainability-standards-navigator/ifrs-s2-climate-related-disclosures/">https://www.ifrs.org/issued-standards/ifrs-sustainability-standards-navigator/ifrs-s2-climate-related-disclosures/</a></li>
+<li>IFRS Foundation. (2025). <em>Disclosing information about an entity’s climate-related transition.</em> <a href="https://www.ifrs.org/news-and-events/news/2025/06/ifrs-publishes-guidance-disclosures-transition-plans/">https://www.ifrs.org/news-and-events/news/2025/06/ifrs-publishes-guidance-disclosures-transition-plans/</a></li>
+<li>Science Based Targets initiative. <em>Corporate Net-Zero Standard.</em> <a href="https://sciencebasedtargets.org/corporate-net-zero">https://sciencebasedtargets.org/corporate-net-zero</a></li>
+<li>TCFD. (2017). <em>Recommendations of the Task Force on Climate-related Financial Disclosures.</em> <a href="https://www.fsb-tcfd.org/recommendations/">https://www.fsb-tcfd.org/recommendations/</a></li>
+<li>Tesla. <em>2024 Impact Report.</em> <a href="https://www.tesla.com/ns_videos/2024-extended-version-tesla-impact-report.pdf#page=29">https://www.tesla.com/ns_videos/2024-extended-version-tesla-impact-report.pdf#page=29</a>（車輛生命週期估算）</li>
+<li>European Commission. <em>Price of CBAM certificates.</em> <a href="https://taxation-customs.ec.europa.eu/carbon-border-adjustment-mechanism/price-cbam-certificates_en">https://taxation-customs.ec.europa.eu/carbon-border-adjustment-mechanism/price-cbam-certificates_en</a></li>
+<li>台積電（2023、2025）。<a href="https://pr.tsmc.com/chinese/news/3067">https://pr.tsmc.com/chinese/news/3067</a>、<a href="https://pr.tsmc.com/chinese/news/3227">https://pr.tsmc.com/chinese/news/3227</a></li>
+<li>台達電（2023）。<a href="https://brandnews.deltaww.com/Home/SustainabilityDetail/12470">https://brandnews.deltaww.com/Home/SustainabilityDetail/12470</a>。</li>
+<li>環境部。<a href="https://oaout.moenv.gov.tw/Law/LawContent.aspx?id=GL005511">https://oaout.moenv.gov.tw/Law/LawContent.aspx?id=GL005511</a>。</li>
+<li>環境部（2024、2026）。<a href="https://enews.moenv.gov.tw/moenv-news/zh-tw/News/2756">https://enews.moenv.gov.tw/moenv-news/zh-tw/News/2756</a>、<a href="https://oaout.moenv.gov.tw/laW/LawContent.aspx?id=GL007914">https://oaout.moenv.gov.tw/laW/LawContent.aspx?id=GL007914</a>、<a href="https://carbonfee.moenv.gov.tw/front/info/detail/MoreDetail?id=9b0ff7d0-6f44-f111-a121-005056a16afa">https://carbonfee.moenv.gov.tw/front/info/detail/MoreDetail?id=9b0ff7d0-6f44-f111-a121-005056a16afa</a>。</li>
+</ul>
+<h2 id="exercises"><a class="location" href="#exercises" aria-label="連結至習題">習題</a> 習題</h2>
+<h3 id="section-18">選擇題</h3>
+<ol>
+<li><p id="ch07-exercises-p1"><a class="location" href="#ch07-exercises-p1" aria-label="連結至習題 ¶1">習題 ¶1</a>下列何者屬於氣候變遷的實體風險？</p>
+<ul>
+<li>(A) 碳稅開徵</li>
+<li>(B) 颱風造成的廠房損失</li>
+<li>(C) 綠色技術取代傳統技術</li>
+<li>(D) 消費者偏好轉向低碳產品</li>
+</ul>
+</li>
+<li><p id="ch07-exercises-p2"><a class="location" href="#ch07-exercises-p2" aria-label="連結至習題 ¶2">習題 ¶2</a>碳排放的範疇三（Scope 3）是指：</p>
+<ul>
+<li>(A) 公司直接產生的排放</li>
+<li>(B) 外購電力的間接排放</li>
+<li>(C) 公司價值鏈中的其他間接排放</li>
+<li>(D) 以上皆是</li>
+</ul>
+</li>
+<li><p id="ch07-exercises-p3"><a class="location" href="#ch07-exercises-p3" aria-label="連結至習題 ¶3">習題 ¶3</a>TCFD的四大核心要素不包括：</p>
+<ul>
+<li>(A) 治理</li>
+<li>(B) 策略</li>
+<li>(C) 財務績效</li>
+<li>(D) 風險管理</li>
+</ul>
+</li>
+<li><p id="ch07-exercises-p4"><a class="location" href="#ch07-exercises-p4" aria-label="連結至習題 ¶4">習題 ¶4</a>台灣《氣候變遷因應法》設定的淨零排放目標年份是：</p>
+<ul>
+<li>(A) 2030年</li>
+<li>(B) 2040年</li>
+<li>(C) 2050年</li>
+<li>(D) 2060年</li>
+</ul>
+</li>
+<li><p id="ch07-exercises-p5"><a class="location" href="#ch07-exercises-p5" aria-label="連結至習題 ¶5">習題 ¶5</a>科學基礎減量目標（SBTi）的特性是：</p>
+<ul>
+<li>(A) 由企業自行設定，無需外部驗證</li>
+<li>(B) 目標須符合巴黎協定的減排路徑</li>
+<li>(C) 只涵蓋範疇一的排放</li>
+<li>(D) 只適用於高科技產業</li>
+</ul>
+</li>
+</ol>
+<h3 id="section-19">問答題</h3>
+<ol>
+<li><p id="ch07-exercises-p6"><a class="location" href="#ch07-exercises-p6" aria-label="連結至習題 ¶6">習題 ¶6</a>以海川案或自選企業為例，說明一項氣候風險如何影響利潤或現金。若你是董事，會要求哪些資料、如何處理受影響者的處境，又會用什麼指標追蹤？</p>
+</li>
+<li><p id="ch07-exercises-p7"><a class="location" href="#ch07-exercises-p7" aria-label="連結至習題 ¶7">習題 ¶7</a>碳排放的三個範圍為何？企業如何推動淨零轉型？</p>
+</li>
+<li><p id="ch07-exercises-p8"><a class="location" href="#ch07-exercises-p8" aria-label="連結至習題 ¶8">習題 ¶8</a>說明 TCFD 的建議如何銜接 ISSB 發布的 IFRS S2。海川聲稱「淹水風險已受控，排放年減 10%」，但復原演練花了五天，目標為三天，且部分高耗能製程已外包。參照表 7-7，擬一則董事會決議，交代現有證據能支持哪些說法、還要補查哪些資料、由誰回報，以及何時重審。</p>
+</li>
+<li><p id="ch07-exercises-p9"><a class="location" href="#ch07-exercises-p9" aria-label="連結至習題 ¶9">習題 ¶9</a>舉一項實體或轉型風險，說明它如何影響企業取得融資，並指出貸款方會需要哪些證據。</p>
+</li>
+<li><p id="ch07-exercises-p10"><a class="location" href="#ch07-exercises-p10" aria-label="連結至習題 ¶10">習題 ¶10</a>請分析台灣環境治理的政策架構，並提出改善建議。</p>
+</li>
+</ol>
+<h3 id="section-20">情境題</h3>
+<p id="ch07-exercises-p11"><a class="location" href="#ch07-exercises-p11" aria-label="連結至習題 ¶11">習題 ¶11</a><strong>情境</strong>：你是一家台灣半導體公司的獨立董事。公司最近收到歐盟客戶的要求，必須在一年內完成供應鏈碳盤查，並揭露範疇三碳排放數據。公司管理階層認為這會增加大量成本，建議拒絕這個要求。</p>
+<p id="ch07-exercises-p12"><a class="location" href="#ch07-exercises-p12" aria-label="連結至習題 ¶12">習題 ¶12</a><strong>問題</strong>：</p>
+<ol>
+<li>這個情境涉及本章哪些重要概念？（提示：至少列出三個）</li>
+<li>你會如何回應管理階層的建議？你會如何評估這個要求的影響？</li>
+<li>為回應歐盟客戶的要求，公司應先確認哪些供應商、排放類別與資料品質？若要判斷是否另涉及法定申報義務，還需要知道哪些事實？</li>
+</ol>
+<h3 id="section-21">案例題：台積電的環境治理</h3>
+<p id="ch07-exercises-p13"><a class="location" href="#ch07-exercises-p13" aria-label="連結至習題 ¶13">習題 ¶13</a><strong>公司背景</strong></p>
+<p id="ch07-exercises-p14"><a class="location" href="#ch07-exercises-p14" aria-label="連結至習題 ¶14">習題 ¶14</a>台積電替客戶製造晶片。以一批晶圓為例，廠內製程及廠務系統需要電力，有些製程也使用可能造成溫室氣體排放的氣體。晶圓、化學品與設備由上游供應，從原料生產到運輸也需要能源。這些環節同時存在，因此可把一家半導體代工企業的改善方案依範疇展開，再檢查不同部門是否有足夠的資料。</p>
+<p id="ch07-exercises-p15"><a class="location" href="#ch07-exercises-p15" aria-label="連結至習題 ¶15">習題 ¶15</a>例如，增加再生能源使用，可沿著外購電力對應到範疇二。製程氣體處理則要看設備是否實際運轉，以及處理前後的排放量。向化學品供應商收集排放資料，有助於找出範疇三中值得優先合作的環節。課堂上可選一種措施，寫出預期要改變的排放來源、對應的數字與驗證方式。</p>
+<p id="ch07-exercises-p16"><a class="location" href="#ch07-exercises-p16" aria-label="連結至習題 ¶16">習題 ¶16</a><strong>環境治理目標與作為</strong></p>
+<ul>
+<li>公告 2050 年淨零排放目標。依 2023 年公告，2030 年再生能源使用比例目標為 60%，2040 年全球營運目標為 100%。</li>
+<li>2025 年公告依循 SBTi 推動涵蓋直接、間接與價值鏈排放的減量路徑。</li>
+<li>透過供應商管理推動價值鏈減量。判斷成效需要比對各年度實績、基準年及盤查範圍。</li>
+</ul>
+<p id="ch07-exercises-p17"><a class="location" href="#ch07-exercises-p17" aria-label="連結至習題 ¶17">習題 ¶17</a>（台積電，2023、2025）</p>
+<p id="ch07-exercises-p18"><a class="location" href="#ch07-exercises-p18" aria-label="連結至習題 ¶18">習題 ¶18</a><strong>挑戰</strong></p>
+<ul>
+<li>半導體產業的高能耗與高水耗</li>
+<li>供應鏈的碳排放管理（範疇三）</li>
+<li>國際競爭下的成本壓力</li>
+</ul>
+<p id="ch07-exercises-p19"><a class="location" href="#ch07-exercises-p19" aria-label="連結至習題 ¶19">習題 ¶19</a><strong>問題</strong>：</p>
+<ol>
+<li><p id="ch07-exercises-p20"><a class="location" href="#ch07-exercises-p20" aria-label="連結至習題 ¶20">習題 ¶20</a>把上述目標與作為連到範疇一、二、三。你會要求哪些實績資料來判斷進度？</p>
+</li>
+<li><p id="ch07-exercises-p21"><a class="location" href="#ch07-exercises-p21" aria-label="連結至習題 ¶21">習題 ¶21</a>半導體產業的環境挑戰有哪些？請分析台積電的環境治理策略。</p>
+</li>
+<li><p id="ch07-exercises-p22"><a class="location" href="#ch07-exercises-p22" aria-label="連結至習題 ¶22">習題 ¶22</a>如果你是台積電的獨立董事，你會如何平衡「環境責任」與「商業利益」？</p>
+</li>
+<li><p id="ch07-exercises-p23"><a class="location" href="#ch07-exercises-p23" aria-label="連結至習題 ¶23">習題 ¶23</a>台積電的環境治理模式是否可被其他企業複製？為什麼？</p>
+</li>
+</ol>
+<hr />
+<h2 id="closing"><a class="location" href="#closing" aria-label="連結至章尾">章尾</a> 章尾個案：BP 深水地平線漏油——環境治理的極限測試</h2>
+<blockquote>
+<p id="ch07-closing-p1"><a class="location" href="#ch07-closing-p1" aria-label="連結至章尾 ¶1">章尾 ¶1</a><strong>核心問題：當經濟責任與環境責任衝突時，企業應該如何選擇？</strong></p>
+</blockquote>
+<p id="ch07-closing-p2"><a class="location" href="#ch07-closing-p2" aria-label="連結至章尾 ¶2">章尾 ¶2</a>本案聚焦營運安全與污染治理，用來檢驗前文的治理方法能否應用於其他環境風險：董事會如何讓警訊及時上報、確認作業底線，並查核改善成效。</p>
+<h3 id="section-22">事故前｜誰掌握哪些資訊？</h3>
+<p id="ch07-closing-p3"><a class="location" href="#ch07-closing-p3" aria-label="連結至章尾 ¶3">章尾 ¶3</a>深水地平線（Deepwater Horizon）是一座海上鑽井平台。2010 年 4 月，平台在墨西哥灣的 Macondo 探勘井作業。BP 是油井作業方，Transocean 負責平台作業，另有承包商提供專門服務。探勘階段告一段落後，團隊準備暫時封井，讓平台可以離開，日後再由其他設備接續作業。這時需要確認井下的隔離設施能阻止地層中的油氣進入井內。在多家公司共同作業的現場，一家公司掌握的測試或作業資訊，必須能及時傳到有權決定是否繼續的一方（National Commission, 2011；U.S. Department of the Interior, 2011）。</p>
+<h3 id="section-23">決策時點｜如何解讀相互矛盾的讀數？</h3>
+<p id="ch07-closing-p4"><a class="location" href="#ch07-closing-p4" aria-label="連結至章尾 ¶4">章尾 ¶4</a>現場進行負壓測試，目的是在接近後續作業條件下檢查井是否已隔離。對初學者來說，可以把它理解為「在進一步施工前，先驗證隔離是否可靠」。若放掉壓力後讀數反覆回升，或不同管路出現無法一起解釋的結果，就應檢查隔離或測試本身有沒有問題。調查記錄顯示，鑽管的壓力曾回升至約 1,400 psi。後來另一條管線的測試呈現零壓，但鑽管的高壓仍未得到充分解釋。現場仍將測試視為通過，開始下一步暫時封井作業（National Commission, 2011，第 4.6 節）。</p>
+<p id="ch07-closing-p5"><a class="location" href="#ch07-closing-p5" aria-label="連結至章尾 ¶5">章尾 ¶5</a>請把自己放在事故尚未發生的時點。你只知道兩組讀數矛盾，而且繼續作業會改變井內條件。暫停會增加時間及成本，也可能需要另請人員判讀。繼續則要接受關鍵隔離尚未驗證的風險。在此情境下，管理決策應交代誰能叫停、誰負責獨立覆核，以及哪一項結果須確認後才能繼續。這些是根據調查紀錄提出的課堂問題。</p>
+<h3 id="section-24">後果｜風險如何從平台擴散到海岸？</h3>
+<p id="ch07-closing-p6"><a class="location" href="#ch07-closing-p6" aria-label="連結至章尾 ¶6">章尾 ¶6</a>2010 年 4 月 20 日晚間，油氣進入井內並失去控制，平台爆炸起火，造成 11 人死亡。平台於 4 月 22 日沉沒，外洩持續約 87 天。事故後的清理與復原涉及海域、海岸及多方使用者。對管理者而言，平台上的人命與安全是直接後果。事故擴大後，還須面對污染控制、環境監測、資源復原和損害賠償等長期責任（U.S. Department of the Interior, 2011；U.S. Chemical Safety Board）。</p>
+<p id="ch07-closing-p7"><a class="location" href="#ch07-closing-p7" aria-label="連結至章尾 ¶7">章尾 ¶7</a>這起事件屬於營運安全與污染治理。將它與前面討論的氣候風險放在一起讀，可以練習共同的決策方法：先辨認危害、受影響者和失控路徑，再問哪個訊號必須升級處理，以及用什麼證據確認改善。以 BP 為例，董事會不必操作鑽井設備，但可要求高風險作業訂出驗收條件、跨組織通報方式及暫停權限，並定期檢視重大異常有沒有受到處理。</p>
+<h3 id="section-25">討論問題</h3>
+<ol>
+<li><strong>辨認影響</strong>　兩條管線的讀數有何差異？請沿著「井的隔離失效 → 現場事故 → 場外影響」說明誰可能受影響，以及哪些資料須立即上報。</li>
+<li><strong>確認底線</strong>　哪些訊號應觸發停工？復工前需要哪些證據、由誰確認？</li>
+<li><strong>比較兩個個案</strong>　Tesla 的排放宣稱與 BP 的作業安全，各需要哪一項可查核的指標？董事會收到異常資訊後應採取什麼行動？</li>
+<li><strong>追蹤改善與補救</strong>　提出一項事故後應追蹤的改善措施，寫出負責人、驗證門檻與重審時點。</li>
+</ol>
+<h3 id="section-26">主要參考文獻</h3>
+<ul>
+<li>National Commission on the BP Deepwater Horizon Oil Spill and Offshore Drilling. (2011). <em>Macondo: The Gulf Oil Disaster. Chief Counsel’s Report</em>, section 4.6. <a href="https://www.govinfo.gov/app/details/GOVPUB-PR-PURL-gpo4390">https://www.govinfo.gov/app/details/GOVPUB-PR-PURL-gpo4390</a></li>
+<li>Cherry, M. A., &amp; Sneirson, J. F. (2011). Beyond profit: Rethinking corporate social responsibility and greenwashing after the BP oil disaster. <em>Tulane Law Review, 85</em>(4), 983. <a href="https://scholarship.law.slu.edu/faculty/380/">https://scholarship.law.slu.edu/faculty/380/</a></li>
+<li>U.S. Department of the Interior. (2011). <em>Gulf Coast Oil Spill Investigation Report.</em> <a href="https://www.doi.gov/ocl/hearings/112/OilSpillInvestigation_101311">https://www.doi.gov/ocl/hearings/112/OilSpillInvestigation_101311</a></li>
+<li>U.S. Chemical Safety Board. <em>Macondo Blowout and Explosion.</em> <a href="https://www.csb.gov/macondo-blowout-and-explosion/">https://www.csb.gov/macondo-blowout-and-explosion/</a></li>
+</ul>
+<blockquote>
+<p id="ch07-closing-p8"><a class="location" href="#ch07-closing-p8" aria-label="連結至章尾 ¶8">章尾 ¶8</a><strong>本章承後</strong>　BP 案提醒我們，第一線人員能否提出警訊、企業是否追蹤補救，都會影響治理成效。第八章把這些問題延伸到員工與供應鏈勞工，討論勞工權益、人權盡職調查與多元平等。</p>
+</blockquote>
+</main>
+<div class="font-controls" role="group" aria-label="教材閱讀工具" hidden>
+  <button type="button" id="font-smaller" aria-label="縮小字級">A−</button>
+  <output id="font-level" aria-live="polite" aria-label="目前字級比例">100%</output>
+  <button type="button" id="font-larger" aria-label="放大字級">A＋</button>
+  <label class="location-option"><input id="show-locations" type="checkbox"> 位置標記</label>
+</div>
+<script>
+(() => {
+  const controls = document.querySelector('.font-controls');
+  const smaller = document.getElementById('font-smaller');
+  const larger = document.getElementById('font-larger');
+  const level = document.getElementById('font-level');
+  const key = 'ch07-zh-font-percent';
+  const minimum = 80;
+  const maximum = 160;
+  const step = 10;
+  let percent = 100;
+
+  try {
+    const saved = Number(localStorage.getItem(key));
+    if (saved >= minimum && saved <= maximum && saved % step === 0) percent = saved;
+  } catch {
+    // Some file viewers do not allow local storage.
+  }
+
+  function applySize() {
+    document.documentElement.style.fontSize = percent + '%';
+    level.textContent = percent + '%';
+    smaller.disabled = percent <= minimum;
+    larger.disabled = percent >= maximum;
+  }
+
+  function adjust(change) {
+    percent = Math.min(maximum, Math.max(minimum, percent + change));
+    applySize();
+    try { localStorage.setItem(key, String(percent)); } catch {}
+  }
+
+  smaller.addEventListener('click', () => adjust(-step));
+  larger.addEventListener('click', () => adjust(step));
+  applySize();
+  const locations = document.getElementById('show-locations');
+  locations.addEventListener('change', () => {
+    document.body.classList.toggle('show-locations', locations.checked);
+  });
+  controls.hidden = false;
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 7. What Do We Owe the Environment?</title>
+<style>
+:root{--ink:#202e32;--teal:#12635e;--blue:#234d77;--plum:#6c355b;--line:#cad8d6;--paper:#fff}
+*{box-sizing:border-box}body{margin:0;background:#eef5f3;color:var(--ink);font:1.0625rem/1.8 "Noto Sans TC","Microsoft JhengHei",sans-serif}
+main{max-width:960px;margin:2rem auto;padding:clamp(1rem,4vw,3.25rem);background:var(--paper);border-top:.35rem solid var(--teal)}
+h1,h2,h3{line-height:1.42;scroll-margin-top:1rem}h1{font-size:clamp(1.6rem,4vw,2.2rem);color:#153c45}h2{font-size:1.5rem;color:var(--teal);border-bottom:2px solid var(--line);padding-bottom:.35rem;margin-top:2.2rem}h3{color:var(--blue);margin-top:1.65rem}p{margin:.8rem 0}
+a{color:var(--blue);text-underline-offset:.18em;overflow-wrap:anywhere}strong{color:var(--teal)}blockquote{margin:1.15rem 0;padding:.15rem 1rem;border-left:.28rem solid var(--teal);background:#edf7f5}blockquote.think{border-color:var(--plum);background:#faf0f6}blockquote.think strong{color:var(--plum)}
+#opening,#closing{color:var(--plum)}#toc+ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.35rem 1rem;padding:1rem 1rem 1rem 2rem;background:#edf4fa}
+table{border-collapse:collapse;width:100%;margin:1.1rem 0;font-size:.95em}th,td{border:1px solid var(--line);padding:.55rem .65rem;text-align:left;vertical-align:top;overflow-wrap:anywhere}th{background:#edf4fa;color:var(--blue)}tr:nth-child(even) td{background:#f8fbfa}hr{border:0;border-top:1px solid var(--line);margin:1.65rem 0}
+.boundary-figure{margin:1.3rem 0;padding:1rem 1.15rem;border:1px solid var(--line);border-radius:.65rem;background:#f4faf8}.boundary-figure figcaption{color:var(--teal);font-weight:700;font-size:1.15em}.life-stages,.scope-cards{display:grid;gap:.6rem;padding:0;list-style:none}.life-stages{grid-template-columns:repeat(4,minmax(0,1fr))}.scope-cards{grid-template-columns:repeat(3,minmax(0,1fr))}.life-stages li,.scope-cards li{padding:.55rem .7rem;background:#e1f1ed;border-radius:.35rem}.life-stages{counter-reset:stage}.life-stages li::before{counter-increment:stage;content:counter(stage) ". ";font-weight:700;color:var(--teal)}.scope-cards li{background:#e9f1fa}.scope-cards li:nth-child(3){background:#f6eaf2}.scope-cards strong{display:block;color:var(--blue)}
+@media(max-width:600px){main{margin:0}#toc+ul,.scope-cards{grid-template-columns:1fr}.life-stages{grid-template-columns:repeat(2,minmax(0,1fr))}th,td{padding:.35rem}}
+@media print{body,main{margin:0;background:#fff}main{padding:0;max-width:none}h2,h3{break-after:avoid}figure,blockquote{break-inside:avoid}}
+
+table caption{caption-side:top;text-align:left;font-weight:700;color:var(--blue);padding:0 0 .4rem}.boundary-figure figcaption{margin-top:.85rem}
+
+:root{--ink:#24324b;--teal:#08645c;--blue:#245391;--violet:#663b87;--amber:#80500d;--berry:#923654}
+body{background:linear-gradient(145deg,#e9f7f4,#f2f0fc 53%,#fff4e5);overflow-wrap:anywhere}
+main{border-color:#8fcbbc;border-radius:.8rem}
+h1{background:linear-gradient(110deg,#ddf4ee,#ece8fa 72%,#fff2dc);padding:.6em .7em;border-radius:.5rem;color:#21345a}
+h2{border-inline-start:.25em solid currentColor;padding-inline-start:.55em}
+#risk{color:var(--blue)}#emissions{color:var(--violet)}#disclosure{color:var(--teal)}#taiwan{color:var(--amber)}#opening,#closing{color:var(--berry)}
+#toc+ul{border:1px solid #c8deec;border-radius:.5rem;background:#eef7fc}
+.focus-question{color:var(--berry)}.focus-concept{color:var(--teal)}.focus-evidence{color:var(--blue)}
+blockquote:has(.focus-question){background:#fcf0f4;border-color:var(--berry)}
+blockquote.think{background:#fff5e5;border-color:var(--amber)}blockquote.think strong{color:var(--amber)}
+.life-stages li:nth-child(2){background:#eaf1fb}.life-stages li:nth-child(3){background:#f1eafb}.life-stages li:nth-child(4){background:#fff1da}
+.location{display:none;font-size:.8rem;font-weight:650;line-height:1.4;color:#075c57;background:#e7f5f2;padding:.15em .45em;border-radius:.25rem;margin-inline-end:.45em;vertical-align:middle;white-space:nowrap}
+body.show-locations .location{display:inline-block}
+:target{outline:2px solid #168477;outline-offset:.18rem;scroll-margin-top:1rem}
+figcaption[id],caption[id],p[id]{scroll-margin-top:1rem}
+@media(max-width:600px){main{border-radius:0}.show-locations p .location{display:table;margin-bottom:.3rem}}
+@media print{body,main,h1{background:#fff}.location{display:none!important}}
+
+.font-controls { position: fixed; z-index: 5; right: max(.65rem, env(safe-area-inset-right)); bottom: max(.65rem, env(safe-area-inset-bottom)); display: grid; grid-template-columns: auto auto auto; align-items: center; max-width: calc(100% - 1.3rem); gap: 4px; padding: 4px; border: 1px solid #9fb5c3; border-radius: 12px; background: #fff; color: #153b5b; box-shadow: 0 3px 14px #153b5b25; font-size: 15px; }
+.font-controls[hidden] { display: none; }
+.font-controls .location-option { grid-column: 1 / -1; justify-content: center; min-height: 44px; padding-inline: 6px; font-size: inherit; }
+.font-controls button { min-width: 44px; min-height: 44px; border: 0; border-radius: 8px; background: #eaf4ff; color: #153b5b; font: 700 16px system-ui, sans-serif; cursor: pointer; }
+.font-controls button:disabled { opacity: .45; cursor: default; }
+.font-controls output { min-width: 4ch; text-align: center; font-variant-numeric: tabular-nums; }
+body:has(.font-controls:not([hidden])) main { padding-bottom: calc(104px + env(safe-area-inset-bottom)); }
+@media print { .font-controls { display: none; } }
+
+.chapter-navigation{margin:1.3rem 0 2rem;padding:.9rem 1rem;background:#eef7fc;border:1px solid #c8deec;border-radius:.6rem}.chapter-navigation #toc{margin:0 0 .45rem;border:0;padding:0;font-size:1.28rem}.toc-group+.toc-group{border-top:1px solid #c8deec;margin-top:.4rem;padding-top:.45rem}.toc-group h3{margin:0;font-size:.9rem;color:#345870}.toc-group ul{list-style:none;margin:.12rem 0;padding:0;display:block}.toc-group a{display:block;padding:.21rem .4rem;text-decoration:none}.toc-group a:hover,.toc-group a:focus-visible{background:#dbeefa;text-decoration:underline;border-radius:.25rem}
+</style>
+<style>.print-boundary{margin:1em 0;padding:.7em;background:#f3f8fb;border:1px solid #c8deec;border-radius:.45rem}.boundary-band{padding:.55em;border-inline-start:3px solid #408878}.boundary-band+.boundary-band{margin-top:.45em;background:#f4eef9;border-color:#715090}.print-life{margin:.3em 0 0}.print-scopes{display:grid;grid-template-columns:5em 1fr;gap:.2em .65em;margin:.4em 0 0}.print-scopes dt{font-weight:700}.print-scopes dd{margin:0}.print-boundary figcaption{margin-top:.55em;color:#245391;font-weight:700}caption,a{overflow-wrap:anywhere}</style></head>
+<body>
+<main><h1 id="chapter-7.what-do-we-owe-the-environment-climate-risk-and-environmental-governance">Chapter 7. What Do We Owe the Environment? Climate Risk and Environmental Governance</h1>
+<nav class="chapter-navigation" aria-labelledby="toc"><h2 id="toc">Contents</h2><div class="toc-group"><h3>Opening case</h3><ul><li><a href="#opening">Opening case: Tesla</a></li></ul></div><div class="toc-group"><h3>Sections</h3><ul><li><a href="#risk">Section 1. Climate risk and financial consequences</a></li><li><a href="#emissions">Section 2. Emissions inventories and net zero</a></li><li><a href="#disclosure">Section 3. Climate disclosure</a></li><li><a href="#taiwan">Section 4. Environmental governance in Taiwan</a></li></ul></div><div class="toc-group"><h3>Review and application</h3><ul><li><a href="#summary">Chapter summary</a></li><li><a href="#references">References</a></li><li><a href="#exercises">Exercises</a></li><li><a href="#closing">Closing case: Deepwater Horizon</a></li></ul></div></nav>
+<h2 id="opening"><a class="location" href="#opening" aria-label="Link to Opening">Opening</a> Opening Case: Tesla and the Environmental Governance of Electric Vehicles</h2>
+<p id="en-opening-p1"><a class="location" href="#en-opening-p1" aria-label="Link to ¶1">¶1</a>Battery electric vehicles produce no tailpipe emissions from burning fuel while driving. Manufacturing the batteries and vehicles, and generating the electricity to charge them, can still produce greenhouse gas emissions. Tesla's <em>2024 Impact Report</em> estimates life-cycle vehicle emissions. Before judging whether a model produces fewer emissions, check which production and use stages the estimate covers and what electricity sources it assumes (Tesla, <em>2024 Impact Report</em>).</p>
+<p id="en-opening-p2"><a class="location" href="#en-opening-p2" aria-label="Link to ¶2">¶2</a>The result also depends on the purpose of the comparison. To compare two vehicles, hold distance and driving conditions constant. To compare an electric car with public transit, use emissions per passenger-kilometre and state the assumed occupancy. Figures expressed in different units cannot be compared directly.</p>
+<p id="en-opening-p3"><a class="location" href="#en-opening-p3" aria-label="Link to ¶3">¶3</a>Vehicle manufacturers also need to understand other environmental effects in their supply chains. Extracting and processing battery materials can affect water use, wastewater discharges, and local ecosystems. Each of those effects needs separate investigation.</p>
+<p id="en-opening-p4"><a class="location" href="#en-opening-p4" aria-label="Link to ¶4">¶4</a><strong>Boardroom scenario (classroom exercise).</strong> Suppose management wants to claim that an electric vehicle produces fewer emissions in a particular commuting scenario. The board has only the vehicle's electricity consumption figure. What manufacturing, electricity, and occupancy data would directors need before approving the claim?</p>
+<p id="en-opening-p5"><a class="location" href="#en-opening-p5" aria-label="Link to ¶5">¶5</a>Suppose the company also depends heavily on a battery supplier whose emissions and water data are incomplete. Which orders could be affected by a supply disruption or stricter low-carbon procurement requirements? What should directors investigate first, and what evidence should they use to track improvement?</p>
+<blockquote>
+<p id="en-opening-p6"><a class="location" href="#en-opening-p6" aria-label="Link to ¶6">¶6</a><strong>Core question.</strong> When an environmental claim depends on the entire supply chain, how should a board decide which environmental impacts and operational risks to address first, what action to take, and what evidence supports its public reporting?</p>
+</blockquote>
+<p id="en-opening-p7"><a class="location" href="#en-opening-p7" aria-label="Link to ¶7">¶7</a><strong>How this chapter builds on Chapter 6.</strong> The Volkswagen case asked readers to identify minimum standards of responsibility, compare options, and verify improvements after a credible warning. This chapter applies that method to climate risk. The board must consider both the company's effects on the environment and the implications of climate change and the low-carbon transition for operations and finances. Those findings inform action, monitoring, and disclosure.</p>
+<p id="en-opening-p8"><a class="location" href="#en-opening-p8" aria-label="Link to ¶8">¶8</a><strong>Learning objectives.</strong> Work through four decisions arising from the same board review.</p>
+<table><caption id="en-table-1"><a class="location" href="#en-table-1" aria-label="Link to Link">Link</a> Table 7-1. Questions from the opening case and learning objectives</caption>
+<thead>
+<tr>
+<th>Question raised by the case</th>
+<th>What you will be able to do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>How could a supply disruption or low-carbon procurement requirement affect the company?</td>
+<td><strong>Section 1. Assess risk.</strong> Explain how a physical or transition risk affects operations, profit, or cash, and identify who else the board should consider.</td>
+</tr>
+<tr>
+<td>Should the company examine suppliers, factories, or customer charging, and where should reductions begin?</td>
+<td><strong>Section 2. Set boundaries and compare measures.</strong> Distinguish a product life cycle from a corporate inventory, classify Scope 1, 2, and 3 emissions, and compare options for reducing them.</td>
+</tr>
+<tr>
+<td>How can we tell who is accountable, whether action is working, and whether public claims are supported?</td>
+<td><strong>Section 3. Evaluate disclosure.</strong> Explain how the TCFD recommendations relate to IFRS S2 and use four disclosure areas to identify the evidence directors should request.</td>
+</tr>
+<tr>
+<td>What rules and implementation constraints would a company face in Taiwan?</td>
+<td><strong>Section 4. Evaluate policy.</strong> Assess how coverage, incentives, and implementation capacity affect a company and identify evidence for judging a policy's results.</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="risk"><a class="location" href="#risk" aria-label="Link to §1">§1</a> Section 1. How Does Climate Change Become a Financial Risk?</h2>
+<p id="en-risk-p1"><a class="location" href="#en-risk-p1" aria-label="Link to ¶1">¶1</a><strong>Purpose of this section.</strong> The opening case begins with an emissions claim and quickly raises operating questions. This section shows how climate events and the low-carbon transition affect deliveries, costs, and cash. You will use the Haichuan case to compare responses and account for the people affected by a board decision.</p>
+<p id="en-risk-p2"><a class="location" href="#en-risk-p2" aria-label="Link to ¶2">¶2</a>Chapter 6 began with the external effects of business activity, such as greenhouse gas emissions from a factory. Here we also ask how climate change and the low-carbon transition affect the business itself. Heavy rain may close a factory and a carbon fee may raise its operating costs. Directors should still consider who is affected by environmental harm and how to reduce it, even when it has yet to appear in the company's income statement.</p>
+<blockquote>
+<p id="en-risk-p3"><a class="location" href="#en-risk-p3" aria-label="Link to ¶3">¶3</a><strong>Financial impact pathway.</strong> Heavy rain and flooding → production stoppage → delayed shipments → deferred revenue or higher costs from missed contractual commitments.</p>
+</blockquote>
+<h3 id="types-of-climate-risk">1. Types of Climate Risk</h3>
+<p id="en-risk-p4"><a class="location" href="#en-risk-p4" aria-label="Link to ¶4">¶4</a>Risk concerns <strong>what may happen and how serious the consequences could be</strong>. Start with three questions. What hazard or change might occur? Which people, facilities, or transactions are exposed? How vulnerable are they, and what alternatives does the company have? Two factories may face the same heavy rain. A low-lying factory with underground electrical equipment and no backup may face a greater risk of shutdown. Exposure, vulnerability, and response capacity shape the consequences of the same hazard.</p>
+<p id="en-risk-p5"><a class="location" href="#en-risk-p5" aria-label="Link to ¶5">¶5</a>The TCFD (2017) distinguishes <strong>physical risk</strong> and <strong>transition risk</strong>. The chapter follows Haichuan, a fictional precision-parts manufacturer in Taiwan. It exports some of its output, operates one main factory, and relies on a single supplier for some raw materials.</p>
+<p id="en-risk-p6"><a class="location" href="#en-risk-p6" aria-label="Link to ¶6">¶6</a><strong>Physical risk | Weather events and long-term climate shifts</strong></p>
+<p id="en-risk-p7"><a class="location" href="#en-risk-p7" aria-label="Link to ¶7">¶7</a>Acute risks arise from specific events such as typhoons, floods, or heatwaves. Suppose a typhoon shuts down Haichuan's main supplier. Haichuan's factory remains dry, but its safety stock lasts only three days. If the supplier still cannot ship on day four, Haichuan may have to cut production. To assess the risk, it needs the supplier's recovery time, the time required to qualify substitute materials, and the share of delayed orders it could fulfil later.</p>
+<p id="en-risk-p8"><a class="location" href="#en-risk-p8" aria-label="Link to ¶8">¶8</a>Chronic risks arise from gradually changing conditions. If summers have grown hotter over several years, the factory may need more electricity to maintain the same indoor temperature, and cooling equipment may approach its operating limits. People working outdoors or in hot areas may need changes to shifts and rest breaks. One site can face both forms of risk. A heatwave may require schedule changes this week, while sustained warming may change the specifications and budget for future cooling equipment. Evaluating long-term change requires multiple years of data and explicit scenario assumptions.</p>
+<p id="en-risk-p9"><a class="location" href="#en-risk-p9" aria-label="Link to ¶9">¶9</a><strong>Transition risk | Changes in policy, technology, and markets</strong></p>
+<p id="en-risk-p10"><a class="location" href="#en-risk-p10" aria-label="Link to ¶10">¶10</a>Suppose Haichuan's main process runs on gas. Higher emissions charges could increase operating expenses (<strong>policy risk</strong>). More energy-efficient equipment could give competitors a cost advantage and shorten the useful economic life of Haichuan's equipment (<strong>technology risk</strong>). A major customer could introduce product emissions into its procurement scoring and decline to renew Haichuan's contract if the company cannot provide data (<strong>market risk</strong>). Customers could lose confidence in a claim of major emissions reductions if the company cannot explain its base year or boundary (<strong>reputational risk</strong>). These categories can overlap when, for example, a buyer's conditions reflect policy or its own targets.</p>
+<p id="en-risk-p11"><a class="location" href="#en-risk-p11" aria-label="Link to ¶11">¶11</a>The transition can also create opportunities. Lower energy use per unit and credible emissions data may cut costs or improve eligibility to bid. Check those benefits against actual orders, energy spending, investment costs, and the timing of any gains.</p>
+<h3 id="the-financial-consequences-of-climate-risk">2. The Financial Consequences of Climate Risk</h3>
+<p id="en-risk-p12"><a class="location" href="#en-risk-p12" aria-label="Link to ¶12">¶12</a>When directors hear that a factory is exposed to flooding, they also need to know <strong>what would stop, how long recovery would take, which amounts would be affected, and when cash would be needed</strong>. A single flood can affect revenue, costs, assets, and financing. Tracing each pathway helps compare responses and avoid double counting.</p>
+<table><caption id="en-table-2"><a class="location" href="#en-table-2" aria-label="Link to Link">Link</a> Table 7-2. Financial consequences of climate risk and evidence to investigate</caption>
+<thead>
+<tr>
+<th>Area</th>
+<th>Pathway from event to financial effect</th>
+<th>Relevant evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Revenue</strong></td>
+<td>Customers may accept late deliveries, cancel orders, or switch suppliers. Each outcome affects current-period and full-year revenue differently.</td>
+<td>Delivery terms, tolerable delays, and capacity to make up lost production</td>
+</tr>
+<tr>
+<td><strong>Costs and cash</strong></td>
+<td>Cleanup, repairs, outsourcing, or emergency freight may cost more. Payments needed to restart can precede insurance proceeds.</td>
+<td>Payment dates, deductibles, and likely settlement dates</td>
+</tr>
+<tr>
+<td><strong>Assets</strong></td>
+<td>Damage or deteriorating operating conditions can reduce recoverable value. The applicable accounting rules govern whether to recognise impairment.</td>
+<td>Carrying amount, useful life, future cash flows, and alternative uses</td>
+</tr>
+<tr>
+<td><strong>Financing</strong></td>
+<td>If a lender expects a shutdown to affect debt service, it may request evidence or collateral, or change lending terms.</td>
+<td>Debt maturities, available facilities, insurance, and recovery plans</td>
+</tr>
+</tbody>
+</table>
+<p id="en-risk-p13"><a class="location" href="#en-risk-p13" aria-label="Link to ¶13">¶13</a><strong>Worked example | How much revenue does a three-day shutdown affect?</strong> Consider a different scenario in which floodwater enters the electrical room at Haichuan's own factory. Scheduled shipments of NT$1 million per day give NT$3 million in affected orders. Orders worth NT$2 million can be delivered the following month, while NT$1 million is cancelled. If the contract allows payment only after delivery, receipts on the NT$2 million are delayed. The cancelled orders represent lost sales. Haichuan also spends NT$400,000 on emergency repairs. Profit and cash require separate calculations. All figures are classroom assumptions.</p>
+<p id="en-risk-p14"><a class="location" href="#en-risk-p14" aria-label="Link to ¶14">¶14</a><strong>Why do three questions produce three different numbers?</strong> Suppose cancelled orders would have incurred NT$600,000 in materials and other avoidable costs. If delayed orders are fulfilled the next month on the original terms, lost profit on the cancellations is about NT$400,000. Add NT$400,000 in emergency repairs, and estimated profit falls by NT$800,000. The calculation excludes contractual penalties, insurance proceeds, and other incremental costs.</p>
+<p id="en-risk-p15"><a class="location" href="#en-risk-p15" aria-label="Link to ¶15">¶15</a>Now consider timing. Suppose the NT$2 million of delayed receipts move from the end of this month to the end of next month, while the NT$400,000 in repair costs must be paid this month. Those two changes alone leave NT$2.4 million less cash than planned at month-end. The calculation excludes cash receipts and outlays associated with the cancelled orders. Directors use the profit estimate to judge the size of the loss and the cash forecast to see whether the company can pay wages and suppliers until receipts resume. If a loan is nearing maturity, management should also show the due date, available credit, and minimum cash balance under different scenarios.</p>
+<table><caption id="en-table-3"><a class="location" href="#en-table-3" aria-label="Link to Link">Link</a> Table 7-3. Three measures of the financial effect of a three-day shutdown</caption>
+<thead>
+<tr>
+<th>Measure</th>
+<th style="text-align: right;">Amount</th>
+<th>Basis for comparison</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Orders affected</td>
+<td style="text-align: right;">NT$3 million</td>
+<td>Three days of scheduled orders, including NT$2 million deferred and NT$1 million cancelled</td>
+</tr>
+<tr>
+<td>Estimated decline in profit</td>
+<td style="text-align: right;">NT$800,000</td>
+<td>Across the two months: NT$1 million lost sales, less NT$600,000 in avoided costs, plus NT$400,000 in repairs</td>
+</tr>
+<tr>
+<td>Decline in month-end cash available</td>
+<td style="text-align: right;">NT$2.4 million</td>
+<td>Counts only NT$2 million in deferred receipts and NT$400,000 paid for repairs this month</td>
+</tr>
+</tbody>
+</table>
+<p id="en-risk-p16"><a class="location" href="#en-risk-p16" aria-label="Link to ¶16">¶16</a>Asset and financing effects can last longer. An isolated flood may mainly cause repairs and a temporary stoppage. Repeated flooding can reduce the time equipment can operate reliably, leading the company to reassess the site's recoverable value. Changes to collateral requirements or credit terms can then affect financing costs and available borrowing. Transition risk can follow a similar pathway. If a buyer makes carbon data a renewal condition, Haichuan should establish which orders and dates are affected and estimate the cost of inventorying emissions and making improvements. If equipment will retire early, assess its remaining value. Separate immediate spending, changes in future revenue, and changes to the expected return on investment.</p>
+<p id="en-risk-p17"><a class="location" href="#en-risk-p17" aria-label="Link to ¶17">¶17</a>Companies can pursue both <strong>mitigation</strong> and <strong>adaptation</strong>. Reducing energy and process emissions is mitigation. Improving flood protection and backup capacity is adaptation. Directors can track annual emissions and recovery times to assess these two sets of measures.</p>
+<h3 id="how-should-the-board-decide-and-to-whom-is-the-company-accountable">3. How Should the Board Decide, and to Whom Is the Company Accountable?</h3>
+<p id="en-risk-p18"><a class="location" href="#en-risk-p18" aria-label="Link to ¶18">¶18</a>Suppose management proposes moving electrical equipment above expected flood levels, increasing inventory, or qualifying a second supplier. These measures address different vulnerabilities. Raising equipment addresses flooding at Haichuan's own factory. Inventory buys time. A backup supplier needs qualification and may be located in the same flood-prone region. <strong>Directors should ask what each option addresses, which financial assumptions it rests on, and which impacts remain.</strong> They can use the same time horizon to compare expenditure, days of downtime avoided, and funding needs, then record the assumptions in the decision.</p>
+<p id="en-risk-p19"><a class="location" href="#en-risk-p19" aria-label="Link to ¶19">¶19</a>Return to Chapter 6's question. <strong>Who bears the consequences of the decision?</strong> If Haichuan rushes production to avoid penalties, it must consider workers' safety, workload, and rest. If it delays payments to preserve cash, suppliers may bear greater financial pressure. A pollution incident calls for identifying affected communities and ecosystems, investigating harm, taking mitigation and remediation measures, and checking results. CSR asks how a company causes, worsens, or reduces effects borne by others, even when those effects do not yet appear in its accounts.</p>
+<table><caption id="en-table-4"><a class="location" href="#en-table-4" aria-label="Link to Link">Link</a> Table 7-4. Haichuan's board decisions and the supporting record</caption>
+<thead>
+<tr>
+<th>Step</th>
+<th>What to record</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Identify impacts</td>
+<td>Record stoppage and liquidity risks as well as effects on workers, suppliers, customers, and neighbouring communities.</td>
+</tr>
+<tr>
+<td>Establish minimum conditions</td>
+<td>Define safe restart and pollution-control conditions. Ask how management will maintain safety and compliance during expedited production and procurement.</td>
+</tr>
+<tr>
+<td>Compare options</td>
+<td>Compare investment costs, time to restore supply, cash needs, consequences for affected people, and remaining risks.</td>
+</tr>
+<tr>
+<td>Assign and monitor</td>
+<td>Assign engineering to verify protection and backup capacity, finance to monitor cash and credit, and HR or procurement to report impacts on workers and suppliers. Set reporting deadlines and review triggers.</td>
+</tr>
+</tbody>
+</table>
+<p id="en-risk-p20"><a class="location" href="#en-risk-p20" aria-label="Link to ¶20">¶20</a>For example, the board might require a backup drill to restore the key production line within three days and ask for tests before and after improvements. If recovery takes five days, management should propose corrective measures and recalculate delayed orders and cash gaps. Directors should also ask how worker safety incidents or serious supplier impacts are being addressed. Those records support the disclosures discussed in Section 3 by showing accountability, action, and evidence of results.</p>
+<blockquote>
+<p id="en-risk-p21"><a class="location" href="#en-risk-p21" aria-label="Link to ¶21">¶21</a><strong>Reflect.</strong> Haichuan can fund only one measure first. Choose between raising the electrical equipment, increasing safety stock, and qualifying a second supplier. Trace how it reduces a financial risk, identify the people affected and the minimum standards the company must uphold, then propose one indicator the board could verify.</p>
+</blockquote>
+<hr />
+<h2 id="emissions"><a class="location" href="#emissions" aria-label="Link to §2">§2</a> Section 2. What Are Scope 1, 2, and 3 Emissions, and How Do Companies Move Toward Net Zero?</h2>
+<p id="en-emissions-p1"><a class="location" href="#en-emissions-p1" aria-label="Link to ¶1">¶1</a><strong>Purpose of this section.</strong> Section 1 explained why climate risk calls for action. To reduce emissions, a company must know where they occur and who has the data. We return to Tesla's product comparison, then use Haichuan to see how a corporate inventory informs choices about reductions.</p>
+<h3 id="the-three-emissions-scopes">1. The Three Emissions Scopes</h3>
+<p id="en-emissions-p2"><a class="location" href="#en-emissions-p2" aria-label="Link to ¶2">¶2</a>A greenhouse gas inventory asks how much was emitted in connection with the company's operations and value chain over a period. Start by deciding which facilities and activities to include. Then gather data such as fuel use, electricity readings, and purchased quantities. Emissions can be measured or estimated. A common estimating method multiplies <strong>activity data by an emissions factor</strong>. Carbon dioxide equivalent (CO₂e) expresses the warming effects of different greenhouse gases in a common unit.</p>
+<p id="en-emissions-p3"><a class="location" href="#en-emissions-p3" aria-label="Link to ¶3">¶3</a>Suppose one Haichuan facility buys 100,000 kWh of electricity in a year. At a hypothetical factor of 0.5 kg CO₂e per kWh, the estimate is 50,000 kg, or 50 metric tonnes CO₂e. In a real inventory, verify the applicable factor, reporting year, and method. If electricity use stays flat but the factor falls, the estimate can also fall. Management should explain whether that change reflects efficiency, electricity sourcing, or a change to the factor.</p>
+<p id="en-emissions-p4"><a class="location" href="#en-emissions-p4" aria-label="Link to ¶4">¶4</a>The GHG Protocol defines three scopes based on the reporting company's relationship to the emissions source. The table takes Haichuan's perspective.</p>
+<table><caption id="en-table-5"><a class="location" href="#en-table-5" aria-label="Link to Link">Link</a> Table 7-5. The three scopes of corporate greenhouse gas emissions</caption>
+<thead>
+<tr>
+<th>Scope</th>
+<th>Definition</th>
+<th>Examples</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Scope 1</strong></td>
+<td>Direct emissions</td>
+<td>Stationary combustion, vehicle fuel use, and process emissions from sources the company owns or controls</td>
+</tr>
+<tr>
+<td><strong>Scope 2</strong></td>
+<td>Indirect emissions from purchased energy</td>
+<td>Purchased electricity, steam, heating, or cooling</td>
+</tr>
+<tr>
+<td><strong>Scope 3</strong></td>
+<td>Other indirect emissions</td>
+<td>Upstream purchased materials and business travel, and downstream use and end-of-life treatment of sold products</td>
+</tr>
+</tbody>
+</table>
+<figure class="print-boundary" aria-labelledby="boundary-caption"><div class="boundary-band"><strong>Product life cycle | Where do emissions occur?</strong><p class="print-life">Raw materials and battery → Vehicle assembly → Charging and use → End of life and recycling</p></div><div class="boundary-band"><strong>Corporate inventory | Vehicle manufacturer’s perspective</strong><dl class="print-scopes"><dt>Scope 1</dt><dd>Natural gas burned in its own factory</dd><dt>Scope 2</dt><dd>Electricity purchased for its factory</dd><dt>Scope 3</dt><dd>Purchased battery production and charging of sold vehicles</dd></dl></div><figcaption id="boundary-caption"><a class="location" href="#boundary-caption" aria-label="Link to Link">Link</a> Figure 7-1. Two emissions boundaries for the same electric vehicle</figcaption></figure>
+<p id="en-emissions-p5"><a class="location" href="#en-emissions-p5" aria-label="Link to ¶5">¶5</a>Electricity generation for charging sold vehicles can fall under the manufacturer's Scope 3 category for use of sold products. For a business that purchases electricity to charge its own vehicle fleet, the same electricity use may fall under that business's Scope 2. Identify the reporting entity before classifying emissions (GHG Protocol, 2011).</p>
+<p id="en-emissions-p6"><a class="location" href="#en-emissions-p6" aria-label="Link to ¶6">¶6</a>Apply the same logic at Haichuan. Gas burned by equipment the company operates goes into Scope 1. Purchased electricity goes into Scope 2. Emissions from making raw materials Haichuan purchases go into Scope 3. Gas burned in a supplier's boiler is Scope 1 for that supplier. Each inventory uses the reporting company's boundary. Adding inventories from across a supply chain requires accounting for overlapping activities.</p>
+<p id="en-emissions-p7"><a class="location" href="#en-emissions-p7" aria-label="Link to ¶7">¶7</a>To verify progress, directors can ask for the <strong>inventory boundary, base year, measurement method, and annual results</strong>. The base year is the starting point for comparisons. Buying a factory or outsourcing a process can shift the boundary. Readers should ask whether the comparison uses a consistent boundary, which emissions moved from operations into the supply chain, and whether the energy required to produce one unit actually fell.</p>
+<h3 id="net-zero-transition-strategies">2. Net-Zero Transition Strategies</h3>
+<p id="en-emissions-p8"><a class="location" href="#en-emissions-p8" aria-label="Link to ¶8">¶8</a><strong>1. Science-based targets</strong></p>
+<p id="en-emissions-p9"><a class="location" href="#en-emissions-p9" aria-label="Link to ¶9">¶9</a>The Science Based Targets initiative (SBTi) provides criteria for companies to set emissions reduction targets and seek validation. Science-based targets guide reductions towards pathways consistent with climate goals. Companies first inventory emissions, then determine coverage using the applicable criteria, target period, and sector requirements. When reading an announcement, distinguish a commitment to set a target, a validated target, and actual emissions reductions.</p>
+<p id="en-emissions-p10"><a class="location" href="#en-emissions-p10" aria-label="Link to ¶10">¶10</a><strong>2. Internal carbon pricing</strong></p>
+<p id="en-emissions-p11"><a class="location" href="#en-emissions-p11" aria-label="Link to ¶11">¶11</a>Companies use an internal carbon price to compare investments and allocate resources. Suppose two machines have the same lifespan and output, but the more efficient one emits 100 fewer tonnes CO₂e per year. A <strong>shadow price</strong> of NT$1,000 per tonne puts an annual value of NT$100,000 on that difference for investment appraisal, alongside purchase, electricity, and maintenance costs. If business units actually pay an emissions-based charge that supports efficiency projects, the company is applying an <strong>internal carbon fee</strong>. It can also estimate the average cost per tonne reduced under existing measures to obtain an <strong>implicit carbon price</strong>.</p>
+<p id="en-emissions-p12"><a class="location" href="#en-emissions-p12" aria-label="Link to ¶12">¶12</a>If Haichuan replaces gas-fired equipment with electric equipment, compare falling Scope 1 fuel emissions with rising Scope 2 electricity emissions, and consider power capacity and cost. Other options include improving yield, reducing scrap, and helping suppliers upgrade processes. Compare expected reductions, costs, implementation time, and data reliability before setting priorities.</p>
+<p id="en-emissions-p13"><a class="location" href="#en-emissions-p13" aria-label="Link to ¶13">¶13</a><strong>3. Residual emissions and carbon removals</strong></p>
+<p id="en-emissions-p14"><a class="location" href="#en-emissions-p14" aria-label="Link to ¶14">¶14</a>Reduce operational and value-chain emissions first, then neutralise emissions that remain after deep reductions using removals that meet the applicable standard. When buying credits that support external projects such as renewable energy, explain their purpose and how their quantity was determined. Report the inventory, reduction progress, and use of credits separately (SBTi, <em>Corporate Net-Zero Standard</em>). For example, if company operations emitted 1,000 tonnes CO₂e and the company bought credits representing 200 tonnes, start with the inventory's 1,000 tonnes. Then check which projects generated the credits and what claim the company makes about them. A net-zero claim also requires checking deep reductions and how residual emissions were neutralised against applicable criteria.</p>
+<h3 id="carbon-fees-carbon-taxes-and-emissions-trading">3. Carbon Fees, Carbon Taxes, and Emissions Trading</h3>
+<p id="en-emissions-p15"><a class="location" href="#en-emissions-p15" aria-label="Link to ¶15">¶15</a>Society bears some of the costs caused by emissions. Carbon pricing makes businesses account for part of that cost when choosing equipment, buying energy, or planning output. Public schemes specify who is covered, how charges are calculated, and how obligations are met.</p>
+<p id="en-emissions-p16"><a class="location" href="#en-emissions-p16" aria-label="Link to ¶16">¶16</a>Managers can use the published carbon fee or tax rate to estimate costs. Actual liability depends on the assessment base, thresholds, and eligibility for concessions. In an emissions trading system, the regulator caps covered emissions, and businesses surrender allowances under the applicable rules. If allowances have a market price, firms can compare the cost of reducing a tonne with the cost of buying an allowance.</p>
+<table><caption id="en-table-6"><a class="location" href="#en-table-6" aria-label="Link to Link">Link</a> Table 7-6. Comparing carbon fees, taxes, and emissions trading</caption>
+<thead>
+<tr>
+<th>Instrument</th>
+<th>How the price is set</th>
+<th>What to check</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Carbon fee</td>
+<td>The competent authority announces rates under applicable law</td>
+<td>Entities covered, eligibility for lower rates, and use of proceeds</td>
+</tr>
+<tr>
+<td>Carbon tax</td>
+<td>The tax system sets the rate</td>
+<td>Tax base, entities covered, and use of proceeds</td>
+</tr>
+<tr>
+<td>Emissions trading system (ETS)</td>
+<td>A regulator caps covered emissions and allowances can be traded</td>
+<td>The cap, allocation method, and compliance rules</td>
+</tr>
+</tbody>
+</table>
+<p id="en-emissions-p17"><a class="location" href="#en-emissions-p17" aria-label="Link to ¶17">¶17</a>Section 4 describes Taiwan's carbon fee. The EU ETS is a major EU carbon-pricing tool. Certificate prices under the EU Carbon Border Adjustment Mechanism (CBAM) are based on weighted average EU ETS auction prices. Firms should check whether their products are covered and what data their customers require (European Commission, <em>Price of CBAM Certificates</em>).</p>
+<blockquote>
+<p id="en-emissions-p18"><a class="location" href="#en-emissions-p18" aria-label="Link to ¶18">¶18</a><strong>Reflect.</strong> Whose inventory is affected by a supplier's electricity use? What reduction measures can the buyer and supplier each take?</p>
+</blockquote>
+<hr />
+<h2 id="disclosure"><a class="location" href="#disclosure" aria-label="Link to §3">§3</a> Section 3. How Do the TCFD and ISSB Shape Corporate Climate Disclosure?</h2>
+<p id="en-disclosure-p1"><a class="location" href="#en-disclosure-p1" aria-label="Link to ¶1">¶1</a><strong>Purpose of this section.</strong> Suppose a board paper says, “Flood risk is under control, and emissions reductions are on track.” Use the evidence on shutdowns and emissions introduced in Sections 1 and 2 to test both statements. Identify the missing information and explain why an investor or bank would care.</p>
+<h3 id="from-the-tcfd-recommendations-to-issb-standards">1. From the TCFD Recommendations to ISSB Standards</h3>
+<p id="en-disclosure-p2"><a class="location" href="#en-disclosure-p2" aria-label="Link to ¶2">¶2</a>Imagine a bank considering a five-year loan to Haichuan. It needs to know whether flooding could interrupt operations, whether backup capacity is funded, and whether the company could repay on time after a shutdown. <strong>Climate-related financial disclosures</strong> help investors and lenders assess how climate risks and opportunities could affect the company's prospects. Internally, the board needs to obtain and review the evidence that supports those disclosures.</p>
+<p id="en-disclosure-p3"><a class="location" href="#en-disclosure-p3" aria-label="Link to ¶3">¶3</a>The Financial Stability Board established the Task Force on Climate-related Financial Disclosures (TCFD) in 2015. Its 2017 recommendations organised climate disclosure around <strong>governance, strategy, risk management, and metrics and targets</strong>. Start by checking who is accountable, then examine what the company intends to do, how it manages risk in practice, and how it measures progress.</p>
+<p id="en-disclosure-p4"><a class="location" href="#en-disclosure-p4" aria-label="Link to ¶4">¶4</a>In 2023, the International Sustainability Standards Board (ISSB) issued <strong>IFRS S1</strong> and <strong>IFRS S2</strong>. S1 sets out general requirements for sustainability-related financial disclosure, while S2 focuses on climate. The standards incorporate the TCFD recommendations, retain the four areas, and specify requirements on matters including scenario analysis, emissions measurement, and industry-based information. The TCFD completed its work in 2023, and the IFRS Foundation took over monitoring of disclosure progress from 2024. Check the rules and transitional arrangements applicable to the reporting year and jurisdiction (IFRS Foundation, 2023).</p>
+<h3 id="what-evidence-should-haichuans-board-request">2. What Evidence Should Haichuan's Board Request?</h3>
+<table><caption id="en-table-7"><a class="location" href="#en-table-7" aria-label="Link to Link">Link</a> Table 7-7. Climate disclosure areas and evidence for directors</caption>
+<thead>
+<tr>
+<th>Area</th>
+<th>Evidence to request</th>
+<th>What it tells the board</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Governance</strong></td>
+<td>Assigned responsibilities, board or committee records, reporting deadlines, and escalation triggers</td>
+<td>Who acts, who oversees progress, and who escalates missed targets</td>
+</tr>
+<tr>
+<td><strong>Strategy</strong></td>
+<td>Exposed sites and suppliers, continuity and emissions reduction options, budgets, and estimated effects on revenue, costs, and cash</td>
+<td>Whether the response addresses the main risks and is funded and ready for implementation</td>
+</tr>
+<tr>
+<td><strong>Risk management</strong></td>
+<td>Risk register, reasons for prioritisation, supplier backup tests, open actions, and next review date</td>
+<td>Whether testing supports the claim that risks are controlled and where gaps remain</td>
+</tr>
+<tr>
+<td><strong>Metrics and targets</strong></td>
+<td>Recovery target and latest test result, emissions base year and boundary, results by scope, and gaps to targets</td>
+<td>Whether recovery met the target, emissions comparisons are consistent, and the transition plan needs adjustment</td>
+</tr>
+</tbody>
+</table>
+<p id="en-disclosure-p5"><a class="location" href="#en-disclosure-p5" aria-label="Link to ¶5">¶5</a><strong>Worked interpretation.</strong> Suppose Haichuan targets a three-day recovery, but its last drill took five days. Directors should check whether the drill covered the main factory or the whole supply chain and ask for revised estimates of affected orders and cash shortfalls, along with a corrective action date. If the same report claims emissions fell after outsourcing an energy-intensive process, check whether the comparison uses a consistent boundary and whether the relevant Scope 3 category now captures the outsourced activity. Pending verification, public statements should give the actual result, explain what remains to be checked, and state when the company will review it again. This example is hypothetical.</p>
+<h3 id="scenario-analysis">3. Scenario Analysis</h3>
+<p id="en-disclosure-p6"><a class="location" href="#en-disclosure-p6" aria-label="Link to ¶6">¶6</a>Scenario analysis tests whether a strategy would still work under different assumptions. Consider the same Taiwanese manufacturer.</p>
+<table><caption id="en-table-8"><a class="location" href="#en-table-8" aria-label="Link to Link">Link</a> Table 7-8. Haichuan's climate scenarios and questions to test</caption>
+<thead>
+<tr>
+<th>Classroom scenario</th>
+<th>Assumptions</th>
+<th>Questions to test</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Rapid policy tightening</td>
+<td>Carbon prices and buyers' low-carbon requirements rise faster</td>
+<td>Do efficiency and procurement plans still work as electricity or compliance costs change?</td>
+</tr>
+<tr>
+<td>Slower policy change and more extreme rainfall</td>
+<td>Carbon costs change more slowly in the near term, while flood risk rises</td>
+<td>How large are shutdown losses? Are backup production and flood protection sufficient?</td>
+</tr>
+</tbody>
+</table>
+<p id="en-disclosure-p7"><a class="location" href="#en-disclosure-p7" aria-label="Link to ¶7">¶7</a>For a five-year equipment investment, Haichuan can compare the total costs of gas and electric equipment under different energy and emissions prices. If heavy rain increases downtime, it can compare backup production, off-site outsourcing, and inventory changes. Both scenarios may contain physical and transition risks. Sites and time horizons affect the findings.</p>
+<p id="en-disclosure-p8"><a class="location" href="#en-disclosure-p8" aria-label="Link to ¶8">¶8</a>Use the findings to decide what to address first. If both scenarios reveal a vulnerability from lack of backup at a single site, estimate the cost of alternatives. If replacement equipment pays off only under a particular cost assumption, set a trigger and date for reassessment. Disclose where the assumptions came from, which sites and periods were covered, and where information was limited.</p>
+<h3 id="using-ifrs-s2-to-review-external-disclosures">4. Using IFRS S2 to Review External Disclosures</h3>
+<p id="en-disclosure-p9"><a class="location" href="#en-disclosure-p9" aria-label="Link to ¶9">¶9</a>Beyond checking the four areas, look for three kinds of evidence. First, <strong>can readers interpret the emissions data?</strong> Explain emissions by scope and the measurement basis, and check applicable rules and transition relief. Second, <strong>has the strategy been tested under different scenarios?</strong> Use climate-related scenario analysis commensurate with the company's circumstances and explain its key assumptions and limitations. Third, <strong>does transition information support decisions?</strong> If the company has a transition plan, explain the strategy, key assumptions, and dependencies. Check the applicable law separately for any requirement to prepare or publish a formal plan (IFRS Foundation, 2025).</p>
+<p id="en-disclosure-p10"><a class="location" href="#en-disclosure-p10" aria-label="Link to ¶10">¶10</a>Internal board materials can include detailed test records, escalation reports, and budgets. Public disclosure applies the relevant standards and materiality judgements to communicate what investors and lenders need to assess prospects. Both draw on company records. The company must also manage and communicate its impacts on workers, communities, and others affected.</p>
+<blockquote>
+<p id="en-disclosure-p11"><a class="location" href="#en-disclosure-p11" aria-label="Link to ¶11">¶11</a><strong>Reflect.</strong> Haichuan says only that flood risk is under control and emissions fell by 10% year on year. What governance record, recovery test, and comparative emissions data would you request? Draft one public statement supported by the evidence you obtain.</p>
+</blockquote>
+<hr />
+<h2 id="taiwan"><a class="location" href="#taiwan" aria-label="Link to §4">§4</a> Section 4. Is Taiwan's Environmental Governance Adequate?</h2>
+<p id="en-taiwan-p1"><a class="location" href="#en-taiwan-p1" aria-label="Link to ¶1">¶1</a><strong>Purpose of this section.</strong> The previous sections addressed risk, inventories, and disclosure from the company’s perspective. Carbon fees, energy supply, and customer requirements also shape its choices. Use coverage, incentives, and implementation capacity to judge how a Taiwanese company might respond and where policy can support action.</p>
+<h3 id="taiwans-environmental-laws-and-regulations">1. Taiwan's Environmental Laws and Regulations</h3>
+<p id="en-taiwan-p2"><a class="location" href="#en-taiwan-p2" aria-label="Link to ¶2">¶2</a>A factory may emit greenhouse gases, generate local air pollutants, and discharge industrial wastewater. These impacts are measured and regulated differently. Saving fuel may reduce greenhouse gas emissions at a gas-fired facility, while air pollutant emissions still need to meet applicable limits. Wastewater requires separate checks on concentration, treatment, and discharge conditions. A company may have to meet several environmental responsibilities at once.</p>
+<table><caption id="en-table-9"><a class="location" href="#en-table-9" aria-label="Link to Link">Link</a> Table 7-9. Environmental laws in Taiwan and the issues they address</caption>
+<thead>
+<tr>
+<th>Law</th>
+<th>Main provisions relevant here</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Climate Change Response Act</strong> (2023)</td>
+<td>2050 net-zero emissions target and carbon fee system</td>
+</tr>
+<tr>
+<td><strong>Renewable Energy Development Act</strong></td>
+<td>Promotion of renewable energy and related measures</td>
+</tr>
+<tr>
+<td><strong>Air Pollution Control Act</strong></td>
+<td>Air pollutant emissions and source controls</td>
+</tr>
+<tr>
+<td><strong>Water Pollution Control Act</strong></td>
+<td>Water pollutant discharge standards</td>
+</tr>
+</tbody>
+</table>
+<p id="en-taiwan-p3"><a class="location" href="#en-taiwan-p3" aria-label="Link to ¶3">¶3</a><strong>Taiwan's carbon fee.</strong> The Ministry of Environment identifies entities in electricity supply, gas supply, and manufacturing that meet the applicable inventory, registration, and verification requirements. Covered facilities reach a combined annual threshold of 25,000 tonnes CO₂e in direct emissions and indirect emissions from electricity use. The general rate of NT$300 per tonne took effect in 2025. The first filing and payment in 2026 used 2025 emissions. Firms meeting conditions involving voluntary reduction plans and designated targets can apply for preferential rates (Ministry of Environment, 2024, 2026). Financial policy can also support transition through financing conditions and green finance.</p>
+<p id="en-taiwan-p4"><a class="location" href="#en-taiwan-p4" aria-label="Link to ¶4">¶4</a><strong>Apply the rules to a factory.</strong> Suppose Haichuan has 12,000 tonnes CO₂e in annual direct emissions and 14,000 tonnes in indirect emissions from electricity, for a total of 26,000. If the sector and inventory, registration, and verification conditions also apply, it crosses the coverage threshold. Determine chargeable emissions and the applicable rate before estimating payment. A smaller supplier below the threshold might still need to estimate emissions for a customer. For discussion, list the regulatory requirements, contractual requirements, and company targets separately, then identify actions and deadlines for each.</p>
+<h3 id="environmental-governance-in-taiwanese-companies">2. Environmental Governance in Taiwanese Companies</h3>
+<p id="en-taiwan-p5"><a class="location" href="#en-taiwan-p5" aria-label="Link to ¶5">¶5</a>TSMC's renewable energy targets provide a way to ask how a company procures electricity, how much progress it has made, and whether plant expansion could raise total consumption. Delta's internal carbon fee invites questions about how charges are allocated, what projects they fund, and how reductions are verified. To assess either commitment, find the base year, reporting boundary, and historical results.</p>
+<table><caption id="en-table-10"><a class="location" href="#en-table-10" aria-label="Link to Link">Link</a> Table 7-10. Company measures and questions for directors</caption>
+<thead>
+<tr>
+<th>Company</th>
+<th>Announced targets or measures</th>
+<th>Evidence directors can request</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TSMC</td>
+<td>Announced a 2050 net-zero target. Its 2023 announcement set renewable energy use targets of 60% for company-wide production and operating sites by 2030 and 100% for global operations by 2040.</td>
+<td>Actual renewable energy use, progress on Scope 1–3 emissions, and supplier data</td>
+</tr>
+<tr>
+<td>Delta Electronics</td>
+<td>Publicly described an internal carbon fee to support operational emissions reductions.</td>
+<td>Which projects received funding, and how were estimated reductions verified?</td>
+</tr>
+</tbody>
+</table>
+<p id="en-taiwan-p6"><a class="location" href="#en-taiwan-p6" aria-label="Link to ¶6">¶6</a>(TSMC, 2023, 2025; Delta Electronics, 2023)</p>
+<h3 id="challenges-for-environmental-governance-in-taiwan">3. Challenges for Environmental Governance in Taiwan</h3>
+<p id="en-taiwan-p7"><a class="location" href="#en-taiwan-p7" aria-label="Link to ¶7">¶7</a>Start by defining the policy problem. Then identify evidence that would show whether it is being addressed.</p>
+<p id="en-taiwan-p8"><a class="location" href="#en-taiwan-p8" aria-label="Link to ¶8">¶8</a><strong>Coverage.</strong> A carbon fee can initially focus on emissions sources above a threshold. Smaller suppliers outside direct coverage may still face buyer requirements for inventories. To assess supply-chain coverage, consider covered firms' share of relevant emissions and whether suppliers outside the scheme can participate in reductions. Exporters should check CBAM data needs against the product and their role in the transaction.</p>
+<p id="en-taiwan-p9"><a class="location" href="#en-taiwan-p9" aria-label="Link to ¶9">¶9</a><strong>Incentives to reduce emissions.</strong> Would expected savings change a decision about replacing equipment, improving processes, or buying low-carbon energy? The answer depends on energy prices, equipment life, and available low-carbon electricity. Compare investment decisions with actual changes in emissions, and consider factors such as output and business conditions.</p>
+<p id="en-taiwan-p10"><a class="location" href="#en-taiwan-p10" aria-label="Link to ¶10">¶10</a><strong>Implementation capacity.</strong> Collecting electricity bills is easier than calculating emissions by product line. Smaller firms may lack separate meters, dedicated staff, or supplier data. Inventory tools and coaching can help. Check whether firms can keep their data current and use it to develop practical reduction plans. Large buyers can also share reasonable data formats with suppliers to reduce duplicate reporting.</p>
+<blockquote>
+<p id="en-taiwan-p11"><a class="location" href="#en-taiwan-p11" aria-label="Link to ¶11">¶11</a><strong>Reflect.</strong> Choose coverage, incentives, or implementation capacity. Identify one policy limitation, the evidence behind your judgement, and the information you still need.</p>
+</blockquote>
+<hr />
+<h2 id="summary"><a class="location" href="#summary" aria-label="Link to Summary">Summary</a> Chapter Summary</h2>
+<p id="en-summary-p1"><a class="location" href="#en-summary-p1" aria-label="Link to ¶1">¶1</a>Chapter 6 used the Volkswagen case to examine how companies respond to credible warnings by establishing minimum standards, comparing options, and verifying improvements. Tesla's opening case brings those questions into environmental governance. Products and supply chains affect the environment, while climate change, low-carbon policy, and procurement conditions affect company operations and finances. Boards need both perspectives to understand risks to the company and consequences for workers, suppliers, and communities.</p>
+<p id="en-summary-p2"><a class="location" href="#en-summary-p2" aria-label="Link to ¶2">¶2</a>Haichuan's flooding example shows how delayed or cancelled orders and repair spending affect revenue, profit, and cash in different ways. That analysis informs investment in backup capacity. Emissions management starts with an inventory boundary and base year so directors can decide whether to improve processes, change electricity procurement, or work with suppliers. Carbon fees can change costs and incentives, while implementation depends on access to energy, technology, and data. Climate disclosure puts evidence about decisions and results in front of readers. If a recovery drill takes five days against a three-day target, directors should ask for revised financial estimates and a corrective action deadline, and report the remaining risk accurately.</p>
+<p id="en-summary-p3"><a class="location" href="#en-summary-p3" aria-label="Link to ¶3">¶3</a>The BP case applies the same oversight method to operational safety and pollution. Who can stop work when critical readings conflict? Who independently checks them? What must be verified before work resumes? Chapter 8 takes these questions into labour, human rights, and diversity and equality. Ask who is affected, who is accountable, and what evidence verifies results, including whether supply-chain workers can report concerns and whether remediation reaches those affected.</p>
+<table><caption id="en-table-11"><a class="location" href="#en-table-11" aria-label="Link to Link">Link</a> Table 7-11. Key terms and definitions</caption>
+<thead>
+<tr>
+<th>Term</th>
+<th>Definition</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Physical risk</td>
+<td>Risk to a business from extreme weather and longer-term climatic changes</td>
+</tr>
+<tr>
+<td>Transition risk</td>
+<td>Risk arising from the shift to a lower-carbon economy</td>
+</tr>
+<tr>
+<td>Scope 1, 2, and 3</td>
+<td>Direct, purchased-energy indirect, and other indirect emissions classified with reference to the reporting company and its boundary</td>
+</tr>
+<tr>
+<td>Net-zero emissions</td>
+<td>Balance between greenhouse gas emissions and removals</td>
+</tr>
+<tr>
+<td>Internal carbon price</td>
+<td>Carbon price a company sets for internal decisions</td>
+</tr>
+<tr>
+<td>Scenario analysis</td>
+<td>Assessment of resilience under different climate-related assumptions</td>
+</tr>
+<tr>
+<td>Stranded assets</td>
+<td>Assets that lose value earlier than expected, for example because of climate policy or technological changes</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="references"><a class="location" href="#references" aria-label="Link to References">References</a> References</h2>
+<ul>
+<li>GHG Protocol. (2011). <em>Corporate Value Chain (Scope 3) Accounting and Reporting Standard.</em> <a href="https://ghgprotocol.org/corporate-value-chain-scope-3-standard">https://ghgprotocol.org/corporate-value-chain-scope-3-standard</a></li>
+<li>IFRS Foundation. (2023). <em>ISSB and TCFD.</em> <a href="https://www.ifrs.org/sustainability/tcfd/">https://www.ifrs.org/sustainability/tcfd/</a></li>
+<li>IFRS Foundation. (2023). <em>IFRS S2 Climate-related Disclosures.</em> <a href="https://www.ifrs.org/issued-standards/ifrs-sustainability-standards-navigator/ifrs-s2-climate-related-disclosures/">https://www.ifrs.org/issued-standards/ifrs-sustainability-standards-navigator/ifrs-s2-climate-related-disclosures/</a></li>
+<li>IFRS Foundation. (2025). <em>Disclosing Information about an Entity’s Climate-related Transition.</em> <a href="https://www.ifrs.org/news-and-events/news/2025/06/ifrs-publishes-guidance-disclosures-transition-plans/">https://www.ifrs.org/news-and-events/news/2025/06/ifrs-publishes-guidance-disclosures-transition-plans/</a></li>
+<li>Science Based Targets initiative. <em>Corporate Net-Zero Standard.</em> <a href="https://sciencebasedtargets.org/corporate-net-zero">https://sciencebasedtargets.org/corporate-net-zero</a></li>
+<li>TCFD. (2017). <em>Recommendations of the Task Force on Climate-related Financial Disclosures.</em> <a href="https://www.fsb-tcfd.org/recommendations/">https://www.fsb-tcfd.org/recommendations/</a></li>
+<li>Tesla. <em>2024 Impact Report</em> (vehicle life-cycle estimates). <a href="https://www.tesla.com/ns_videos/2024-extended-version-tesla-impact-report.pdf#page=29">https://www.tesla.com/ns_videos/2024-extended-version-tesla-impact-report.pdf#page=29</a></li>
+<li>European Commission. <em>Price of CBAM Certificates.</em> <a href="https://taxation-customs.ec.europa.eu/carbon-border-adjustment-mechanism/price-cbam-certificates_en">https://taxation-customs.ec.europa.eu/carbon-border-adjustment-mechanism/price-cbam-certificates_en</a></li>
+<li>TSMC. (2023, 2025). <a href="https://pr.tsmc.com/chinese/news/3067">https://pr.tsmc.com/chinese/news/3067</a> and <a href="https://pr.tsmc.com/chinese/news/3227">https://pr.tsmc.com/chinese/news/3227</a></li>
+<li>Delta Electronics. (2023). <a href="https://brandnews.deltaww.com/Home/SustainabilityDetail/12470">https://brandnews.deltaww.com/Home/SustainabilityDetail/12470</a></li>
+<li>Ministry of Environment, Taiwan. <em>Climate Change Response Act.</em> <a href="https://oaout.moenv.gov.tw/Law/LawContent.aspx?id=GL005511">https://oaout.moenv.gov.tw/Law/LawContent.aspx?id=GL005511</a></li>
+<li>Ministry of Environment, Taiwan. (2024, 2026). <a href="https://enews.moenv.gov.tw/moenv-news/zh-tw/News/2756">https://enews.moenv.gov.tw/moenv-news/zh-tw/News/2756</a>, <a href="https://oaout.moenv.gov.tw/laW/LawContent.aspx?id=GL007914">https://oaout.moenv.gov.tw/laW/LawContent.aspx?id=GL007914</a>, and <a href="https://carbonfee.moenv.gov.tw/front/info/detail/MoreDetail?id=9b0ff7d0-6f44-f111-a121-005056a16afa">https://carbonfee.moenv.gov.tw/front/info/detail/MoreDetail?id=9b0ff7d0-6f44-f111-a121-005056a16afa</a></li>
+</ul>
+<h2 id="exercises"><a class="location" href="#exercises" aria-label="Link to Exercises">Exercises</a> Exercises</h2>
+<h3 id="multiple-choice-questions">Multiple-Choice Questions</h3>
+<ol>
+<li><p id="en-exercises-p1"><a class="location" href="#en-exercises-p1" aria-label="Link to ¶1">¶1</a>Which is a physical climate risk?</p>
+<ul>
+<li>(A) Introduction of a carbon tax</li>
+<li>(B) A typhoon damaging a factory</li>
+<li>(C) Cleaner technology replacing conventional technology</li>
+<li>(D) Consumers shifting towards low-carbon products</li>
+</ul>
+</li>
+<li><p id="en-exercises-p2"><a class="location" href="#en-exercises-p2" aria-label="Link to ¶2">¶2</a>What does Scope 3 cover?</p>
+<ul>
+<li>(A) Direct emissions from company sources</li>
+<li>(B) Indirect emissions from purchased electricity</li>
+<li>(C) Other indirect emissions in the company's value chain</li>
+<li>(D) All of the above</li>
+</ul>
+</li>
+<li><p id="en-exercises-p3"><a class="location" href="#en-exercises-p3" aria-label="Link to ¶3">¶3</a>Which is outside the four core TCFD disclosure areas?</p>
+<ul>
+<li>(A) Governance</li>
+<li>(B) Strategy</li>
+<li>(C) Financial performance</li>
+<li>(D) Risk management</li>
+</ul>
+</li>
+<li><p id="en-exercises-p4"><a class="location" href="#en-exercises-p4" aria-label="Link to ¶4">¶4</a>What is the net-zero target year in Taiwan's Climate Change Response Act?</p>
+<ul>
+<li>(A) 2030</li>
+<li>(B) 2040</li>
+<li>(C) 2050</li>
+<li>(D) 2060</li>
+</ul>
+</li>
+<li><p id="en-exercises-p5"><a class="location" href="#en-exercises-p5" aria-label="Link to ¶5">¶5</a>Which statement describes SBTi science-based targets?</p>
+<ul>
+<li>(A) Companies set them on their own without external validation</li>
+<li>(B) The targets must align with emissions reduction pathways consistent with the Paris Agreement</li>
+<li>(C) They cover only Scope 1 emissions</li>
+<li>(D) They apply only to technology companies</li>
+</ul>
+</li>
+</ol>
+<h3 id="short-answer-questions">Short-Answer Questions</h3>
+<ol>
+<li>Use Haichuan or a company of your choice to show how a climate risk affects profit or cash. As a director, what evidence would you request, how would you address impacts on others, and which metric would you monitor?</li>
+<li>Define the three emissions scopes and explain how a company can pursue a net-zero transition.</li>
+<li>Explain how the TCFD recommendations relate to IFRS S2. Haichuan claims that flood risk is controlled and emissions fell by 10% year on year. Its recovery drill took five days against a three-day target, and it outsourced some energy-intensive processes. Use Table 7-7 to draft a board resolution specifying what the evidence supports, what needs investigation, who should report back, and when the board should reconsider.</li>
+<li>Use a physical or transition risk to explain how access to funding can change and what evidence a lender would request.</li>
+<li>Evaluate Taiwan's environmental policy framework and propose one improvement.</li>
+</ol>
+<h3 id="boardroom-scenario">Boardroom Scenario</h3>
+<p id="en-exercises-p6"><a class="location" href="#en-exercises-p6" aria-label="Link to ¶6">¶6</a><strong>Situation.</strong> You are an independent director of a Taiwanese semiconductor company. An EU customer requires the company to complete a supply-chain emissions inventory and disclose Scope 3 emissions within one year. Management recommends refusing because it expects substantial cost.</p>
+<ol>
+<li>Identify at least three concepts from this chapter that apply.</li>
+<li>How would you respond to management, and how would you assess the implications of the request?</li>
+<li>Which suppliers, emissions categories, and data-quality requirements should the company establish first? What additional facts would you need to determine whether it also faces a legal reporting obligation?</li>
+</ol>
+<h3 id="case-exercise-environmental-governance-at-tsmc">Case Exercise: Environmental Governance at TSMC</h3>
+<p id="en-exercises-p7"><a class="location" href="#en-exercises-p7" aria-label="Link to ¶7">¶7</a><strong>Company background.</strong> TSMC manufactures chips for customers. Fab processes and facility systems use electricity. Some processes also use gases that can generate greenhouse gas emissions. Wafers, chemicals, and equipment come from suppliers, and energy is used in both upstream manufacturing and transport. Classifying proposed measures by emissions scope helps reveal whether the relevant departments have sufficient data.</p>
+<p id="en-exercises-p8"><a class="location" href="#en-exercises-p8" aria-label="Link to ¶8">¶8</a>Increasing renewable energy use can address Scope 2 emissions from purchased electricity. For process gas treatment, check whether abatement equipment is operating and compare emissions before and after treatment. Collecting data from chemical suppliers can help identify where collaboration should begin in Scope 3. Choose a measure and specify its emissions source, the metric you expect to change, and how you would verify the result.</p>
+<p id="en-exercises-p9"><a class="location" href="#en-exercises-p9" aria-label="Link to ¶9">¶9</a><strong>Targets and measures</strong></p>
+<ul>
+<li>Announced a 2050 net-zero target. The 2023 announcement set renewable energy use targets of 60% by 2030 and 100% for global operations by 2040.</li>
+<li>In 2025, announced an SBTi-aligned approach to reductions covering direct, indirect, and value-chain emissions.</li>
+<li>Uses supplier management to advance value-chain reductions. Assess progress against annual results, base years, and inventory boundaries.</li>
+</ul>
+<p id="en-exercises-p10"><a class="location" href="#en-exercises-p10" aria-label="Link to ¶10">¶10</a>(TSMC, 2023, 2025)</p>
+<p id="en-exercises-p11"><a class="location" href="#en-exercises-p11" aria-label="Link to ¶11">¶11</a><strong>Challenges</strong></p>
+<ul>
+<li>High energy and water use in semiconductor manufacturing</li>
+<li>Scope 3 emissions in the supply chain</li>
+<li>Cost pressure from international competition</li>
+</ul>
+<p id="en-exercises-p12"><a class="location" href="#en-exercises-p12" aria-label="Link to ¶12">¶12</a><strong>Questions</strong></p>
+<ol>
+<li>Relate the targets and measures to Scope 1, 2, and 3. Which actual results would you request?</li>
+<li>What environmental challenges does the semiconductor industry face? Evaluate TSMC's governance response.</li>
+<li>As a TSMC independent director, how would you weigh environmental responsibility and commercial interests?</li>
+<li>Could other companies adopt TSMC's approach? Explain your answer.</li>
+</ol>
+<hr />
+<h2 id="closing"><a class="location" href="#closing" aria-label="Link to Closing">Closing</a> Closing Case: BP and the Deepwater Horizon Oil Spill</h2>
+<blockquote>
+<p id="en-closing-p1"><a class="location" href="#en-closing-p1" aria-label="Link to ¶1">¶1</a><strong>Core question.</strong> How should a company decide when economic and environmental responsibilities come into conflict?</p>
+</blockquote>
+<p id="en-closing-p2"><a class="location" href="#en-closing-p2" aria-label="Link to ¶2">¶2</a>This case applies the chapter's governance approach to operational safety and pollution. Consider how a board can ensure warnings reach decision makers, set minimum conditions for operations, and verify corrective action.</p>
+<h3 id="before-the-accident-who-had-access-to-which-information">Before the Accident: Who Had Access to Which Information?</h3>
+<p id="en-closing-p3"><a class="location" href="#en-closing-p3" aria-label="Link to ¶3">¶3</a>Deepwater Horizon was an offshore drilling rig. In April 2010, it was working on the Macondo exploration well in the Gulf of Mexico. BP operated the well, Transocean operated the rig, and other contractors provided specialist services. As exploration wound down, the team prepared to temporarily abandon the well so the rig could leave and other equipment could return later. Before leaving, it needed to confirm that the well barriers could keep oil and gas from entering from the formation. On a multi-company site, testing and operating information must reach whoever has authority to decide whether work should continue (National Commission, 2011; U.S. Department of the Interior, 2011).</p>
+<h3 id="the-decision-how-should-the-team-interpret-conflicting-readings">The Decision: How Should the Team Interpret Conflicting Readings?</h3>
+<p id="en-closing-p4"><a class="location" href="#en-closing-p4" aria-label="Link to ¶4">¶4</a>The crew conducted a negative-pressure test to check the well's isolation under conditions closer to the next stage of operations. Its purpose was to verify the barrier before proceeding. If pressure repeatedly rises after being released, or readings from different lines cannot be reconciled, the team should investigate the well barriers and the test itself. The investigation records that pressure in the drill pipe rose to approximately 1,400 psi. A later check on another line registered zero pressure, but the higher pressure in the drill pipe remained unexplained. The crew treated the test as a pass and proceeded with temporary abandonment (National Commission, 2011, section 4.6).</p>
+<p id="en-closing-p5"><a class="location" href="#en-closing-p5" aria-label="Link to ¶5">¶5</a>Put yourself at the decision point before the accident. You know the readings conflict and the next step will change conditions in the well. Pausing adds time and cost and could require another specialist's assessment. Proceeding means accepting that a critical barrier remains unverified. Who can stop the work? Who is responsible for an independent review? Which result must be verified before operations resume? These are classroom questions based on the investigation.</p>
+<h3 id="consequences-how-did-the-risk-reach-beyond-the-rig">Consequences: How Did the Risk Reach Beyond the Rig?</h3>
+<p id="en-closing-p6"><a class="location" href="#en-closing-p6" aria-label="Link to ¶6">¶6</a>On 20 April 2010, hydrocarbons entered the well in an uncontrolled flow. Explosions and fire on the rig killed 11 people. The rig sank on 22 April, and oil escaped for about 87 days. Cleanup and recovery extended across marine waters and coastlines and affected multiple users. Beyond the immediate deaths and safety consequences, the spill created longer-term responsibilities for pollution control, environmental monitoring, resource restoration, and compensation (U.S. Department of the Interior, 2011; U.S. Chemical Safety Board).</p>
+<p id="en-closing-p7"><a class="location" href="#en-closing-p7" aria-label="Link to ¶7">¶7</a>This case concerns operational safety and pollution control. The oversight method also applies to climate risk. Identify hazards, affected parties, and pathways to harm, then decide what must be escalated and what evidence would confirm improvement. Directors need not operate drilling equipment. They can require acceptance criteria, reporting arrangements across organisations, and clear authority to stop high-risk work, then periodically review how serious anomalies were addressed.</p>
+<h3 id="discussion-questions">Discussion Questions</h3>
+<ol>
+<li><strong>Identify impact.</strong> How did the two readings differ? Trace the pathway from barrier failure to an incident on the rig and impacts beyond it. Who may be affected, and what information should be escalated immediately?</li>
+<li><strong>Establish minimum conditions.</strong> What warning should stop work? Who should review the evidence, and what must it establish before restart?</li>
+<li><strong>Compare the two cases.</strong> Identify one auditable metric for Tesla's emissions claim and one for BP's operational safety. What should directors do after an anomaly?</li>
+<li><strong>Monitor improvement and remediation.</strong> Propose one post-incident measure, name the accountable party, specify the verification threshold, and set a review point.</li>
+</ol>
+<h3 id="principal-references">Principal References</h3>
+<ul>
+<li>National Commission on the BP Deepwater Horizon Oil Spill and Offshore Drilling. (2011). <em>Macondo: The Gulf Oil Disaster. Chief Counsel's Report</em>, section 4.6. <a href="https://www.govinfo.gov/app/details/GOVPUB-PR-PURL-gpo4390">https://www.govinfo.gov/app/details/GOVPUB-PR-PURL-gpo4390</a></li>
+<li>Cherry, M. A., &amp; Sneirson, J. F. (2011). Beyond profit: Rethinking corporate social responsibility and greenwashing after the BP oil disaster. <em>Tulane Law Review, 85</em>(4), 983. <a href="https://scholarship.law.slu.edu/faculty/380/">https://scholarship.law.slu.edu/faculty/380/</a></li>
+<li>U.S. Department of the Interior. (2011). <em>Gulf Coast Oil Spill Investigation Report.</em> <a href="https://www.doi.gov/ocl/hearings/112/OilSpillInvestigation_101311">https://www.doi.gov/ocl/hearings/112/OilSpillInvestigation_101311</a></li>
+<li>U.S. Chemical Safety Board. <em>Macondo Blowout and Explosion.</em> <a href="https://www.csb.gov/macondo-blowout-and-explosion/">https://www.csb.gov/macondo-blowout-and-explosion/</a></li>
+</ul>
+<blockquote>
+<p id="en-closing-p8"><a class="location" href="#en-closing-p8" aria-label="Link to ¶8">¶8</a><strong>Looking ahead.</strong> The BP case shows why front-line reporting and follow-through on remediation matter. Chapter 8 extends these questions to employees and supply-chain workers through labour rights, human rights due diligence, and diversity and equality.</p>
+</blockquote>
+</main>
+<div class="font-controls" role="group" aria-label="Reading tools" hidden>
+  <button type="button" id="font-smaller" aria-label="Decrease font size">A−</button>
+  <output id="font-level" aria-live="polite" aria-label="Current font size">100%</output>
+  <button type="button" id="font-larger" aria-label="Increase font size">A＋</button>
+  <label class="location-option"><input id="show-locations" type="checkbox"> Location markers</label>
+</div>
+<script>
+(() => {
+  const controls = document.querySelector('.font-controls');
+  const smaller = document.getElementById('font-smaller');
+  const larger = document.getElementById('font-larger');
+  const level = document.getElementById('font-level');
+  const key = 'ch07-en-font-percent';
+  const minimum = 80;
+  const maximum = 160;
+  const step = 10;
+  let percent = 100;
+
+  try {
+    const saved = Number(localStorage.getItem(key));
+    if (saved >= minimum && saved <= maximum && saved % step === 0) percent = saved;
+  } catch {
+    // Some file viewers do not allow local storage.
+  }
+
+  function applySize() {
+    document.documentElement.style.fontSize = percent + '%';
+    level.textContent = percent + '%';
+    smaller.disabled = percent <= minimum;
+    larger.disabled = percent >= maximum;
+  }
+
+  function adjust(change) {
+    percent = Math.min(maximum, Math.max(minimum, percent + change));
+    applySize();
+    try { localStorage.setItem(key, String(percent)); } catch {}
+  }
+
+  smaller.addEventListener('click', () => adjust(-step));
+  larger.addEventListener('click', () => adjust(step));
+  applySize();
+  const locations = document.getElementById('show-locations');
+  locations.addEventListener('change', () => {
+    document.body.classList.toggle('show-locations', locations.checked);
+  });
+  controls.hidden = false;
+})();
+</script>
+</body>
+</html>
